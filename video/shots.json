@@ -1,0 +1,1342 @@
+{
+  "meta": {
+    "title": "Why it sucks to be born in December",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "label": "BORN IN DECEMBER",
+    "labelColor": "#673BD7",
+    "heroTop": "#7133F0",
+    "timing": "ESTIMATED from word counts at 4.3 wps scaled to 75s; replaced by real VO timings in step 4"
+  },
+  "shots": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 0.77,
+      "dur": 0.77,
+      "line": "Why it sucks",
+      "type": "medium",
+      "set": "living_room_tree",
+      "characters": [
+        {
+          "who": "you",
+          "age": 30,
+          "expression": "deadpan",
+          "position": "right"
+        },
+        {
+          "who": "son",
+          "age": 1,
+          "expression": "happy",
+          "position": "right-arm"
+        },
+        {
+          "who": "aunt",
+          "expression": "happy",
+          "position": "left"
+        }
+      ],
+      "props": [
+        "single_gift_bag",
+        "calendar_december",
+        "christmas_tree"
+      ],
+      "bubble": {
+        "speaker": "aunt",
+        "text": "THIS COUNTS FOR BOTH, OKAY?"
+      },
+      "camera": "static",
+      "gag": "FRAME 0 = final scene. Aunt holds up ONE small gift bag; you (30) hold baby son with a '1' party hat; deadpan stare at the bag. Bubble pops at 0.5s.",
+      "questionBox": "DECEMBER BIRTHDAY?",
+      "accent": "30"
+    },
+    {
+      "id": 2,
+      "start": 0.77,
+      "end": 1.98,
+      "dur": 1.21,
+      "line": "to be born in December.",
+      "type": "prop",
+      "set": "living_room_tree_blur",
+      "characters": [],
+      "props": [
+        "calendar_december_big"
+      ],
+      "bubble": null,
+      "camera": "slow push",
+      "gag": "Big wall calendar page 'DECEMBER'. One date square holds BOTH a cake icon and a tiny tree icon, squeezed together."
+    },
+    {
+      "id": 3,
+      "start": 1.98,
+      "end": 2.76,
+      "dur": 0.77,
+      "line": "You're one.",
+      "type": "wide",
+      "set": "living_room_tree",
+      "characters": [
+        {
+          "who": "you",
+          "age": 1,
+          "expression": "happy",
+          "position": "center"
+        },
+        {
+          "who": "mom",
+          "expression": "happy",
+          "position": "left"
+        }
+      ],
+      "props": [
+        "high_chair",
+        "christmas_tree",
+        "cake_one_candle"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "Baby you in a purple onesie in a high chair, tiny cake. Tree fully decorated right behind.",
+      "accent": "1"
+    },
+    {
+      "id": 4,
+      "start": 2.76,
+      "end": 4.76,
+      "dur": 2.01,
+      "line": "Your aunt walks in holding a single gift bag.",
+      "type": "medium",
+      "set": "living_room_doorway",
+      "characters": [
+        {
+          "who": "aunt",
+          "expression": "happy",
+          "position": "door"
+        }
+      ],
+      "props": [
+        "single_gift_bag",
+        "snow_window"
+      ],
+      "bubble": null,
+      "camera": "aunt slides in from left",
+      "gag": "Aunt in a winter coat with snow on her hat, holding the bag up proudly like a trophy."
+    },
+    {
+      "id": 5,
+      "start": 4.76,
+      "end": 5.98,
+      "dur": 1.21,
+      "line": "\"This counts for both, okay?\"",
+      "type": "close-up",
+      "set": "living_room_tree_blur",
+      "characters": [
+        {
+          "who": "aunt",
+          "expression": "wink",
+          "position": "center"
+        }
+      ],
+      "props": [
+        "single_gift_bag"
+      ],
+      "bubble": {
+        "speaker": "aunt",
+        "text": "THIS COUNTS FOR BOTH, OKAY?"
+      },
+      "camera": "slow push",
+      "gag": "Aunt winks, double thumbs-up beside the bag."
+    },
+    {
+      "id": 6,
+      "start": 5.98,
+      "end": 7.19,
+      "dur": 1.21,
+      "line": "Get used to that sentence.",
+      "type": "close-up",
+      "set": "living_room_tree_blur",
+      "characters": [
+        {
+          "who": "you",
+          "age": 1,
+          "expression": "confused",
+          "position": "center"
+        }
+      ],
+      "props": [],
+      "bubble": null,
+      "camera": "slow push",
+      "gag": "Baby you, one eyebrow raised, pacifier drops out."
+    },
+    {
+      "id": 7,
+      "start": 7.19,
+      "end": 8.4,
+      "dur": 1.21,
+      "line": "It's following you for life.",
+      "type": "medium",
+      "set": "living_room_tree",
+      "characters": [
+        {
+          "who": "you",
+          "age": 1,
+          "expression": "worried",
+          "position": "center"
+        }
+      ],
+      "props": [
+        "bubble_balloon"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "The speech bubble 'THIS COUNTS FOR BOTH' floats above the high chair tied on a string like a balloon."
+    },
+    {
+      "id": 8,
+      "start": 8.4,
+      "end": 10.41,
+      "dur": 2.01,
+      "line": "At 5, every birthday present comes in reindeer paper.",
+      "type": "wide",
+      "set": "living_room_tree",
+      "characters": [
+        {
+          "who": "you",
+          "age": 5,
+          "expression": "excited",
+          "position": "center"
+        }
+      ],
+      "props": [
+        "gift_pile_reindeer",
+        "christmas_tree"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "You (5) in a paper crown kneel before a pile of gifts. Every single one is red reindeer paper.",
+      "accent": "5"
+    },
+    {
+      "id": 9,
+      "start": 10.41,
+      "end": 11.18,
+      "dur": 0.77,
+      "line": "All of them",
+      "type": "prop",
+      "set": "living_room_floor_blur",
+      "characters": [],
+      "props": [
+        "gift_row_reindeer"
+      ],
+      "bubble": null,
+      "camera": "pan right",
+      "gag": "Row of identical reindeer-paper boxes, reindeer faces all staring at camera."
+    },
+    {
+      "id": 10,
+      "start": 11.18,
+      "end": 11.95,
+      "dur": 0.77,
+      "line": "except Grandma's.",
+      "type": "medium",
+      "set": "living_room_tree",
+      "characters": [
+        {
+          "who": "grandma",
+          "expression": "happy",
+          "position": "left"
+        },
+        {
+          "who": "you",
+          "age": 5,
+          "expression": "surprised",
+          "position": "right"
+        }
+      ],
+      "props": [
+        "gift_confetti"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "Grandma (gray bun, glasses) hands over a box held behind her back."
+    },
+    {
+      "id": 11,
+      "start": 11.95,
+      "end": 13.16,
+      "dur": 1.21,
+      "line": "Hers is covered in confetti.",
+      "type": "prop",
+      "set": "living_room_floor_blur",
+      "characters": [],
+      "props": [
+        "gift_confetti",
+        "gift_row_reindeer"
+      ],
+      "bubble": null,
+      "camera": "pop-in + sparkle",
+      "gag": "The confetti box sits in the middle of the reindeer boxes, sparkling. Reindeer look jealous."
+    },
+    {
+      "id": 12,
+      "start": 13.16,
+      "end": 14.97,
+      "dur": 1.81,
+      "line": "At 7, you plan your first real party.",
+      "type": "wide",
+      "set": "party_room",
+      "characters": [
+        {
+          "who": "you",
+          "age": 7,
+          "expression": "excited",
+          "position": "center"
+        }
+      ],
+      "props": [
+        "happy_birthday_banner",
+        "balloons",
+        "invitations_stack"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "You (7) proudly hold a stack of 24 invitations under a HAPPY BIRTHDAY banner.",
+      "accent": "7"
+    },
+    {
+      "id": 13,
+      "start": 14.97,
+      "end": 17.18,
+      "dur": 2.21,
+      "line": "Half your class is at their grandparents' for the holidays.",
+      "type": "wide",
+      "set": "classroom",
+      "characters": [
+        {
+          "who": "teacher",
+          "expression": "neutral",
+          "position": "left"
+        },
+        {
+          "who": "classmate",
+          "age": 7,
+          "expression": "happy",
+          "position": "desks"
+        },
+        {
+          "who": "you",
+          "age": 7,
+          "expression": "sad",
+          "position": "front"
+        }
+      ],
+      "props": [
+        "empty_desks_half",
+        "chalkboard_winter_break"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "Classroom: left half of desks full, right half empty, chalkboard reads 'WINTER BREAK!'."
+    },
+    {
+      "id": 14,
+      "start": 17.18,
+      "end": 18.0,
+      "dur": 0.81,
+      "line": "Four kids come.",
+      "type": "wide",
+      "set": "party_room",
+      "characters": [
+        {
+          "who": "you",
+          "age": 7,
+          "expression": "neutral",
+          "position": "center"
+        },
+        {
+          "who": "classmate",
+          "age": 7,
+          "expression": "happy",
+          "position": "left"
+        },
+        {
+          "who": "classmate2",
+          "age": 7,
+          "expression": "happy",
+          "position": "right"
+        }
+      ],
+      "props": [
+        "empty_chairs",
+        "balloons",
+        "party_hats"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "Long table set for 24; only four chairs used. Party hats on the empty chairs."
+    },
+    {
+      "id": 15,
+      "start": 18.0,
+      "end": 19.01,
+      "dur": 1.01,
+      "line": "Two are your cousins.",
+      "type": "medium",
+      "set": "party_room",
+      "characters": [
+        {
+          "who": "cousin_a",
+          "age": 8,
+          "expression": "bored",
+          "position": "left"
+        },
+        {
+          "who": "cousin_b",
+          "age": 6,
+          "expression": "bored",
+          "position": "right"
+        }
+      ],
+      "props": [
+        "matching_family_sweaters"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "The two cousins wear the matching family Christmas sweaters. One is still holding his mom's hand."
+    },
+    {
+      "id": 16,
+      "start": 19.01,
+      "end": 20.62,
+      "dur": 1.61,
+      "line": "At 9, you write your wish list.",
+      "type": "medium",
+      "set": "kitchen_table",
+      "characters": [
+        {
+          "who": "you",
+          "age": 9,
+          "expression": "excited",
+          "position": "center"
+        }
+      ],
+      "props": [
+        "wish_list_long"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "You (9) at the kitchen table; the wish list unrolls off the table onto the floor.",
+      "accent": "9"
+    },
+    {
+      "id": 17,
+      "start": 20.62,
+      "end": 22.06,
+      "dur": 1.44,
+      "line": "Mom draws a line down the middle:",
+      "type": "prop",
+      "set": "kitchen_table_top",
+      "characters": [
+        {
+          "who": "mom_hand",
+          "expression": "neutral",
+          "position": "center"
+        }
+      ],
+      "props": [
+        "wish_list_split",
+        "marker"
+      ],
+      "bubble": null,
+      "camera": "line draws on",
+      "gag": "Overhead: Mom's hand drags a marker straight down the page."
+    },
+    {
+      "id": 18,
+      "start": 22.06,
+      "end": 23.87,
+      "dur": 1.81,
+      "line": "birthday on the left, Christmas on the right.",
+      "type": "prop",
+      "set": "kitchen_table_top",
+      "characters": [],
+      "props": [
+        "wish_list_split_labeled"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "Headings pop in: 'BIRTHDAY' (cake icon) | 'CHRISTMAS' (tree icon). Same paper."
+    },
+    {
+      "id": 19,
+      "start": 23.87,
+      "end": 25.28,
+      "dur": 1.41,
+      "line": "Same piece of paper, same month.",
+      "type": "medium",
+      "set": "kitchen_table",
+      "characters": [
+        {
+          "who": "you",
+          "age": 9,
+          "expression": "deadpan",
+          "position": "right"
+        },
+        {
+          "who": "mom",
+          "expression": "happy",
+          "position": "left"
+        }
+      ],
+      "props": [
+        "wish_list_split_labeled"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "You hold up the half-list, deadpan. Mom gives a cheerful thumbs-up."
+    },
+    {
+      "id": 20,
+      "start": 25.28,
+      "end": 26.69,
+      "dur": 1.41,
+      "line": "Your sister's birthday is in July.",
+      "type": "wide",
+      "set": "backyard_summer",
+      "characters": [
+        {
+          "who": "sister",
+          "age": 7,
+          "expression": "excited",
+          "position": "center"
+        }
+      ],
+      "props": [
+        "calendar_july",
+        "balloons",
+        "sun",
+        "gift_pile_party"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "Sunny backyard, bunting, a 'JULY' calendar page; sister in a party hat with a full pile of gifts."
+    },
+    {
+      "id": 21,
+      "start": 26.69,
+      "end": 28.3,
+      "dur": 1.61,
+      "line": "Christmas morning, you secretly count her gifts.",
+      "type": "wide",
+      "set": "living_room_tree",
+      "characters": [
+        {
+          "who": "you",
+          "age": 9,
+          "expression": "sly",
+          "position": "left"
+        }
+      ],
+      "props": [
+        "gift_pile_sister",
+        "christmas_tree"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "You peek from behind the tree, finger pointing at each of her gifts. Tiny numbers float up: 1, 2, 3…"
+    },
+    {
+      "id": 22,
+      "start": 28.3,
+      "end": 29.07,
+      "dur": 0.77,
+      "line": "Then yours.",
+      "type": "close-up",
+      "set": "living_room_tree_blur",
+      "characters": [
+        {
+          "who": "you",
+          "age": 9,
+          "expression": "focused",
+          "position": "center"
+        }
+      ],
+      "props": [
+        "gift_pile_you"
+      ],
+      "bubble": null,
+      "camera": "slow push",
+      "gag": "You count your own pile, tongue out in concentration."
+    },
+    {
+      "id": 23,
+      "start": 29.07,
+      "end": 29.88,
+      "dur": 0.81,
+      "line": "Exactly the same.",
+      "type": "prop",
+      "set": "living_room_floor_blur",
+      "characters": [],
+      "props": [
+        "two_equal_gift_piles",
+        "equals_badge"
+      ],
+      "bubble": null,
+      "camera": "pop-in",
+      "gag": "Two identical piles side by side with a yellow '=' badge between them (born's 'AGE 1 = AGE 8' layout)."
+    },
+    {
+      "id": 24,
+      "start": 29.88,
+      "end": 31.1,
+      "dur": 1.21,
+      "line": "Then nothing until next December.",
+      "type": "prop",
+      "set": "plain_wall",
+      "characters": [],
+      "props": [
+        "calendar_flip_jan_to_nov"
+      ],
+      "bubble": null,
+      "camera": "calendar pages flip",
+      "gag": "Calendar pages flip January → November. Every page empty. A tumbleweed rolls past."
+    },
+    {
+      "id": 25,
+      "start": 31.1,
+      "end": 32.31,
+      "dur": 1.21,
+      "line": "She gets July and December.",
+      "type": "medium",
+      "set": "living_room_tree",
+      "characters": [
+        {
+          "who": "sister",
+          "age": 8,
+          "expression": "excited",
+          "position": "left"
+        }
+      ],
+      "props": [
+        "gift_pile_summer",
+        "gift_pile_winter"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "Sister sits between two piles: one with sunglasses on top, one with a Santa hat."
+    },
+    {
+      "id": 26,
+      "start": 32.31,
+      "end": 33.12,
+      "dur": 0.81,
+      "line": "You get December.",
+      "type": "close-up",
+      "set": "living_room_tree_blur",
+      "characters": [
+        {
+          "who": "you",
+          "age": 9,
+          "expression": "deadpan",
+          "position": "center"
+        }
+      ],
+      "props": [
+        "gift_single_small"
+      ],
+      "bubble": null,
+      "camera": "slow push",
+      "gag": "You holding one small pile; a single reindeer stares back from the paper."
+    },
+    {
+      "id": 27,
+      "start": 33.12,
+      "end": 34.76,
+      "dur": 1.64,
+      "line": "At 13, your uncle finally says happy birthday,",
+      "type": "medium",
+      "set": "living_room_couch",
+      "characters": [
+        {
+          "who": "you",
+          "age": 13,
+          "expression": "neutral",
+          "position": "center"
+        }
+      ],
+      "props": [
+        "phone"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "You (13) on the couch, phone buzzes; you sit up hopeful.",
+      "accent": "13"
+    },
+    {
+      "id": 28,
+      "start": 34.76,
+      "end": 35.53,
+      "dur": 0.77,
+      "line": "on December 25th,",
+      "type": "prop",
+      "set": "plain_wall",
+      "characters": [],
+      "props": [
+        "calendar_dec_25"
+      ],
+      "bubble": null,
+      "camera": "pop-in",
+      "gag": "Calendar page 'DECEMBER 25' with holly in the corner (like born's 'SEPTEMBER 9' prop)."
+    },
+    {
+      "id": 29,
+      "start": 35.53,
+      "end": 36.74,
+      "dur": 1.21,
+      "line": "in the family group chat.",
+      "type": "prop",
+      "set": "phone_screen",
+      "characters": [
+        {
+          "who": "uncle",
+          "expression": "neutral",
+          "position": "center"
+        }
+      ],
+      "props": [
+        "group_chat_screen"
+      ],
+      "bubble": null,
+      "camera": "slow push",
+      "gag": "Phone: chat 'FAMILY'. Uncle: 'MERRY CHRISTMAS EVERYONE!!' then a second bubble 'OH AND HBD KIDDO'. Your read receipt: seen."
+    },
+    {
+      "id": 30,
+      "start": 36.74,
+      "end": 38.38,
+      "dur": 1.64,
+      "line": "At 15, people ask when your birthday is,",
+      "type": "medium",
+      "set": "school_hallway",
+      "characters": [
+        {
+          "who": "you",
+          "age": 15,
+          "expression": "neutral",
+          "position": "center"
+        },
+        {
+          "who": "classmate",
+          "age": 15,
+          "expression": "happy",
+          "position": "left"
+        },
+        {
+          "who": "classmate2",
+          "age": 15,
+          "expression": "happy",
+          "position": "right"
+        }
+      ],
+      "props": [
+        "lockers"
+      ],
+      "bubble": {
+        "speaker": "classmate",
+        "text": "WHEN'S YOUR BIRTHDAY?"
+      },
+      "camera": "static",
+      "gag": "Hallway with lockers; two classmates lean in.",
+      "accent": "15"
+    },
+    {
+      "id": 31,
+      "start": 38.38,
+      "end": 39.99,
+      "dur": 1.61,
+      "line": "and you just say \"around the holidays.\"",
+      "type": "close-up",
+      "set": "school_hallway_blur",
+      "characters": [
+        {
+          "who": "you",
+          "age": 15,
+          "expression": "awkward",
+          "position": "center"
+        }
+      ],
+      "props": [],
+      "bubble": {
+        "speaker": "you",
+        "text": "AROUND THE HOLIDAYS."
+      },
+      "camera": "slow push",
+      "gag": "You shrug, sweat drop."
+    },
+    {
+      "id": 32,
+      "start": 39.99,
+      "end": 41.03,
+      "dur": 1.04,
+      "line": "The real date always gets",
+      "type": "medium",
+      "set": "school_hallway",
+      "characters": [
+        {
+          "who": "you",
+          "age": 15,
+          "expression": "hopeful",
+          "position": "right"
+        },
+        {
+          "who": "classmate",
+          "age": 15,
+          "expression": "neutral",
+          "position": "left"
+        }
+      ],
+      "props": [
+        "calendar_card_december"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "You hold up a small calendar card with your date circled."
+    },
+    {
+      "id": 33,
+      "start": 41.03,
+      "end": 42.04,
+      "dur": 1.01,
+      "line": "\"Ohh, right before Christmas.\"",
+      "type": "close-up",
+      "set": "school_hallway_blur",
+      "characters": [
+        {
+          "who": "classmate",
+          "age": 15,
+          "expression": "pitying",
+          "position": "center"
+        }
+      ],
+      "props": [],
+      "bubble": {
+        "speaker": "classmate",
+        "text": "OHH, RIGHT BEFORE CHRISTMAS."
+      },
+      "camera": "slow push",
+      "gag": "Classmate tilts head, pitying face, pats your shoulder."
+    },
+    {
+      "id": 34,
+      "start": 42.04,
+      "end": 43.06,
+      "dur": 1.01,
+      "line": "You look it up.",
+      "type": "medium",
+      "set": "bedroom_night",
+      "characters": [
+        {
+          "who": "you",
+          "age": 15,
+          "expression": "focused",
+          "position": "center"
+        }
+      ],
+      "props": [
+        "phone_glow",
+        "moon_window"
+      ],
+      "bubble": null,
+      "camera": "slow push",
+      "gag": "Dark-blue bedroom, moon in window, phone lights your face blue."
+    },
+    {
+      "id": 35,
+      "start": 43.06,
+      "end": 45.26,
+      "dur": 2.21,
+      "line": "Christmas Day is the rarest birthday in the U.S.",
+      "type": "science",
+      "set": "infographic",
+      "characters": [],
+      "props": [
+        "bar_chart_dec_births"
+      ],
+      "bubble": null,
+      "camera": "bars grow",
+      "gag": "Bars for Dec 20–30 grow; Dec 25 bar is the shortest, circled in red.",
+      "finding": "CHRISTMAS DAY = THE RAREST BIRTHDAY IN THE U.S.",
+      "citation": "U.S. births by day, CDC / SSA data via FiveThirtyEight"
+    },
+    {
+      "id": 36,
+      "start": 45.26,
+      "end": 46.68,
+      "dur": 1.41,
+      "line": "Doctors don't plan deliveries for it.",
+      "type": "science",
+      "set": "infographic",
+      "characters": [
+        {
+          "who": "doctor",
+          "expression": "neutral",
+          "position": "center"
+        }
+      ],
+      "props": [
+        "calendar_dec_25_crossed"
+      ],
+      "bubble": null,
+      "camera": "pop-in",
+      "gag": "Doctor head next to a Dec 25 calendar square with a red X; a 'scheduled C-section' clipboard skips over it.",
+      "finding": "FEWER PLANNED DELIVERIES ON HOLIDAYS",
+      "citation": "U.S. births by day, CDC / SSA data via FiveThirtyEight"
+    },
+    {
+      "id": 37,
+      "start": 46.68,
+      "end": 48.29,
+      "dur": 1.61,
+      "line": "Even the hospital takes the holiday off.",
+      "type": "wide",
+      "set": "hospital_exterior",
+      "characters": [],
+      "props": [
+        "closed_for_holiday_sign",
+        "wreath",
+        "snow"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "Hospital doors with a wreath and a hand-written 'CLOSED FOR THE HOLIDAY' sign; snow piling on the steps."
+    },
+    {
+      "id": 38,
+      "start": 48.29,
+      "end": 50.5,
+      "dur": 2.21,
+      "line": "At 17, Grandma's gift shows up in confetti paper again.",
+      "type": "wide",
+      "set": "grandma_living_room",
+      "characters": [
+        {
+          "who": "you",
+          "age": 17,
+          "expression": "neutral",
+          "position": "right"
+        },
+        {
+          "who": "grandma",
+          "expression": "happy",
+          "position": "left"
+        }
+      ],
+      "props": [
+        "gift_confetti",
+        "armchair",
+        "doilies"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "Grandma's living room (floral wallpaper, armchair). You (17) hold the confetti box.",
+      "accent": "17"
+    },
+    {
+      "id": 39,
+      "start": 50.5,
+      "end": 51.71,
+      "dur": 1.21,
+      "line": "You finally ask her why.",
+      "type": "medium",
+      "set": "grandma_living_room",
+      "characters": [
+        {
+          "who": "you",
+          "age": 17,
+          "expression": "curious",
+          "position": "right"
+        },
+        {
+          "who": "grandma",
+          "expression": "neutral",
+          "position": "left"
+        }
+      ],
+      "props": [
+        "gift_confetti"
+      ],
+      "bubble": {
+        "speaker": "you",
+        "text": "WHY ALWAYS CONFETTI?"
+      },
+      "camera": "static",
+      "gag": "Two-shot over the confetti box."
+    },
+    {
+      "id": 40,
+      "start": 51.71,
+      "end": 52.48,
+      "dur": 0.77,
+      "line": "She grins.",
+      "type": "close-up",
+      "set": "grandma_living_room_blur",
+      "characters": [
+        {
+          "who": "grandma",
+          "expression": "grin",
+          "position": "center"
+        }
+      ],
+      "props": [],
+      "bubble": null,
+      "camera": "slow push",
+      "gag": "Grandma's big grin, glasses glint."
+    },
+    {
+      "id": 41,
+      "start": 52.48,
+      "end": 54.32,
+      "dur": 1.84,
+      "line": "\"I was born on December 22nd.",
+      "type": "close-up",
+      "set": "grandma_living_room_blur",
+      "characters": [
+        {
+          "who": "grandma",
+          "expression": "warm",
+          "position": "center"
+        }
+      ],
+      "props": [],
+      "bubble": {
+        "speaker": "grandma",
+        "text": "I WAS BORN ON DECEMBER 22ND."
+      },
+      "camera": "slow push",
+      "gag": "Hold longer: the reveal.",
+      "hold": "long"
+    },
+    {
+      "id": 42,
+      "start": 54.32,
+      "end": 56.76,
+      "dur": 2.44,
+      "line": "Nobody ever wrapped my birthday in anything but holly.\"",
+      "type": "prop",
+      "set": "grandma_living_room_blur",
+      "characters": [],
+      "props": [
+        "old_photo_holly_gift"
+      ],
+      "bubble": {
+        "speaker": "grandma",
+        "text": "NOBODY EVER WRAPPED MY BIRTHDAY IN ANYTHING BUT HOLLY."
+      },
+      "camera": "slow push",
+      "gag": "Old sepia photo frame: little Grandma holding a holly-wrapped gift, same deadpan face you had.",
+      "hold": "long"
+    },
+    {
+      "id": 43,
+      "start": 56.76,
+      "end": 58.0,
+      "dur": 1.24,
+      "line": "That year, for the first time,",
+      "type": "medium",
+      "set": "kitchen_table",
+      "characters": [
+        {
+          "who": "you",
+          "age": 17,
+          "expression": "focused",
+          "position": "center"
+        }
+      ],
+      "props": [
+        "confetti_paper_roll",
+        "scissors",
+        "tape"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "You unroll confetti paper across the kitchen table."
+    },
+    {
+      "id": 44,
+      "start": 58.0,
+      "end": 59.84,
+      "dur": 1.84,
+      "line": "you buy confetti paper for her.",
+      "type": "medium",
+      "set": "grandma_living_room",
+      "characters": [
+        {
+          "who": "you",
+          "age": 17,
+          "expression": "happy",
+          "position": "right"
+        },
+        {
+          "who": "grandma",
+          "expression": "teary_happy",
+          "position": "left"
+        }
+      ],
+      "props": [
+        "gift_confetti",
+        "hearts"
+      ],
+      "bubble": null,
+      "camera": "hearts float",
+      "gag": "You hand Grandma a confetti box; she hugs it, hearts float up.",
+      "hold": "long"
+    },
+    {
+      "id": 45,
+      "start": 59.84,
+      "end": 60.85,
+      "dur": 1.01,
+      "line": "And there's good news.",
+      "type": "close-up",
+      "set": "living_room_tree_blur",
+      "characters": [
+        {
+          "who": "you",
+          "age": 17,
+          "expression": "happy",
+          "position": "center"
+        }
+      ],
+      "props": [
+        "star_icon"
+      ],
+      "bubble": null,
+      "camera": "pop-in",
+      "gag": "You smile; a yellow star badge pops beside your head (born's shield-icon cutaway)."
+    },
+    {
+      "id": 46,
+      "start": 60.85,
+      "end": 62.89,
+      "dur": 2.04,
+      "line": "You're not alone. Around 300,000 Americans are born every December,",
+      "type": "science",
+      "set": "infographic",
+      "characters": [],
+      "props": [
+        "crowd_heads_purple"
+      ],
+      "bubble": null,
+      "camera": "heads pop in",
+      "gag": "Grid of small heads pops in row by row, every one in a purple top.",
+      "finding": "~300,000 AMERICANS ARE BORN EVERY DECEMBER",
+      "citation": "~3.6M U.S. births per year, CDC / NCHS"
+    },
+    {
+      "id": 47,
+      "start": 62.89,
+      "end": 65.09,
+      "dur": 2.21,
+      "line": "and every single one of them knows the reindeer paper.",
+      "type": "science",
+      "set": "infographic",
+      "characters": [],
+      "props": [
+        "crowd_heads_purple",
+        "gift_reindeer_small"
+      ],
+      "bubble": null,
+      "camera": "pop-in",
+      "gag": "Each head now holds a tiny reindeer-paper box; all faces deadpan.",
+      "finding": "~300,000 AMERICANS ARE BORN EVERY DECEMBER",
+      "citation": "~3.6M U.S. births per year, CDC / NCHS"
+    },
+    {
+      "id": 48,
+      "start": 65.09,
+      "end": 66.71,
+      "dur": 1.61,
+      "line": "At 30, it's your son's first birthday.",
+      "type": "wide",
+      "set": "living_room_tree",
+      "characters": [
+        {
+          "who": "you",
+          "age": 30,
+          "expression": "happy",
+          "position": "center"
+        },
+        {
+          "who": "son",
+          "age": 1,
+          "expression": "happy",
+          "position": "high-chair"
+        }
+      ],
+      "props": [
+        "high_chair",
+        "cake_one_candle",
+        "christmas_tree"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "Mirror of shot 3: now your son is in the high chair with the tiny cake.",
+      "accent": "30"
+    },
+    {
+      "id": 49,
+      "start": 66.71,
+      "end": 68.52,
+      "dur": 1.81,
+      "line": "Your aunt walks in with one gift bag.",
+      "type": "medium",
+      "set": "living_room_doorway",
+      "characters": [
+        {
+          "who": "aunt",
+          "expression": "happy",
+          "position": "door"
+        }
+      ],
+      "props": [
+        "single_gift_bag",
+        "snow_window"
+      ],
+      "bubble": null,
+      "camera": "aunt slides in from left",
+      "gag": "Mirror of shot 4: same aunt, grayer hair and glasses, same bag held up like a trophy."
+    },
+    {
+      "id": 50,
+      "start": 68.52,
+      "end": 69.73,
+      "dur": 1.21,
+      "line": "\"This counts for both, okay?\"",
+      "type": "close-up",
+      "set": "living_room_tree_blur",
+      "characters": [
+        {
+          "who": "aunt",
+          "expression": "wink",
+          "position": "center"
+        }
+      ],
+      "props": [
+        "single_gift_bag"
+      ],
+      "bubble": {
+        "speaker": "aunt",
+        "text": "THIS COUNTS FOR BOTH, OKAY?"
+      },
+      "camera": "slow push",
+      "gag": "Mirror of shot 5: same wink and thumbs-up."
+    },
+    {
+      "id": 51,
+      "start": 69.73,
+      "end": 70.97,
+      "dur": 1.24,
+      "line": "You take the bag, you smile,",
+      "type": "medium",
+      "set": "living_room_tree",
+      "characters": [
+        {
+          "who": "you",
+          "age": 30,
+          "expression": "smile",
+          "position": "right"
+        },
+        {
+          "who": "aunt",
+          "expression": "happy",
+          "position": "left"
+        }
+      ],
+      "props": [
+        "single_gift_bag"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "You take the bag with a knowing smile."
+    },
+    {
+      "id": 52,
+      "start": 70.97,
+      "end": 72.58,
+      "dur": 1.61,
+      "line": "and you wrap it again. In confetti.",
+      "type": "prop",
+      "set": "kitchen_table_top",
+      "characters": [
+        {
+          "who": "you_hands",
+          "age": 30,
+          "expression": "neutral",
+          "position": "center"
+        }
+      ],
+      "props": [
+        "single_gift_bag",
+        "confetti_paper_roll",
+        "tape"
+      ],
+      "bubble": null,
+      "camera": "confetti burst",
+      "gag": "Overhead: your hands wrap the gift bag in Grandma's confetti paper; small confetti burst."
+    },
+    {
+      "id": 53,
+      "start": 72.58,
+      "end": 73.99,
+      "dur": 1.41,
+      "line": "Born in December? Drop your birthday.",
+      "type": "endcard",
+      "set": "endcard_navy",
+      "characters": [],
+      "props": [
+        "polaroid_your_month",
+        "follow_pill"
+      ],
+      "bubble": null,
+      "camera": "polaroid drops in",
+      "gag": "Polaroid 'YOUR MONTH' showing the December calendar page + pill 'Born in December? Follow'."
+    },
+    {
+      "id": 54,
+      "start": 73.99,
+      "end": 75.0,
+      "dur": 1.01,
+      "line": "Follow for your month.",
+      "type": "medium",
+      "set": "living_room_tree",
+      "characters": [
+        {
+          "who": "you",
+          "age": 30,
+          "expression": "smile",
+          "position": "right"
+        },
+        {
+          "who": "son",
+          "age": 1,
+          "expression": "happy",
+          "position": "right-arm"
+        },
+        {
+          "who": "aunt",
+          "expression": "surprised",
+          "position": "left"
+        }
+      ],
+      "props": [
+        "single_gift_bag_confetti",
+        "calendar_december",
+        "christmas_tree"
+      ],
+      "bubble": null,
+      "camera": "static",
+      "gag": "LOOP: exact framing of shot 1; the bag is now wrapped in confetti, aunt surprised. Cuts straight back into shot 1.",
+      "questionBox": "DECEMBER BIRTHDAY?",
+      "accent": "30"
+    }
+  ]
+}
