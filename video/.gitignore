@@ -1,0 +1,7 @@
+node_modules/
+out/*.mp4
+!out/december_v1.mp4
+!out/december_v2.mp4
+out/tmp/
+public/*.wav
+.cache/

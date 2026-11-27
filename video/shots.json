@@ -7,7 +7,8 @@
     "label": "BORN IN DECEMBER",
     "labelColor": "#673BD7",
     "heroTop": "#7133F0",
-    "timing": "ESTIMATED from word counts at 4.3 wps scaled to 75s; replaced by real VO timings in step 4"
+    "timing": "ESTIMATED from word counts at 4.3 wps scaled to 75s; replaced by real VO timings in step 4",
+    "notes": "Bubbles only for lines the narrator says. Shot 53 end card (~1.5s), video ends on loop shot 54."
   },
   "shots": [
     {
@@ -740,10 +741,7 @@
       "props": [
         "lockers"
       ],
-      "bubble": {
-        "speaker": "classmate",
-        "text": "WHEN'S YOUR BIRTHDAY?"
-      },
+      "bubble": null,
       "camera": "static",
       "gag": "Hallway with lockers; two classmates lean in.",
       "accent": "15"
@@ -964,10 +962,7 @@
       "props": [
         "gift_confetti"
       ],
-      "bubble": {
-        "speaker": "you",
-        "text": "WHY ALWAYS CONFETTI?"
-      },
+      "bubble": null,
       "camera": "static",
       "gag": "Two-shot over the confetti box."
     },
