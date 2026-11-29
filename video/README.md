@@ -26,3 +26,11 @@ Original music-box loop generated in `scripts/voice.py` (`make_music`), mixed 20
 
 ## QA
 `node scripts/qa-stills.mjs out/qa --times 0,0.5,2,10,25,40,50,60,70,last` and `--shots` (one still per shot + grid).
+
+## Visuals + SFX only (current deliverable)
+The render has **no voice, no captions, no music** (you add those in CapCut).
+```bash
+npm run render:visuals   # scripts/sfx.py -> out/december_sfx.wav + cue list, then out/december_visuals_v2.mp4
+```
+Shot timings still come from `src/data/timeline.json` (the draft-voice timings), so the cuts line up with a read at the same pace.
+See `../reference/COMPARE_SECOND_BY_SECOND.md` and `../CAPTION_SPEC.md`.

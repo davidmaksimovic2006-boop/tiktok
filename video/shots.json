@@ -43,13 +43,10 @@
         "calendar_december",
         "christmas_tree"
       ],
-      "bubble": {
-        "speaker": "aunt",
-        "text": "THIS COUNTS FOR BOTH, OKAY?"
-      },
+      "bubble": null,
       "camera": "static",
-      "gag": "FRAME 0 = final scene. Aunt holds up ONE small gift bag; you (30) hold baby son with a '1' party hat; deadpan stare at the bag. Bubble pops at 0.5s.",
-      "questionBox": "DECEMBER BIRTHDAY?",
+      "gag": "FRAME 0 = final scene (reference hook layout): aunt holds ONE gift bag already wrapped in confetti paper, you (30) hold your son in a '1' party hat, tags flutter around the bag, rug + cake + gift on the floor. 'BORN IN DECEMBER?' box pops 45%->100% in 0.25 s. No speech bubble (the line isn't spoken here).",
+      "questionBox": "BORN IN DECEMBER?",
       "accent": "30"
     },
     {
@@ -66,7 +63,7 @@
       ],
       "bubble": null,
       "camera": "slow push",
-      "gag": "Big wall calendar page 'DECEMBER'. One date square holds BOTH a cake icon and a tiny tree icon, squeezed together."
+      "gag": "Merged into the hook (shot 1 holds until the end of the title, like the reference's first cut at ~2.6 s)."
     },
     {
       "id": 3,
@@ -1329,8 +1326,8 @@
       ],
       "bubble": null,
       "camera": "static",
-      "gag": "LOOP: exact framing of shot 1; the bag is now wrapped in confetti, aunt surprised. Cuts straight back into shot 1.",
-      "questionBox": "DECEMBER BIRTHDAY?",
+      "gag": "LOOP: exact framing of shot 1 (aunt surprised, you grinning), loops straight back into frame 0.",
+      "questionBox": null,
       "accent": "30"
     }
   ]

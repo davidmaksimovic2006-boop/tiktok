@@ -2,7 +2,7 @@ import React from 'react';
 import {C} from '../theme';
 
 const OL = C.outline;
-const st = {stroke: OL, strokeWidth: 5, strokeLinejoin: 'round' as const};
+const st = {stroke: OL, strokeWidth: 7, strokeLinejoin: 'round' as const};
 
 export type Paper = 'reindeer' | 'confetti' | 'holly' | 'plain' | 'party';
 

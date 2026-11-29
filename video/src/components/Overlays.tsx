@@ -10,21 +10,43 @@ export const popScale = (f: number, delay = 0, dur = 8) => {
 };
 export const popOpacity = (f: number, delay = 0) => interpolate(f - delay, [0, 2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
+/** Reference layout: pill centered at y~145 (7.6%), ~440x76, dark outline, white heavy caps. */
 export const SeriesLabel: React.FC<{text: string}> = ({text}) => (
-  <div style={{position: 'absolute', top: 284, left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 50}}>
-    <div style={{background: C.label, color: '#fff', fontFamily: FONT, fontWeight: 900, fontSize: 30, letterSpacing: 1.5, padding: '9px 30px 10px', borderRadius: 40, border: '3px solid #4A23A8', boxShadow: '0 3px 0 rgba(0,0,0,0.18)', lineHeight: 1.1}}>
+  <div style={{position: 'absolute', top: 106, left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 50}}>
+    <div style={{background: C.label, color: '#fff', fontFamily: FONT, fontWeight: 900, fontSize: 40, letterSpacing: 1, padding: '12px 40px 14px', borderRadius: 50, border: `5px solid ${C.outline}`, lineHeight: 1.1}}>
       {text}
     </div>
   </div>
 );
 
+/** Hook box: pops from ~45% to full size in 0.25 s (reference 0.0 s -> 0.25 s), then sits still until the cut. */
 export const QuestionBox: React.FC<{text: string; f: number; animate?: boolean}> = ({text, f, animate}) => {
-  const s = animate ? popScale(f, 0, 7) : 1;
+  const s = animate ? interpolate(f, [0, 5, 7.5], [0.45, 1.07, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)}) : 1;
   return (
-    <div style={{position: 'absolute', top: 372, left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 40}}>
-      <div style={{transform: `scale(${s})`, minWidth: 860, whiteSpace: 'nowrap', boxSizing: 'border-box', background: '#FDFDFC', border: `5px solid ${C.outline}`, borderRadius: 18, boxShadow: '0 8px 0 rgba(0,0,0,0.16)', padding: '24px 30px 26px', textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 72, lineHeight: 1, color: C.qText, letterSpacing: -0.5}}>
+    <div style={{position: 'absolute', top: 300, left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 40}}>
+      <div style={{transform: `scale(${s})`, whiteSpace: 'nowrap', background: '#FFFFFF', border: `6px solid ${C.outline}`, borderRadius: 20, boxShadow: `0 8px 0 ${C.outline}`, padding: '22px 44px 24px', textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 74, lineHeight: 1, color: C.qText}}>
         {text}
       </div>
+    </div>
+  );
+};
+
+/** Corner tear-off calendar "DEC / AGE / n" (reference top-right), flips when the age changes. */
+export const AgeCalendar: React.FC<{age: number; prev?: number; f: number}> = ({age, prev, f}) => {
+  const flip = prev !== undefined && prev !== age ? interpolate(f, [0, 8], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 1;
+  const page = (n: number, style: React.CSSProperties = {}) => (
+    <div style={{position: 'absolute', inset: 0, background: '#fff', border: `5px solid ${C.outline}`, borderRadius: 14, overflow: 'hidden', ...style}}>
+      <div style={{background: '#E2352F', borderBottom: `5px solid ${C.outline}`, color: '#fff', fontFamily: FONT, fontWeight: 900, fontSize: 30, textAlign: 'center', lineHeight: '44px'}}>DEC</div>
+      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 20, color: '#868E96', textAlign: 'center', marginTop: 6}}>AGE</div>
+      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 64, color: '#212529', textAlign: 'center', lineHeight: '66px'}}>{n}</div>
+    </div>
+  );
+  return (
+    <div style={{position: 'absolute', left: 908, top: 262, width: 140, height: 175, zIndex: 45}}>
+      {page(age)}
+      {flip < 1 && prev !== undefined && page(prev, {transformOrigin: '50% 0%', transform: `rotateX(${flip * 100}deg) rotate(${flip * -14}deg) translateY(${flip * 60}px)`, opacity: 1 - flip * 0.6})}
+      <div style={{position: 'absolute', left: 28, top: -12, width: 18, height: 18, borderRadius: 9, background: '#ADB5BD', border: `4px solid ${C.outline}`}} />
+      <div style={{position: 'absolute', right: 28, top: -12, width: 18, height: 18, borderRadius: 9, background: '#ADB5BD', border: `4px solid ${C.outline}`}} />
     </div>
   );
 };
@@ -42,7 +64,7 @@ export const SpeechBubble: React.FC<BubbleSpec & {f: number}> = ({text, x, y, ta
   if (s === 0) return null;
   // tail: a triangle from the bubble edge toward (tailX, tailY)
   const bx = x - w / 2;
-  const fs = 40, perLine = Math.max(6, Math.floor((w - 40) / (fs * 0.68)));
+  const fs = 42, perLine = Math.max(6, Math.floor((w - 40) / (fs * 0.68)));
   const words = text.split(' ');
   let lines = 1, cur = 0;
   for (const wd of words) { if (cur + wd.length + (cur ? 1 : 0) > perLine) { lines++; cur = wd.length; } else cur += wd.length + (cur ? 1 : 0); }
@@ -51,9 +73,9 @@ export const SpeechBubble: React.FC<BubbleSpec & {f: number}> = ({text, x, y, ta
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, zIndex: 35, transformOrigin: `${tailX}px ${tailY}px`, transform: `scale(${s})`}}>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-        <path d={`M ${tailX * 0.25 + x * 0.75 - 24} ${by} L ${tailX} ${tailY} L ${tailX * 0.25 + x * 0.75 + 24} ${by} Z`} fill="#fff" stroke={C.outline} strokeWidth={5} strokeLinejoin="round" />
+        <path d={`M ${tailX * 0.25 + x * 0.75 - 24} ${by} L ${tailX} ${tailY} L ${tailX * 0.25 + x * 0.75 + 24} ${by} Z`} fill="#fff" stroke={C.outline} strokeWidth={6} strokeLinejoin="round" />
       </svg>
-      <div style={{position: 'absolute', left: bx, top: y, width: w, boxSizing: 'border-box', background: '#fff', border: `5px solid ${C.outline}`, borderRadius: 24, padding: '16px 20px 18px', fontFamily: FONT, fontWeight: 900, fontSize: fs, lineHeight: 1.12, color: '#1C1C1C', textAlign: 'center', boxShadow: '0 5px 0 rgba(0,0,0,0.12)'}}>
+      <div style={{position: 'absolute', left: bx, top: y, width: w, boxSizing: 'border-box', background: '#fff', border: `6px solid ${C.outline}`, borderRadius: 24, padding: '16px 20px 18px', fontFamily: FONT, fontWeight: 900, fontSize: fs, lineHeight: 1.12, color: '#111', textAlign: 'center', boxShadow: `0 6px 0 ${C.outline}`}}>
         {text}
       </div>
       {/* cover the tail's base line so the bubble reads as one shape */}
@@ -84,12 +106,11 @@ export const Captions: React.FC<{caps: {text: string; start: number; end: number
 };
 
 export const FindingBox: React.FC<{finding: string; citation: string; f: number}> = ({finding, citation, f}) => (
-  <div style={{position: 'absolute', top: 370, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 40, transform: `scale(${popScale(f, 0, 7)})`}}>
-    <div style={{maxWidth: 920, background: '#fff', border: `5px solid ${C.crimson}`, borderRadius: 8, padding: '14px 26px 16px', fontFamily: FONT, fontWeight: 900, fontSize: 50, lineHeight: 1.1, color: C.crimson, textAlign: 'center'}}>
-      {finding}
-    </div>
-    <div style={{marginTop: 10, maxWidth: 900, background: '#fff', border: `2.5px solid ${C.outline}`, borderRadius: 4, padding: '5px 16px 6px', fontFamily: FONT, fontWeight: 800, fontSize: 24, color: '#33302E', textAlign: 'center'}}>
-      {citation}
+  <div style={{position: 'absolute', top: 300, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 40, transform: `scale(${popScale(f, 0, 7)})`}}>
+    <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 24, color: '#4A4560', marginBottom: 10}}>{citation}</div>
+    <div style={{maxWidth: 940, background: '#fff', border: `6px solid ${C.outline}`, borderRadius: 18, overflow: 'hidden', boxShadow: `0 8px 0 ${C.outline}`}}>
+      <div style={{background: '#E2352F', color: '#fff', fontFamily: FONT, fontWeight: 900, fontSize: 30, textAlign: 'center', padding: '8px 20px', borderBottom: `6px solid ${C.outline}`}}>FACT</div>
+      <div style={{padding: '16px 30px 20px', fontFamily: FONT, fontWeight: 900, fontSize: 52, lineHeight: 1.1, color: '#1C1A2E', textAlign: 'center'}}>{finding}</div>
     </div>
   </div>
 );

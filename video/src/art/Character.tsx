@@ -14,7 +14,7 @@ export type CharProps = {
   x: number; y: number; s?: number; flip?: boolean;
   age: Age; skin: string; hair: Hair; hairColor: string; top: string; bottom?: string;
   expr?: Expr; arms?: Arms; glasses?: boolean; beard?: string; hat?: Hat; sweater?: boolean; coat?: boolean;
-  tie?: boolean; holdItem?: React.ReactNode; tilt?: number; frame?: number; seed?: number; onesie?: boolean;
+  tie?: boolean; holdItem?: React.ReactNode; tilt?: number; frame?: number; seed?: number; onesie?: boolean; talk?: boolean; hoodie?: boolean; still?: boolean;
 };
 
 const DIM: Record<Age, {R: number; th: number; tw: number; lh: number; al: number}> = {
@@ -25,7 +25,7 @@ const DIM: Record<Age, {R: number; th: number; tw: number; lh: number; al: numbe
 };
 
 const OL = C.outline;
-const SW = 5;
+const SW = 4.5;
 
 // ------------------------------------------------------------------ face
 type EyeKind = 'open' | 'half' | 'happy' | 'wink' | 'side' | 'wide' | 'teary' | 'blink';
@@ -68,19 +68,30 @@ const Eye: React.FC<{cx: number; cy: number; R: number; kind: EyeKind; skin: str
   if (kind === 'blink') {
     return <path d={`M ${cx - rx * 1.1} ${cy} L ${cx + rx * 1.1} ${cy}`} stroke={OL} strokeWidth={R * 0.06} strokeLinecap="round" />;
   }
-  const k = kind === 'wide' ? 1.18 : 1;
-  const dx = kind === 'side' ? R * 0.045 : 0;
+  const k = kind === 'wide' ? 1.15 : 1;
+  const ex = R * 0.165 * k, ey = R * 0.2 * k;
+  const dx = kind === 'side' ? R * 0.06 : 0;
+  const ir = R * 0.125 * k;
+  const id = `clip${Math.round(cx * 10)}${Math.round(cy * 10)}${Math.round(R)}`;
   return (
     <g>
-      <ellipse cx={cx + dx} cy={cy} rx={rx * k} ry={ry * k} fill="#2B1D18" />
-      <circle cx={cx + dx + rx * 0.35} cy={cy - ry * 0.4} r={rx * 0.38 * k} fill="#fff" />
-      <circle cx={cx + dx - rx * 0.3} cy={cy + ry * 0.45} r={rx * 0.16} fill="#fff" opacity={0.8} />
-      {kind === 'half' && (
-        <g>
-          <rect x={cx - rx * 1.6} y={cy - ry * 1.8} width={rx * 3.2} height={ry * 1.75} fill={skin} />
-          <path d={`M ${cx - rx * 1.25} ${cy - ry * 0.05} L ${cx + rx * 1.25} ${cy - ry * 0.05}`} stroke={OL} strokeWidth={R * 0.055} strokeLinecap="round" />
-        </g>
+      <clipPath id={id}><ellipse cx={cx} cy={cy} rx={ex} ry={ey} /></clipPath>
+      <ellipse cx={cx} cy={cy} rx={ex} ry={ey} fill="#fff" />
+      <g clipPath={`url(#${id})`}>
+        <circle cx={cx + dx} cy={cy + R * 0.02} r={ir} fill="#8A4B22" />
+        <circle cx={cx + dx} cy={cy + R * 0.02} r={ir * 0.72} fill="#5A2E12" />
+        <circle cx={cx + dx} cy={cy + R * 0.02} r={ir * 0.42} fill="#1A1210" />
+        <circle cx={cx + dx + ir * 0.38} cy={cy - ir * 0.3} r={ir * 0.32} fill="#fff" />
+        <circle cx={cx + dx - ir * 0.35} cy={cy + ir * 0.4} r={ir * 0.14} fill="#fff" />
+        {kind === 'half' && <rect x={cx - ex * 1.2} y={cy - ey * 1.2} width={ex * 2.4} height={ey * 1.15} fill={skin} />}
+      </g>
+      <ellipse cx={cx} cy={cy} rx={ex} ry={ey} fill="none" stroke={OL} strokeWidth={R * 0.045} />
+      {kind === 'half' ? (
+        <path d={`M ${cx - ex * 1.1} ${cy - ey * 0.05} L ${cx + ex * 1.1} ${cy - ey * 0.05}`} stroke={OL} strokeWidth={R * 0.06} strokeLinecap="round" />
+      ) : (
+        <path d={`M ${cx - ex * 1.05} ${cy - ey * 0.35} Q ${cx} ${cy - ey * 1.35} ${cx + ex * 1.05} ${cy - ey * 0.35}`} fill="none" stroke={OL} strokeWidth={R * 0.065} strokeLinecap="round" />
       )}
+      {kind !== 'half' && <path d={`M ${cx + (left ? -1 : 1) * ex * 0.95} ${cy - ey * 0.55} l ${(left ? -1 : 1) * R * 0.07} ${-R * 0.05}`} stroke={OL} strokeWidth={R * 0.04} strokeLinecap="round" />}
     </g>
   );
 };
@@ -284,20 +295,23 @@ export const Character: React.FC<CharProps> = (p) => {
   let [eye, brow, mouth] = EXPR[expr];
   // blink every ~3.3 s, staggered per character
   const f = p.frame ?? 0;
-  const ph = (f + (p.seed ?? 0) * 37) % 100;
-  if ((eye === 'open' || eye === 'side') && ph >= 95 && ph < 98) eye = 'blink';
+  const ph = (f + (p.seed ?? 0) * 37) % 76;
+  if ((eye === 'open' || eye === 'side' || eye === 'wide') && ph >= 72 && ph < 75) eye = 'blink';
+  const talkMouth: MouthKind = p.talk ? (Math.floor(f / 3) % 2 === 0 ? 'open' : mouth === 'grin' ? 'grin' : 'small') : mouth;
+  const bob = Math.sin((f + (p.seed ?? 0) * 13) / 7) * 4;
+  const sway = Math.sin((f + (p.seed ?? 0) * 29) / 19) * 2.2;
   const top = -lh - th;
   const headY = top - R * 0.82;
-  const bottom = p.bottom ?? '#4C5A7A';
+  const bottom = p.bottom ?? '#3B5BDB';
   const arms = p.arms ?? 'down';
   const armL = armPath(arms, -1, d, top);
   const armR = armPath(arms, 1, d, top);
   const thick = p.age === 'baby' ? 30 : p.age === 'kid' ? 34 : 38;
-  const tilt = p.tilt ?? 0;
+  const tilt = (p.tilt ?? 0) + (p.still ? 0 : sway);
   const st = {stroke: OL, strokeWidth: SW, strokeLinejoin: 'round' as const};
   const isBaby = p.age === 'baby';
   return (
-    <g transform={`translate(${p.x} ${p.y}) scale(${(p.flip ? -1 : 1) * s} ${s})`}>
+    <g transform={`translate(${p.x} ${p.y + (p.still ? 0 : bob * s)}) scale(${(p.flip ? -1 : 1) * s} ${s * (p.still ? 1 : 1 + Math.sin((f + (p.seed ?? 0) * 7) / 9) * 0.008)})`}>
       {/* shadow */}
       <ellipse cx={0} cy={2} rx={tw * 0.62} ry={14} fill="#000" opacity={0.08} />
       {/* legs */}
@@ -337,8 +351,17 @@ export const Character: React.FC<CharProps> = (p) => {
           <rect x={-tw * 0.42} y={top - 6} width={tw * 0.84} height={22} rx={11} fill="#F4F1EC" {...st} />
         </g>
       )}
+      {p.hoodie && !isBaby && (
+        <g>
+          <path d={`M ${-tw * 0.36} ${top + 2} Q 0 ${top + 46} ${tw * 0.36} ${top + 2} Q ${tw * 0.2} ${top + 22} 0 ${top + 24} Q ${-tw * 0.2} ${top + 22} ${-tw * 0.36} ${top + 2} Z`} fill={C.heroDark} stroke={OL} strokeWidth={SW} />
+          <path d={`M ${-tw * 0.1} ${top + 24} l -4 ${th * 0.32} M ${tw * 0.1} ${top + 24} l 4 ${th * 0.32}`} stroke="#fff" strokeWidth={5} strokeLinecap="round" />
+          <circle cx={-tw * 0.1 - 4} cy={top + 24 + th * 0.32} r={5} fill="#fff" stroke={OL} strokeWidth={2} />
+          <circle cx={tw * 0.1 + 4} cy={top + 24 + th * 0.32} r={5} fill="#fff" stroke={OL} strokeWidth={2} />
+          <path d={`M ${-tw * 0.3} ${-lh - th * 0.18} L ${tw * 0.3} ${-lh - th * 0.18}`} stroke={C.heroDark} strokeWidth={8} />
+        </g>
+      )}
       {p.tie && <path d={`M -9 ${top + 10} L 9 ${top + 10} L 6 ${top + 22} L 13 ${top + th * 0.7} L 0 ${top + th * 0.82} L -13 ${top + th * 0.7} L -6 ${top + 22} Z`} fill="#2B2F45" stroke={OL} strokeWidth={3} />}
-      {!p.tie && !p.coat && !p.sweater && !isBaby && (
+      {!p.tie && !p.coat && !p.sweater && !p.hoodie && !isBaby && (
         <path d={`M ${-tw * 0.16} ${top + 4} Q 0 ${top + 26} ${tw * 0.16} ${top + 4}`} fill="none" stroke={OL} strokeWidth={4} opacity={0.6} />
       )}
       {p.holdItem && (arms === 'hold' || arms === 'hug') && <g transform={`translate(0 ${armR.hand[1] - 6})`}>{p.holdItem}</g>}
@@ -357,19 +380,19 @@ export const Character: React.FC<CharProps> = (p) => {
           {p.beard && (
             <path d={`M ${-R * 0.88} ${R * 0.15} Q ${-R * 0.85} ${R * 0.95} 0 ${R * 0.98} Q ${R * 0.85} ${R * 0.95} ${R * 0.88} ${R * 0.15} Q ${R * 0.6} ${R * 0.55} ${R * 0.25} ${R * 0.48} Q 0 ${R * 0.42} ${-R * 0.25} ${R * 0.48} Q ${-R * 0.6} ${R * 0.55} ${-R * 0.88} ${R * 0.15} Z`} fill={p.beard} stroke={OL} strokeWidth={SW} />
           )}
-          <ellipse cx={-R * 0.56} cy={R * 0.33} rx={R * 0.16} ry={R * 0.09} fill={C.blush} opacity={0.85} />
-          <ellipse cx={R * 0.56} cy={R * 0.33} rx={R * 0.16} ry={R * 0.09} fill={C.blush} opacity={0.85} />
-          <Eye cx={-R * 0.36} cy={R * 0.1} R={R} kind={eye} skin={p.skin} left />
-          <Eye cx={R * 0.36} cy={R * 0.1} R={R} kind={eye} skin={p.skin} left={false} />
-          <Brow cx={-R * 0.36} cy={-R * 0.17} R={R} kind={brow} left />
-          <Brow cx={R * 0.36} cy={-R * 0.17} R={R} kind={brow} left={false} />
+          <ellipse cx={-R * 0.62} cy={R * 0.36} rx={R * 0.15} ry={R * 0.085} fill={C.blush} opacity={0.9} />
+          <ellipse cx={R * 0.62} cy={R * 0.36} rx={R * 0.15} ry={R * 0.085} fill={C.blush} opacity={0.9} />
+          <Eye cx={-R * 0.38} cy={R * 0.08} R={R} kind={eye} skin={p.skin} left />
+          <Eye cx={R * 0.38} cy={R * 0.08} R={R} kind={eye} skin={p.skin} left={false} />
+          <Brow cx={-R * 0.38} cy={-R * 0.26} R={R} kind={brow} left />
+          <Brow cx={R * 0.38} cy={-R * 0.26} R={R} kind={brow} left={false} />
           <path d={`M ${-R * 0.04} ${R * 0.27} q ${R * 0.04} ${R * 0.04} ${R * 0.08} 0`} fill="none" stroke={OL} strokeWidth={R * 0.035} strokeLinecap="round" opacity={0.6} />
-          <Mouth cx={0} cy={R * (p.beard ? 0.44 : 0.46)} R={R} kind={mouth} />
+          <Mouth cx={0} cy={R * (p.beard ? 0.46 : 0.5)} R={R} kind={talkMouth} />
           {hairFront(p.hair, R, p.hairColor)}
           {p.glasses && (
             <g fill="rgba(255,255,255,0.15)" stroke={OL} strokeWidth={R * 0.045}>
-              <circle cx={-R * 0.36} cy={R * 0.1} r={R * 0.21} />
-              <circle cx={R * 0.36} cy={R * 0.1} r={R * 0.21} />
+              <circle cx={-R * 0.38} cy={R * 0.08} r={R * 0.25} />
+              <circle cx={R * 0.38} cy={R * 0.08} r={R * 0.25} />
               <path d={`M ${-R * 0.15} ${R * 0.08} Q 0 ${-R * 0.0} ${R * 0.15} ${R * 0.08}`} fill="none" />
             </g>
           )}
@@ -386,22 +409,22 @@ type Preset = Omit<CharProps, 'x' | 'y'>;
 const youAge = (age: number): Age => (age <= 2 ? 'baby' : age <= 10 ? 'kid' : age <= 18 ? 'teen' : 'adult');
 
 export const you = (age: number, extra: Partial<Preset> = {}): Preset => ({
-  age: youAge(age), skin: C.skinLight, hair: age <= 2 ? 'baby' : 'bowl', hairColor: C.hairBrown, top: C.hero,
+  age: youAge(age), skin: C.skinLight, hair: age <= 2 ? 'baby' : 'bowl', hairColor: C.hairBrown, top: C.hero, hoodie: age > 2,
   bottom: age >= 20 ? '#3D4766' : '#56658C', ...extra,
 });
-export const son = (extra: Partial<Preset> = {}): Preset => ({age: 'baby', skin: C.skinLight, hair: 'baby', hairColor: C.hairBrown, top: '#8CCBEA', hat: 'party1', ...extra});
+export const son = (extra: Partial<Preset> = {}): Preset => ({age: 'baby', skin: C.skinLight, hair: 'baby', hairColor: C.hairBrown, top: '#5CC8F5', hat: 'party1', ...extra});
 export const aunt = (older = false, extra: Partial<Preset> = {}): Preset => ({
-  age: 'adult', skin: C.skinTan, hair: 'long', hairColor: older ? '#8C7B70' : C.hairDark, top: '#D9474B', coat: true,
-  bottom: '#3D4766', glasses: older, ...extra,
+  age: 'adult', skin: C.skinTan, hair: 'long', hairColor: older ? '#8C7B70' : C.hairDark, top: '#E8333C', coat: true,
+  bottom: '#2B3A8C', glasses: older, ...extra,
 });
-export const mom = (extra: Partial<Preset> = {}): Preset => ({age: 'adult', skin: C.skinLight, hair: 'ponytail', hairColor: C.hairBrown, top: '#2FA59A', bottom: '#41507A', ...extra});
-export const grandma = (extra: Partial<Preset> = {}): Preset => ({age: 'adult', skin: C.skinLight, hair: 'bun', hairColor: C.hairGray, top: '#E58FB0', glasses: true, bottom: '#7A6A8E', ...extra});
-export const sister = (age: number, extra: Partial<Preset> = {}): Preset => ({age: age <= 10 ? 'kid' : 'teen', skin: C.skinLight, hair: 'pigtails', hairColor: C.hairBrown, top: '#F5C242', bottom: '#E86F8E', ...extra});
-export const uncle = (extra: Partial<Preset> = {}): Preset => ({age: 'adult', skin: C.skinBrown, hair: 'short', hairColor: C.hairDark, top: '#E8873A', beard: C.hairDark, ...extra});
-export const kidA = (age: Age, extra: Partial<Preset> = {}): Preset => ({age, skin: C.skinDark, hair: 'curly', hairColor: C.hairDark, top: '#4A90D9', ...extra});
-export const kidB = (age: Age, extra: Partial<Preset> = {}): Preset => ({age, skin: C.skinTan, hair: 'long', hairColor: C.hairBlonde, top: '#6CC070', ...extra});
-export const kidC = (age: Age, extra: Partial<Preset> = {}): Preset => ({age, skin: C.skinBrown, hair: 'spiky', hairColor: C.hairDark, top: '#F08A4B', ...extra});
-export const cousinA = (extra: Partial<Preset> = {}): Preset => ({age: 'kid', skin: C.skinLight, hair: 'short', hairColor: C.hairRed, top: '#C83A3E', sweater: true, ...extra});
-export const cousinB = (extra: Partial<Preset> = {}): Preset => ({age: 'kid', skin: C.skinLight, hair: 'pigtails', hairColor: C.hairRed, top: '#C83A3E', sweater: true, ...extra});
-export const teacher = (extra: Partial<Preset> = {}): Preset => ({age: 'adult', skin: C.skinBrown, hair: 'bun', hairColor: C.hairDark, top: '#C7774A', glasses: true, ...extra});
+export const mom = (extra: Partial<Preset> = {}): Preset => ({age: 'adult', skin: C.skinLight, hair: 'ponytail', hairColor: C.hairBrown, top: '#14B8A6', bottom: '#41507A', ...extra});
+export const grandma = (extra: Partial<Preset> = {}): Preset => ({age: 'adult', skin: C.skinLight, hair: 'bun', hairColor: C.hairGray, top: '#F472B6', glasses: true, bottom: '#7A6A8E', ...extra});
+export const sister = (age: number, extra: Partial<Preset> = {}): Preset => ({age: age <= 10 ? 'kid' : 'teen', skin: C.skinLight, hair: 'pigtails', hairColor: C.hairBrown, top: '#FFC21A', bottom: '#FF5C8A', ...extra});
+export const uncle = (extra: Partial<Preset> = {}): Preset => ({age: 'adult', skin: C.skinBrown, hair: 'short', hairColor: C.hairDark, top: '#FF8A1F', beard: C.hairDark, ...extra});
+export const kidA = (age: Age, extra: Partial<Preset> = {}): Preset => ({age, skin: C.skinDark, hair: 'curly', hairColor: C.hairDark, top: '#2F80ED', ...extra});
+export const kidB = (age: Age, extra: Partial<Preset> = {}): Preset => ({age, skin: C.skinTan, hair: 'long', hairColor: C.hairBlonde, top: '#3CC85A', ...extra});
+export const kidC = (age: Age, extra: Partial<Preset> = {}): Preset => ({age, skin: C.skinBrown, hair: 'spiky', hairColor: C.hairDark, top: '#FF7A2F', ...extra});
+export const cousinA = (extra: Partial<Preset> = {}): Preset => ({age: 'kid', skin: C.skinLight, hair: 'short', hairColor: C.hairRed, top: '#E3262E', sweater: true, ...extra});
+export const cousinB = (extra: Partial<Preset> = {}): Preset => ({age: 'kid', skin: C.skinLight, hair: 'pigtails', hairColor: C.hairRed, top: '#E3262E', sweater: true, ...extra});
+export const teacher = (extra: Partial<Preset> = {}): Preset => ({age: 'adult', skin: C.skinBrown, hair: 'bun', hairColor: C.hairDark, top: '#E0772E', glasses: true, ...extra});
 export const doctor = (extra: Partial<Preset> = {}): Preset => ({age: 'adult', skin: C.skinTan, hair: 'short', hairColor: C.hairDark, top: '#F7F7F7', ...extra});
