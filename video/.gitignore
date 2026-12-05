@@ -8,3 +8,4 @@ out/*.mp4
 out/tmp/
 public/*.wav
 .cache/
+__pycache__/
