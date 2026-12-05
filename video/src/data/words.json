@@ -1,1886 +1,1886 @@
 [
  {
   "word": "Why",
-  "start": 0.12,
-  "end": 0.208,
+  "start": 0.0,
+  "end": 0.3,
   "para": 0
  },
  {
   "word": "it",
-  "start": 0.208,
-  "end": 0.296,
+  "start": 0.3,
+  "end": 0.6,
   "para": 0
  },
  {
   "word": "sucks",
-  "start": 0.296,
-  "end": 0.384,
+  "start": 0.6,
+  "end": 1.04,
   "para": 0
  },
  {
   "word": "to",
-  "start": 0.384,
-  "end": 0.472,
+  "start": 1.04,
+  "end": 1.12,
   "para": 0
  },
  {
   "word": "be",
-  "start": 0.472,
-  "end": 0.56,
+  "start": 1.12,
+  "end": 1.32,
   "para": 0
  },
  {
   "word": "born",
-  "start": 0.56,
-  "end": 0.76,
+  "start": 1.32,
+  "end": 1.6,
   "para": 0
  },
  {
   "word": "in",
-  "start": 0.76,
-  "end": 0.88,
+  "start": 1.6,
+  "end": 1.76,
   "para": 0
  },
  {
   "word": "December.",
-  "start": 0.88,
-  "end": 1.254,
+  "start": 1.76,
+  "end": 2.36,
   "para": 0
  },
  {
   "word": "You're",
-  "start": 1.614,
-  "end": 1.72,
+  "start": 2.36,
+  "end": 2.64,
   "para": 1
  },
  {
   "word": "one.",
-  "start": 1.72,
-  "end": 2.0,
-  "para": 1
- },
- {
-  "word": "Your",
-  "start": 2.0,
-  "end": 2.2,
-  "para": 1
- },
- {
-  "word": "aunt",
-  "start": 2.2,
-  "end": 2.44,
-  "para": 1
- },
- {
-  "word": "walks",
-  "start": 2.44,
-  "end": 2.6,
-  "para": 1
- },
- {
-  "word": "in",
-  "start": 2.6,
-  "end": 2.72,
-  "para": 1
- },
- {
-  "word": "holding",
-  "start": 2.72,
+  "start": 2.64,
   "end": 2.96,
   "para": 1
  },
  {
-  "word": "a",
+  "word": "Your",
   "start": 2.96,
-  "end": 3.04,
+  "end": 3.16,
+  "para": 1
+ },
+ {
+  "word": "aunt",
+  "start": 3.16,
+  "end": 3.44,
+  "para": 1
+ },
+ {
+  "word": "walks",
+  "start": 3.44,
+  "end": 3.72,
+  "para": 1
+ },
+ {
+  "word": "in",
+  "start": 3.72,
+  "end": 3.92,
+  "para": 1
+ },
+ {
+  "word": "holding",
+  "start": 3.92,
+  "end": 4.28,
+  "para": 1
+ },
+ {
+  "word": "a",
+  "start": 4.28,
+  "end": 4.44,
   "para": 1
  },
  {
   "word": "single",
-  "start": 3.04,
-  "end": 3.28,
+  "start": 4.44,
+  "end": 4.8,
   "para": 1
  },
  {
   "word": "gift",
-  "start": 3.28,
-  "end": 3.52,
+  "start": 4.8,
+  "end": 5.16,
   "para": 1
  },
  {
   "word": "bag.",
-  "start": 3.52,
-  "end": 3.709,
+  "start": 5.16,
+  "end": 5.44,
   "para": 1
  },
  {
   "word": "\"This",
-  "start": 4.069,
-  "end": 4.119,
+  "start": 5.44,
+  "end": 5.68,
   "para": 2
  },
  {
   "word": "counts",
-  "start": 4.08,
-  "end": 4.32,
+  "start": 5.68,
+  "end": 5.92,
   "para": 2
  },
  {
   "word": "for",
-  "start": 4.32,
-  "end": 4.48,
+  "start": 5.92,
+  "end": 6.08,
   "para": 2
  },
  {
   "word": "both,",
-  "start": 4.48,
-  "end": 4.97,
+  "start": 6.08,
+  "end": 6.44,
   "para": 2
  },
  {
   "word": "okay?\"",
-  "start": 4.97,
-  "end": 5.099,
+  "start": 6.44,
+  "end": 6.8,
   "para": 2
  },
  {
   "word": "Get",
-  "start": 5.459,
-  "end": 5.509,
+  "start": 6.8,
+  "end": 7.04,
   "para": 3
  },
  {
   "word": "used",
-  "start": 5.48,
-  "end": 5.68,
+  "start": 7.04,
+  "end": 7.28,
   "para": 3
  },
  {
   "word": "to",
-  "start": 5.68,
-  "end": 5.8,
+  "start": 7.28,
+  "end": 7.44,
   "para": 3
  },
  {
   "word": "that",
-  "start": 5.8,
-  "end": 5.96,
+  "start": 7.44,
+  "end": 7.64,
   "para": 3
  },
  {
   "word": "sentence.",
-  "start": 5.96,
-  "end": 6.4,
+  "start": 7.64,
+  "end": 8.16,
   "para": 3
  },
  {
   "word": "It's",
-  "start": 6.4,
-  "end": 6.68,
+  "start": 8.16,
+  "end": 8.56,
   "para": 3
  },
  {
   "word": "following",
-  "start": 6.68,
-  "end": 6.96,
+  "start": 8.56,
+  "end": 8.96,
   "para": 3
  },
  {
   "word": "you",
-  "start": 6.96,
-  "end": 7.08,
+  "start": 8.96,
+  "end": 9.16,
   "para": 3
  },
  {
   "word": "for",
-  "start": 7.08,
-  "end": 7.32,
+  "start": 9.16,
+  "end": 9.44,
   "para": 3
  },
  {
   "word": "life.",
-  "start": 7.32,
-  "end": 7.563,
+  "start": 9.44,
+  "end": 9.8,
   "para": 3
  },
  {
   "word": "At",
-  "start": 7.923,
-  "end": 7.973,
+  "start": 9.8,
+  "end": 10.04,
   "para": 4
  },
  {
   "word": "5,",
-  "start": 7.973,
-  "end": 8.24,
+  "start": 10.04,
+  "end": 10.52,
   "para": 4
  },
  {
   "word": "every",
-  "start": 8.24,
-  "end": 8.48,
+  "start": 10.52,
+  "end": 10.88,
   "para": 4
  },
  {
   "word": "birthday",
-  "start": 8.48,
-  "end": 8.76,
+  "start": 10.88,
+  "end": 11.36,
   "para": 4
  },
  {
   "word": "present",
-  "start": 8.76,
-  "end": 9.0,
+  "start": 11.36,
+  "end": 11.72,
   "para": 4
  },
  {
   "word": "comes",
-  "start": 9.0,
-  "end": 9.16,
+  "start": 11.72,
+  "end": 11.96,
   "para": 4
  },
  {
   "word": "in",
-  "start": 9.16,
-  "end": 9.38,
+  "start": 11.96,
+  "end": 12.16,
   "para": 4
  },
  {
   "word": "reindeer",
-  "start": 9.38,
-  "end": 9.6,
+  "start": 12.16,
+  "end": 12.68,
   "para": 4
  },
  {
   "word": "paper.",
-  "start": 9.6,
-  "end": 9.92,
+  "start": 12.68,
+  "end": 13.04,
   "para": 4
  },
  {
   "word": "All",
-  "start": 9.92,
-  "end": 10.08,
+  "start": 13.04,
+  "end": 13.28,
   "para": 4
  },
  {
   "word": "of",
-  "start": 10.08,
-  "end": 10.2,
+  "start": 13.28,
+  "end": 13.4,
   "para": 4
  },
  {
   "word": "them",
-  "start": 10.2,
-  "end": 10.36,
+  "start": 13.4,
+  "end": 13.6,
   "para": 4
  },
  {
   "word": "except",
-  "start": 10.36,
-  "end": 10.68,
+  "start": 13.6,
+  "end": 13.96,
   "para": 4
  },
  {
   "word": "Grandma's.",
-  "start": 10.68,
-  "end": 11.2,
+  "start": 13.96,
+  "end": 14.56,
   "para": 4
  },
  {
   "word": "Hers",
-  "start": 11.2,
-  "end": 11.4,
+  "start": 14.56,
+  "end": 14.92,
   "para": 4
  },
  {
   "word": "is",
-  "start": 11.4,
-  "end": 11.52,
+  "start": 14.92,
+  "end": 15.12,
   "para": 4
  },
  {
   "word": "covered",
-  "start": 11.52,
-  "end": 11.76,
+  "start": 15.12,
+  "end": 15.48,
   "para": 4
  },
  {
   "word": "in",
-  "start": 11.76,
-  "end": 12.232,
+  "start": 15.48,
+  "end": 15.64,
   "para": 4
  },
  {
   "word": "confetti.",
-  "start": 12.232,
-  "end": 12.343,
+  "start": 15.64,
+  "end": 16.28,
   "para": 4
  },
  {
   "word": "At",
-  "start": 12.703,
-  "end": 12.753,
+  "start": 16.28,
+  "end": 16.48,
   "para": 5
  },
  {
   "word": "7,",
-  "start": 12.753,
-  "end": 12.92,
+  "start": 16.48,
+  "end": 16.96,
   "para": 5
  },
  {
   "word": "you",
-  "start": 12.92,
-  "end": 13.08,
+  "start": 16.96,
+  "end": 17.2,
   "para": 5
  },
  {
   "word": "plan",
-  "start": 13.08,
-  "end": 13.28,
+  "start": 17.2,
+  "end": 17.48,
   "para": 5
  },
  {
   "word": "your",
-  "start": 13.28,
-  "end": 13.48,
+  "start": 17.48,
+  "end": 17.76,
   "para": 5
  },
  {
   "word": "first",
-  "start": 13.48,
-  "end": 13.64,
+  "start": 17.76,
+  "end": 18.12,
   "para": 5
  },
  {
   "word": "real",
-  "start": 13.64,
-  "end": 13.88,
+  "start": 18.12,
+  "end": 18.56,
   "para": 5
  },
  {
   "word": "party.",
-  "start": 13.88,
-  "end": 14.24,
+  "start": 18.56,
+  "end": 19.04,
   "para": 5
  },
  {
   "word": "Half",
-  "start": 14.24,
-  "end": 14.4,
+  "start": 19.04,
+  "end": 19.2,
   "para": 5
  },
  {
   "word": "your",
-  "start": 14.4,
-  "end": 14.56,
+  "start": 19.2,
+  "end": 19.36,
   "para": 5
  },
  {
   "word": "class",
-  "start": 14.56,
-  "end": 14.8,
+  "start": 19.36,
+  "end": 19.68,
   "para": 5
  },
  {
   "word": "is",
-  "start": 14.8,
-  "end": 14.92,
+  "start": 19.68,
+  "end": 19.8,
   "para": 5
  },
  {
   "word": "at",
-  "start": 14.92,
-  "end": 15.04,
+  "start": 19.8,
+  "end": 19.92,
   "para": 5
  },
  {
   "word": "their",
-  "start": 15.04,
-  "end": 15.32,
+  "start": 19.92,
+  "end": 20.08,
   "para": 5
  },
  {
   "word": "grandparents'",
-  "start": 15.32,
-  "end": 15.6,
+  "start": 20.08,
+  "end": 20.68,
   "para": 5
  },
  {
   "word": "for",
-  "start": 15.6,
-  "end": 15.68,
+  "start": 20.68,
+  "end": 20.8,
   "para": 5
  },
  {
   "word": "the",
-  "start": 15.68,
-  "end": 15.76,
+  "start": 20.8,
+  "end": 20.88,
   "para": 5
  },
  {
   "word": "holidays.",
-  "start": 15.76,
-  "end": 16.08,
+  "start": 20.88,
+  "end": 21.48,
   "para": 5
  },
  {
   "word": "Four",
-  "start": 16.08,
-  "end": 16.4,
+  "start": 21.48,
+  "end": 21.72,
   "para": 5
  },
  {
   "word": "kids",
-  "start": 16.4,
-  "end": 16.72,
+  "start": 21.72,
+  "end": 22.12,
   "para": 5
  },
  {
   "word": "come.",
-  "start": 16.72,
-  "end": 17.0,
+  "start": 22.12,
+  "end": 22.4,
   "para": 5
  },
  {
   "word": "Two",
-  "start": 17.0,
-  "end": 17.28,
+  "start": 22.4,
+  "end": 22.72,
   "para": 5
  },
  {
   "word": "are",
-  "start": 17.28,
-  "end": 17.44,
+  "start": 22.72,
+  "end": 22.88,
   "para": 5
  },
  {
   "word": "your",
-  "start": 17.44,
-  "end": 17.6,
+  "start": 22.88,
+  "end": 23.12,
   "para": 5
  },
  {
   "word": "cousins.",
-  "start": 17.6,
-  "end": 17.985,
+  "start": 23.12,
+  "end": 23.68,
   "para": 5
  },
  {
   "word": "At",
-  "start": 18.345,
-  "end": 18.395,
+  "start": 23.68,
+  "end": 23.92,
   "para": 6
  },
  {
   "word": "9,",
-  "start": 18.395,
-  "end": 18.56,
+  "start": 23.92,
+  "end": 24.32,
   "para": 6
  },
  {
   "word": "you",
-  "start": 18.56,
-  "end": 18.72,
+  "start": 24.32,
+  "end": 24.56,
   "para": 6
  },
  {
   "word": "write",
-  "start": 18.72,
-  "end": 18.92,
+  "start": 24.56,
+  "end": 24.84,
   "para": 6
  },
  {
   "word": "your",
-  "start": 18.92,
-  "end": 19.08,
+  "start": 24.84,
+  "end": 25.04,
   "para": 6
  },
  {
   "word": "wish",
-  "start": 19.08,
-  "end": 19.28,
+  "start": 25.04,
+  "end": 25.32,
   "para": 6
  },
  {
   "word": "list.",
-  "start": 19.28,
-  "end": 19.54,
+  "start": 25.32,
+  "end": 25.62,
   "para": 6
  },
  {
   "word": "Mom",
-  "start": 19.54,
-  "end": 19.8,
+  "start": 25.62,
+  "end": 25.92,
   "para": 6
  },
  {
   "word": "draws",
-  "start": 19.8,
-  "end": 20.04,
+  "start": 25.92,
+  "end": 26.2,
   "para": 6
  },
  {
   "word": "a",
-  "start": 20.04,
-  "end": 20.12,
+  "start": 26.2,
+  "end": 26.32,
   "para": 6
  },
  {
   "word": "line",
-  "start": 20.12,
-  "end": 20.32,
+  "start": 26.32,
+  "end": 26.56,
   "para": 6
  },
  {
   "word": "down",
-  "start": 20.32,
-  "end": 20.44,
+  "start": 26.56,
+  "end": 26.72,
   "para": 6
  },
  {
   "word": "the",
-  "start": 20.44,
-  "end": 20.56,
+  "start": 26.72,
+  "end": 26.88,
   "para": 6
  },
  {
   "word": "middle:",
-  "start": 20.56,
-  "end": 20.88,
+  "start": 26.88,
+  "end": 27.16,
   "para": 6
  },
  {
   "word": "birthday",
-  "start": 20.88,
-  "end": 21.28,
+  "start": 27.16,
+  "end": 27.6,
   "para": 6
  },
  {
   "word": "on",
-  "start": 21.28,
-  "end": 21.36,
+  "start": 27.6,
+  "end": 27.68,
   "para": 6
  },
  {
   "word": "the",
-  "start": 21.36,
-  "end": 21.44,
+  "start": 27.68,
+  "end": 27.84,
   "para": 6
  },
  {
   "word": "left,",
-  "start": 21.44,
-  "end": 21.64,
+  "start": 27.84,
+  "end": 28.12,
   "para": 6
  },
  {
   "word": "Christmas",
-  "start": 21.64,
-  "end": 22.12,
+  "start": 28.12,
+  "end": 28.72,
   "para": 6
  },
  {
   "word": "on",
-  "start": 22.12,
-  "end": 22.24,
+  "start": 28.72,
+  "end": 28.84,
   "para": 6
  },
  {
   "word": "the",
-  "start": 22.24,
-  "end": 22.32,
+  "start": 28.84,
+  "end": 28.96,
   "para": 6
  },
  {
   "word": "right.",
-  "start": 22.32,
-  "end": 22.64,
+  "start": 28.96,
+  "end": 29.28,
   "para": 6
  },
  {
   "word": "Same",
-  "start": 22.64,
-  "end": 22.88,
+  "start": 29.28,
+  "end": 29.6,
   "para": 6
  },
  {
   "word": "piece",
-  "start": 22.88,
-  "end": 23.08,
+  "start": 29.6,
+  "end": 29.8,
   "para": 6
  },
  {
   "word": "of",
-  "start": 23.08,
-  "end": 23.2,
+  "start": 29.8,
+  "end": 29.96,
   "para": 6
  },
  {
   "word": "paper,",
-  "start": 23.2,
-  "end": 23.56,
+  "start": 29.96,
+  "end": 30.44,
   "para": 6
  },
  {
   "word": "same",
-  "start": 23.56,
-  "end": 23.76,
+  "start": 30.44,
+  "end": 30.72,
   "para": 6
  },
  {
   "word": "month.",
-  "start": 23.76,
-  "end": 24.016,
+  "start": 30.72,
+  "end": 31.0,
   "para": 6
  },
  {
   "word": "Your",
-  "start": 24.376,
-  "end": 24.426,
+  "start": 31.0,
+  "end": 31.2,
   "para": 7
  },
  {
   "word": "sister's",
-  "start": 24.426,
-  "end": 24.68,
+  "start": 31.2,
+  "end": 31.6,
   "para": 7
  },
  {
   "word": "birthday",
-  "start": 24.68,
-  "end": 25.08,
+  "start": 31.6,
+  "end": 32.0,
   "para": 7
  },
  {
   "word": "is",
-  "start": 25.08,
-  "end": 25.2,
+  "start": 32.0,
+  "end": 32.16,
   "para": 7
  },
  {
   "word": "in",
-  "start": 25.2,
-  "end": 25.36,
+  "start": 32.16,
+  "end": 32.32,
   "para": 7
  },
  {
   "word": "July.",
-  "start": 25.36,
-  "end": 25.76,
+  "start": 32.32,
+  "end": 32.72,
   "para": 7
  },
  {
   "word": "Christmas",
-  "start": 25.76,
-  "end": 26.2,
+  "start": 32.72,
+  "end": 33.32,
   "para": 7
  },
  {
   "word": "morning,",
-  "start": 26.2,
-  "end": 26.48,
+  "start": 33.32,
+  "end": 33.68,
   "para": 7
  },
  {
   "word": "you",
-  "start": 26.48,
-  "end": 26.64,
+  "start": 33.68,
+  "end": 33.92,
   "para": 7
  },
  {
   "word": "secretly",
-  "start": 26.64,
-  "end": 27.04,
+  "start": 33.92,
+  "end": 34.56,
   "para": 7
  },
  {
   "word": "count",
-  "start": 27.04,
-  "end": 27.24,
+  "start": 34.56,
+  "end": 34.8,
   "para": 7
  },
  {
   "word": "her",
-  "start": 27.24,
-  "end": 27.36,
+  "start": 34.8,
+  "end": 34.96,
   "para": 7
  },
  {
   "word": "gifts.",
-  "start": 27.36,
-  "end": 27.76,
+  "start": 34.96,
+  "end": 35.44,
   "para": 7
  },
  {
   "word": "Then",
-  "start": 27.76,
-  "end": 28.0,
+  "start": 35.44,
+  "end": 35.72,
   "para": 7
  },
  {
   "word": "yours.",
-  "start": 28.0,
-  "end": 28.48,
+  "start": 35.72,
+  "end": 36.2,
   "para": 7
  },
  {
   "word": "Exactly",
-  "start": 28.48,
-  "end": 28.96,
+  "start": 36.2,
+  "end": 37.0,
   "para": 7
  },
  {
   "word": "the",
-  "start": 28.96,
-  "end": 29.12,
+  "start": 37.0,
+  "end": 37.2,
   "para": 7
  },
  {
   "word": "same.",
-  "start": 29.12,
-  "end": 29.388,
+  "start": 37.2,
+  "end": 37.6,
   "para": 7
  },
  {
   "word": "Then",
-  "start": 29.748,
-  "end": 29.8,
+  "start": 37.6,
+  "end": 37.84,
   "para": 8
  },
  {
   "word": "nothing",
-  "start": 29.8,
-  "end": 30.08,
+  "start": 37.84,
+  "end": 38.24,
   "para": 8
  },
  {
   "word": "until",
-  "start": 30.08,
-  "end": 30.4,
+  "start": 38.24,
+  "end": 38.64,
   "para": 8
  },
  {
   "word": "next",
-  "start": 30.4,
-  "end": 30.6,
+  "start": 38.64,
+  "end": 38.96,
   "para": 8
  },
  {
   "word": "December.",
-  "start": 30.6,
-  "end": 31.08,
+  "start": 38.96,
+  "end": 39.52,
   "para": 8
  },
  {
   "word": "She",
-  "start": 31.08,
-  "end": 31.24,
+  "start": 39.52,
+  "end": 39.76,
   "para": 8
  },
  {
   "word": "gets",
-  "start": 31.24,
-  "end": 31.44,
+  "start": 39.76,
+  "end": 40.04,
   "para": 8
  },
  {
   "word": "July",
-  "start": 31.44,
-  "end": 31.66,
+  "start": 40.04,
+  "end": 40.56,
   "para": 8
  },
  {
   "word": "and",
-  "start": 31.66,
-  "end": 31.88,
+  "start": 40.56,
+  "end": 40.8,
   "para": 8
  },
  {
   "word": "December.",
-  "start": 31.88,
-  "end": 32.32,
+  "start": 40.8,
+  "end": 41.44,
   "para": 8
  },
  {
   "word": "You",
-  "start": 32.32,
-  "end": 32.48,
+  "start": 41.44,
+  "end": 41.72,
   "para": 8
  },
  {
   "word": "get",
-  "start": 32.48,
-  "end": 32.64,
+  "start": 41.72,
+  "end": 42.0,
   "para": 8
  },
  {
   "word": "December.",
-  "start": 32.64,
-  "end": 33.112,
+  "start": 42.0,
+  "end": 42.6,
   "para": 8
  },
  {
   "word": "At",
-  "start": 33.472,
-  "end": 33.522,
+  "start": 42.6,
+  "end": 42.8,
   "para": 9
  },
  {
   "word": "13,",
-  "start": 33.522,
-  "end": 33.76,
+  "start": 42.8,
+  "end": 43.44,
   "para": 9
  },
  {
   "word": "your",
-  "start": 33.76,
-  "end": 33.92,
+  "start": 43.44,
+  "end": 43.68,
   "para": 9
  },
  {
   "word": "uncle",
-  "start": 33.92,
-  "end": 34.16,
+  "start": 43.68,
+  "end": 44.04,
   "para": 9
  },
  {
   "word": "finally",
-  "start": 34.16,
-  "end": 34.44,
+  "start": 44.04,
+  "end": 44.6,
   "para": 9
  },
  {
   "word": "says",
-  "start": 34.44,
-  "end": 34.64,
+  "start": 44.6,
+  "end": 44.92,
   "para": 9
  },
  {
   "word": "happy",
-  "start": 34.64,
-  "end": 34.88,
+  "start": 44.92,
+  "end": 45.24,
   "para": 9
  },
  {
   "word": "birthday,",
-  "start": 34.88,
-  "end": 35.28,
+  "start": 45.24,
+  "end": 45.72,
   "para": 9
  },
  {
   "word": "on",
-  "start": 35.28,
-  "end": 35.44,
+  "start": 45.72,
+  "end": 45.88,
   "para": 9
  },
  {
   "word": "December",
-  "start": 35.44,
-  "end": 35.76,
+  "start": 45.88,
+  "end": 46.28,
   "para": 9
  },
  {
   "word": "25th,",
-  "start": 35.76,
-  "end": 36.24,
+  "start": 46.28,
+  "end": 46.84,
   "para": 9
  },
  {
   "word": "in",
-  "start": 36.24,
-  "end": 36.36,
+  "start": 46.84,
+  "end": 46.92,
   "para": 9
  },
  {
   "word": "the",
-  "start": 36.36,
-  "end": 36.44,
+  "start": 46.92,
+  "end": 47.04,
   "para": 9
  },
  {
   "word": "family",
-  "start": 36.44,
-  "end": 36.72,
+  "start": 47.04,
+  "end": 47.36,
   "para": 9
  },
  {
   "word": "group",
-  "start": 36.72,
-  "end": 37.0,
+  "start": 47.36,
+  "end": 47.64,
   "para": 9
  },
  {
   "word": "chat.",
-  "start": 37.0,
-  "end": 37.175,
+  "start": 47.64,
+  "end": 47.92,
   "para": 9
  },
  {
   "word": "At",
-  "start": 37.535,
-  "end": 37.585,
+  "start": 47.92,
+  "end": 48.12,
   "para": 10
  },
  {
   "word": "15,",
-  "start": 37.585,
-  "end": 37.92,
+  "start": 48.12,
+  "end": 48.76,
   "para": 10
  },
  {
   "word": "people",
-  "start": 37.92,
-  "end": 38.16,
+  "start": 48.76,
+  "end": 49.08,
   "para": 10
  },
  {
   "word": "ask",
-  "start": 38.16,
-  "end": 38.4,
+  "start": 49.08,
+  "end": 49.32,
   "para": 10
  },
  {
   "word": "when",
-  "start": 38.4,
-  "end": 38.52,
+  "start": 49.32,
+  "end": 49.48,
   "para": 10
  },
  {
   "word": "your",
-  "start": 38.52,
-  "end": 38.64,
+  "start": 49.48,
+  "end": 49.6,
   "para": 10
  },
  {
   "word": "birthday",
-  "start": 38.64,
-  "end": 39.04,
+  "start": 49.6,
+  "end": 50.08,
   "para": 10
  },
  {
   "word": "is,",
-  "start": 39.04,
-  "end": 39.24,
+  "start": 50.08,
+  "end": 50.24,
   "para": 10
  },
  {
   "word": "and",
-  "start": 39.24,
-  "end": 39.4,
+  "start": 50.24,
+  "end": 50.44,
   "para": 10
  },
  {
   "word": "you",
-  "start": 39.4,
-  "end": 39.56,
+  "start": 50.44,
+  "end": 50.6,
   "para": 10
  },
  {
   "word": "just",
-  "start": 39.56,
-  "end": 39.76,
+  "start": 50.6,
+  "end": 50.8,
   "para": 10
  },
  {
   "word": "say",
-  "start": 39.76,
-  "end": 39.96,
+  "start": 50.8,
+  "end": 51.12,
   "para": 10
  },
  {
   "word": "\"around",
-  "start": 39.96,
-  "end": 40.28,
+  "start": 51.12,
+  "end": 51.48,
   "para": 10
  },
  {
   "word": "the",
-  "start": 40.28,
-  "end": 40.4,
+  "start": 51.48,
+  "end": 51.6,
   "para": 10
  },
  {
   "word": "holidays.\"",
-  "start": 40.4,
-  "end": 40.88,
+  "start": 51.6,
+  "end": 52.24,
   "para": 10
  },
  {
   "word": "The",
-  "start": 40.88,
-  "end": 41.0,
+  "start": 52.24,
+  "end": 52.4,
   "para": 10
  },
  {
   "word": "real",
-  "start": 41.0,
-  "end": 41.24,
+  "start": 52.4,
+  "end": 52.72,
   "para": 10
  },
  {
   "word": "date",
-  "start": 41.24,
-  "end": 41.44,
+  "start": 52.72,
+  "end": 53.08,
   "para": 10
  },
  {
   "word": "always",
-  "start": 41.44,
-  "end": 41.68,
+  "start": 53.08,
+  "end": 53.52,
   "para": 10
  },
  {
   "word": "gets",
-  "start": 41.68,
-  "end": 41.98,
+  "start": 53.52,
+  "end": 54.08,
   "para": 10
  },
  {
   "word": "\"Ohh,",
-  "start": 41.98,
-  "end": 42.28,
+  "start": 54.08,
+  "end": 54.64,
   "para": 10
  },
  {
   "word": "right",
-  "start": 42.28,
-  "end": 42.52,
+  "start": 54.64,
+  "end": 55.0,
   "para": 10
  },
  {
   "word": "before",
-  "start": 42.52,
-  "end": 42.8,
+  "start": 55.0,
+  "end": 55.28,
   "para": 10
  },
  {
   "word": "Christmas.\"",
-  "start": 42.8,
-  "end": 43.235,
+  "start": 55.28,
+  "end": 56.03,
   "para": 10
  },
  {
   "word": "You",
-  "start": 43.595,
-  "end": 43.645,
+  "start": 56.04,
+  "end": 56.28,
   "para": 11
  },
  {
   "word": "look",
-  "start": 43.6,
-  "end": 43.76,
+  "start": 56.28,
+  "end": 56.48,
   "para": 11
  },
  {
   "word": "it",
-  "start": 43.76,
-  "end": 43.96,
+  "start": 56.48,
+  "end": 56.64,
   "para": 11
  },
  {
   "word": "up.",
-  "start": 43.96,
-  "end": 44.16,
+  "start": 56.64,
+  "end": 56.8,
   "para": 11
  },
  {
   "word": "Christmas",
-  "start": 44.16,
-  "end": 44.6,
+  "start": 56.8,
+  "end": 57.32,
   "para": 11
  },
  {
   "word": "Day",
-  "start": 44.6,
-  "end": 44.72,
+  "start": 57.32,
+  "end": 57.56,
   "para": 11
  },
  {
   "word": "is",
-  "start": 44.72,
-  "end": 44.84,
+  "start": 57.56,
+  "end": 57.72,
   "para": 11
  },
  {
   "word": "the",
-  "start": 44.84,
-  "end": 44.96,
+  "start": 57.72,
+  "end": 57.92,
   "para": 11
  },
  {
   "word": "rarest",
-  "start": 44.96,
-  "end": 45.2,
+  "start": 57.92,
+  "end": 58.4,
   "para": 11
  },
  {
   "word": "birthday",
-  "start": 45.2,
-  "end": 45.52,
+  "start": 58.4,
+  "end": 58.92,
   "para": 11
  },
  {
   "word": "in",
-  "start": 45.52,
-  "end": 45.6,
+  "start": 58.92,
+  "end": 59.0,
   "para": 11
  },
  {
   "word": "the",
-  "start": 45.6,
-  "end": 46.04,
+  "start": 59.0,
+  "end": 59.12,
   "para": 11
  },
  {
   "word": "U.S.",
-  "start": 46.04,
-  "end": 46.2,
+  "start": 59.12,
+  "end": 59.56,
   "para": 11
  },
  {
   "word": "Doctors",
-  "start": 46.2,
-  "end": 46.8,
+  "start": 59.56,
+  "end": 60.08,
   "para": 11
  },
  {
   "word": "don't",
-  "start": 46.8,
-  "end": 47.0,
+  "start": 60.08,
+  "end": 60.32,
   "para": 11
  },
  {
   "word": "plan",
-  "start": 47.0,
-  "end": 47.28,
+  "start": 60.32,
+  "end": 60.52,
   "para": 11
  },
  {
   "word": "deliveries",
-  "start": 47.28,
-  "end": 47.56,
+  "start": 60.52,
+  "end": 61.08,
   "para": 11
  },
  {
   "word": "for",
-  "start": 47.56,
-  "end": 47.68,
+  "start": 61.08,
+  "end": 61.28,
   "para": 11
  },
  {
   "word": "it.",
-  "start": 47.68,
-  "end": 47.84,
+  "start": 61.28,
+  "end": 61.44,
   "para": 11
  },
  {
   "word": "Even",
-  "start": 47.84,
-  "end": 48.04,
+  "start": 61.44,
+  "end": 61.64,
   "para": 11
  },
  {
   "word": "the",
-  "start": 48.04,
-  "end": 48.16,
+  "start": 61.64,
+  "end": 61.8,
   "para": 11
  },
  {
   "word": "hospital",
-  "start": 48.16,
-  "end": 48.52,
+  "start": 61.8,
+  "end": 62.32,
   "para": 11
  },
  {
   "word": "takes",
-  "start": 48.52,
-  "end": 48.68,
+  "start": 62.32,
+  "end": 62.52,
   "para": 11
  },
  {
   "word": "the",
-  "start": 48.68,
-  "end": 48.76,
+  "start": 62.52,
+  "end": 62.64,
   "para": 11
  },
  {
   "word": "holiday",
-  "start": 48.76,
-  "end": 49.16,
+  "start": 62.64,
+  "end": 63.04,
   "para": 11
  },
  {
   "word": "off.",
-  "start": 49.16,
-  "end": 49.329,
+  "start": 63.04,
+  "end": 63.28,
   "para": 11
  },
  {
   "word": "At",
-  "start": 49.689,
-  "end": 49.739,
+  "start": 63.28,
+  "end": 63.44,
   "para": 12
  },
  {
   "word": "17,",
-  "start": 49.739,
-  "end": 50.24,
+  "start": 63.44,
+  "end": 64.08,
   "para": 12
  },
  {
   "word": "Grandma's",
-  "start": 50.24,
-  "end": 50.72,
+  "start": 64.08,
+  "end": 64.64,
   "para": 12
  },
  {
   "word": "gift",
-  "start": 50.72,
-  "end": 50.96,
+  "start": 64.64,
+  "end": 64.88,
   "para": 12
  },
  {
   "word": "shows",
-  "start": 50.96,
-  "end": 51.16,
+  "start": 64.88,
+  "end": 65.12,
   "para": 12
  },
  {
   "word": "up",
-  "start": 51.16,
-  "end": 51.24,
+  "start": 65.12,
+  "end": 65.28,
   "para": 12
  },
  {
   "word": "in",
-  "start": 51.24,
-  "end": 51.467,
+  "start": 65.28,
+  "end": 65.44,
   "para": 12
  },
  {
   "word": "confetti",
-  "start": 51.467,
-  "end": 51.693,
+  "start": 65.44,
+  "end": 65.92,
   "para": 12
  },
  {
   "word": "paper",
-  "start": 51.693,
-  "end": 51.92,
+  "start": 65.92,
+  "end": 66.32,
   "para": 12
  },
  {
   "word": "again.",
-  "start": 51.92,
-  "end": 52.16,
+  "start": 66.32,
+  "end": 66.6,
   "para": 12
  },
  {
   "word": "You",
-  "start": 52.16,
-  "end": 52.32,
+  "start": 66.6,
+  "end": 66.8,
   "para": 12
  },
  {
   "word": "finally",
-  "start": 52.32,
-  "end": 52.64,
+  "start": 66.8,
+  "end": 67.32,
   "para": 12
  },
  {
   "word": "ask",
-  "start": 52.64,
-  "end": 52.88,
+  "start": 67.32,
+  "end": 67.64,
   "para": 12
  },
  {
   "word": "her",
-  "start": 52.88,
-  "end": 53.0,
+  "start": 67.64,
+  "end": 67.8,
   "para": 12
  },
  {
   "word": "why.",
-  "start": 53.0,
-  "end": 53.32,
+  "start": 67.8,
+  "end": 68.16,
   "para": 12
  },
  {
   "word": "She",
-  "start": 53.32,
-  "end": 53.52,
+  "start": 68.16,
+  "end": 68.4,
   "para": 12
  },
  {
   "word": "grins.",
-  "start": 53.52,
-  "end": 54.003,
+  "start": 68.4,
+  "end": 68.96,
   "para": 12
  },
  {
   "word": "\"I",
-  "start": 54.363,
-  "end": 54.413,
+  "start": 68.96,
+  "end": 69.12,
   "para": 13
  },
  {
   "word": "was",
-  "start": 54.413,
-  "end": 54.463,
+  "start": 69.12,
+  "end": 69.32,
   "para": 13
  },
  {
   "word": "born",
-  "start": 54.44,
-  "end": 54.72,
+  "start": 69.32,
+  "end": 69.6,
   "para": 13
  },
  {
   "word": "on",
-  "start": 54.72,
-  "end": 54.88,
+  "start": 69.6,
+  "end": 69.72,
   "para": 13
  },
  {
   "word": "December",
-  "start": 54.88,
-  "end": 55.24,
+  "start": 69.72,
+  "end": 70.16,
   "para": 13
  },
  {
   "word": "22nd.",
-  "start": 55.24,
-  "end": 55.84,
+  "start": 70.16,
+  "end": 70.88,
   "para": 13
  },
  {
   "word": "Nobody",
-  "start": 55.84,
-  "end": 56.24,
+  "start": 70.88,
+  "end": 71.4,
   "para": 13
  },
  {
   "word": "ever",
-  "start": 56.24,
-  "end": 56.44,
+  "start": 71.4,
+  "end": 71.72,
   "para": 13
  },
  {
   "word": "wrapped",
-  "start": 56.44,
-  "end": 56.64,
+  "start": 71.72,
+  "end": 72.04,
   "para": 13
  },
  {
   "word": "my",
-  "start": 56.64,
-  "end": 56.72,
+  "start": 72.04,
+  "end": 72.2,
   "para": 13
  },
  {
   "word": "birthday",
-  "start": 56.72,
-  "end": 57.04,
+  "start": 72.2,
+  "end": 72.64,
   "para": 13
  },
  {
   "word": "in",
-  "start": 57.04,
-  "end": 57.16,
+  "start": 72.64,
+  "end": 72.84,
   "para": 13
  },
  {
   "word": "anything",
-  "start": 57.16,
-  "end": 57.4,
+  "start": 72.84,
+  "end": 73.24,
   "para": 13
  },
  {
   "word": "but",
-  "start": 57.4,
-  "end": 57.56,
+  "start": 73.24,
+  "end": 73.44,
   "para": 13
  },
  {
   "word": "holly.\"",
-  "start": 57.56,
-  "end": 57.849,
+  "start": 73.44,
+  "end": 73.96,
   "para": 13
  },
  {
   "word": "That",
-  "start": 58.209,
-  "end": 58.259,
+  "start": 73.96,
+  "end": 74.2,
   "para": 14
  },
  {
   "word": "year,",
-  "start": 58.24,
-  "end": 58.44,
+  "start": 74.2,
+  "end": 74.52,
   "para": 14
  },
  {
   "word": "for",
-  "start": 58.44,
-  "end": 58.56,
+  "start": 74.52,
+  "end": 74.68,
   "para": 14
  },
  {
   "word": "the",
-  "start": 58.56,
-  "end": 58.68,
+  "start": 74.68,
+  "end": 74.84,
   "para": 14
  },
  {
   "word": "first",
-  "start": 58.68,
-  "end": 58.88,
+  "start": 74.84,
+  "end": 75.2,
   "para": 14
  },
  {
   "word": "time,",
-  "start": 58.88,
-  "end": 59.12,
+  "start": 75.2,
+  "end": 75.6,
   "para": 14
  },
  {
   "word": "you",
-  "start": 59.12,
-  "end": 59.28,
+  "start": 75.6,
+  "end": 75.92,
   "para": 14
  },
  {
   "word": "buy",
-  "start": 59.28,
-  "end": 59.48,
+  "start": 75.92,
+  "end": 76.16,
   "para": 14
  },
  {
   "word": "confetti",
-  "start": 59.48,
-  "end": 59.88,
+  "start": 76.16,
+  "end": 76.64,
   "para": 14
  },
  {
   "word": "paper",
-  "start": 59.88,
-  "end": 60.12,
+  "start": 76.64,
+  "end": 77.0,
   "para": 14
  },
  {
   "word": "for",
-  "start": 60.12,
-  "end": 60.28,
+  "start": 77.0,
+  "end": 77.2,
   "para": 14
  },
  {
   "word": "her.",
-  "start": 60.28,
-  "end": 60.358,
+  "start": 77.2,
+  "end": 77.44,
   "para": 14
  },
  {
   "word": "And",
-  "start": 60.718,
-  "end": 60.768,
+  "start": 77.44,
+  "end": 77.76,
   "para": 15
  },
  {
   "word": "there's",
-  "start": 60.768,
-  "end": 60.92,
+  "start": 77.76,
+  "end": 78.12,
   "para": 15
  },
  {
   "word": "good",
-  "start": 60.92,
-  "end": 61.12,
+  "start": 78.12,
+  "end": 78.32,
   "para": 15
  },
  {
   "word": "news.",
-  "start": 61.12,
-  "end": 61.44,
+  "start": 78.32,
+  "end": 78.76,
   "para": 15
  },
  {
   "word": "You're",
-  "start": 61.44,
-  "end": 61.72,
+  "start": 78.76,
+  "end": 79.04,
   "para": 15
  },
  {
   "word": "not",
-  "start": 61.72,
-  "end": 61.88,
+  "start": 79.04,
+  "end": 79.28,
   "para": 15
  },
  {
   "word": "alone.",
-  "start": 61.88,
-  "end": 62.24,
+  "start": 79.28,
+  "end": 79.72,
   "para": 15
  },
  {
   "word": "Around",
-  "start": 62.24,
-  "end": 62.6,
+  "start": 79.72,
+  "end": 80.2,
   "para": 15
  },
  {
   "word": "300,000",
-  "start": 62.6,
-  "end": 63.32,
+  "start": 80.2,
+  "end": 81.1,
   "para": 15
  },
  {
   "word": "Americans",
-  "start": 63.32,
-  "end": 63.76,
+  "start": 81.28,
+  "end": 81.96,
   "para": 15
  },
  {
   "word": "are",
-  "start": 63.76,
-  "end": 63.88,
+  "start": 81.96,
+  "end": 82.12,
   "para": 15
  },
  {
   "word": "born",
-  "start": 63.88,
-  "end": 64.12,
+  "start": 82.12,
+  "end": 82.48,
   "para": 15
  },
  {
   "word": "every",
-  "start": 64.12,
-  "end": 64.44,
+  "start": 82.48,
+  "end": 82.8,
   "para": 15
  },
  {
   "word": "December,",
-  "start": 64.44,
-  "end": 64.76,
+  "start": 82.8,
+  "end": 83.4,
   "para": 15
  },
  {
   "word": "and",
-  "start": 64.76,
-  "end": 64.96,
+  "start": 83.4,
+  "end": 83.6,
   "para": 15
  },
  {
   "word": "every",
-  "start": 64.96,
-  "end": 65.16,
+  "start": 83.6,
+  "end": 83.92,
   "para": 15
  },
  {
   "word": "single",
-  "start": 65.16,
-  "end": 65.44,
+  "start": 83.92,
+  "end": 84.32,
   "para": 15
  },
  {
   "word": "one",
-  "start": 65.44,
-  "end": 65.6,
+  "start": 84.32,
+  "end": 84.48,
   "para": 15
  },
  {
   "word": "of",
-  "start": 65.6,
-  "end": 65.68,
+  "start": 84.48,
+  "end": 84.64,
   "para": 15
  },
  {
   "word": "them",
-  "start": 65.68,
-  "end": 65.88,
+  "start": 84.64,
+  "end": 84.96,
   "para": 15
  },
  {
   "word": "knows",
-  "start": 65.88,
-  "end": 66.08,
+  "start": 84.96,
+  "end": 85.28,
   "para": 15
  },
  {
   "word": "the",
-  "start": 66.08,
-  "end": 66.32,
+  "start": 85.28,
+  "end": 85.44,
   "para": 15
  },
  {
   "word": "reindeer",
-  "start": 66.32,
-  "end": 66.56,
+  "start": 85.44,
+  "end": 85.92,
   "para": 15
  },
  {
   "word": "paper.",
-  "start": 66.56,
-  "end": 66.824,
+  "start": 85.92,
+  "end": 86.32,
   "para": 15
  },
  {
   "word": "At",
-  "start": 67.184,
-  "end": 67.234,
+  "start": 86.32,
+  "end": 86.52,
   "para": 16
  },
  {
   "word": "30,",
-  "start": 67.234,
-  "end": 67.44,
+  "start": 86.52,
+  "end": 86.96,
   "para": 16
  },
  {
   "word": "it's",
-  "start": 67.44,
-  "end": 67.64,
+  "start": 86.96,
+  "end": 87.24,
   "para": 16
  },
  {
   "word": "your",
-  "start": 67.64,
-  "end": 67.76,
+  "start": 87.24,
+  "end": 87.44,
   "para": 16
  },
  {
   "word": "son's",
-  "start": 67.76,
-  "end": 68.0,
+  "start": 87.44,
+  "end": 87.88,
   "para": 16
  },
  {
   "word": "first",
-  "start": 68.0,
-  "end": 68.2,
+  "start": 87.88,
+  "end": 88.16,
   "para": 16
  },
  {
   "word": "birthday.",
-  "start": 68.2,
-  "end": 68.6,
+  "start": 88.16,
+  "end": 88.72,
   "para": 16
  },
  {
   "word": "Your",
-  "start": 68.6,
-  "end": 68.76,
+  "start": 88.72,
+  "end": 88.92,
   "para": 16
  },
  {
   "word": "aunt",
-  "start": 68.76,
-  "end": 68.96,
+  "start": 88.92,
+  "end": 89.2,
   "para": 16
  },
  {
   "word": "walks",
-  "start": 68.96,
-  "end": 69.12,
+  "start": 89.2,
+  "end": 89.48,
   "para": 16
  },
  {
   "word": "in",
-  "start": 69.12,
-  "end": 69.2,
+  "start": 89.48,
+  "end": 89.68,
   "para": 16
  },
  {
   "word": "with",
-  "start": 69.2,
-  "end": 69.32,
+  "start": 89.68,
+  "end": 89.92,
   "para": 16
  },
  {
   "word": "one",
-  "start": 69.32,
-  "end": 69.44,
+  "start": 89.92,
+  "end": 90.16,
   "para": 16
  },
  {
   "word": "gift",
-  "start": 69.44,
-  "end": 69.68,
+  "start": 90.16,
+  "end": 90.52,
   "para": 16
  },
  {
   "word": "bag.",
-  "start": 69.68,
-  "end": 69.902,
+  "start": 90.52,
+  "end": 90.8,
   "para": 16
  },
  {
   "word": "\"This",
-  "start": 70.262,
-  "end": 70.312,
+  "start": 90.8,
+  "end": 91.04,
   "para": 17
  },
  {
   "word": "counts",
-  "start": 70.312,
-  "end": 70.52,
+  "start": 91.04,
+  "end": 91.28,
   "para": 17
  },
  {
   "word": "for",
-  "start": 70.52,
-  "end": 70.64,
+  "start": 91.28,
+  "end": 91.44,
   "para": 17
  },
  {
   "word": "both,",
-  "start": 70.64,
-  "end": 71.146,
+  "start": 91.44,
+  "end": 91.8,
   "para": 17
  },
  {
   "word": "okay?\"",
-  "start": 71.146,
-  "end": 71.291,
+  "start": 91.8,
+  "end": 92.16,
   "para": 17
  },
  {
   "word": "You",
-  "start": 71.651,
-  "end": 71.701,
+  "start": 92.16,
+  "end": 92.4,
   "para": 18
  },
  {
   "word": "take",
-  "start": 71.701,
-  "end": 71.76,
+  "start": 92.4,
+  "end": 92.56,
   "para": 18
  },
  {
   "word": "the",
-  "start": 71.76,
-  "end": 71.92,
+  "start": 92.56,
+  "end": 92.72,
   "para": 18
  },
  {
   "word": "bag,",
-  "start": 71.92,
-  "end": 72.16,
+  "start": 92.72,
+  "end": 93.12,
   "para": 18
  },
  {
   "word": "you",
-  "start": 72.16,
-  "end": 72.28,
+  "start": 93.12,
+  "end": 93.32,
   "para": 18
  },
  {
   "word": "smile,",
-  "start": 72.28,
-  "end": 72.6,
+  "start": 93.32,
+  "end": 93.84,
   "para": 18
  },
  {
   "word": "and",
-  "start": 72.6,
-  "end": 72.72,
+  "start": 93.84,
+  "end": 94.0,
   "para": 18
  },
  {
   "word": "you",
-  "start": 72.72,
-  "end": 72.88,
+  "start": 94.0,
+  "end": 94.24,
   "para": 18
  },
  {
   "word": "wrap",
-  "start": 72.88,
-  "end": 73.08,
+  "start": 94.24,
+  "end": 94.52,
   "para": 18
  },
  {
   "word": "it",
-  "start": 73.08,
-  "end": 73.24,
+  "start": 94.52,
+  "end": 94.72,
   "para": 18
  },
  {
   "word": "again.",
-  "start": 73.24,
-  "end": 73.52,
+  "start": 94.72,
+  "end": 95.04,
   "para": 18
  },
  {
   "word": "In",
-  "start": 73.52,
-  "end": 73.68,
+  "start": 95.04,
+  "end": 95.24,
   "para": 18
  },
  {
   "word": "confetti.",
-  "start": 73.68,
-  "end": 74.2,
+  "start": 95.24,
+  "end": 95.76,
   "para": 18
  },
  {
   "word": "Born",
-  "start": 74.56,
-  "end": 74.64,
+  "start": 95.76,
+  "end": 96.04,
   "para": 19
  },
  {
   "word": "in",
-  "start": 74.64,
-  "end": 74.8,
+  "start": 96.04,
+  "end": 96.16,
   "para": 19
  },
  {
   "word": "December?",
-  "start": 74.8,
-  "end": 75.32,
+  "start": 96.16,
+  "end": 96.72,
   "para": 19
  },
  {
   "word": "Drop",
-  "start": 75.32,
-  "end": 75.6,
+  "start": 96.72,
+  "end": 96.96,
   "para": 19
  },
  {
   "word": "your",
-  "start": 75.6,
-  "end": 75.72,
+  "start": 96.96,
+  "end": 97.08,
   "para": 19
  },
  {
   "word": "birthday.",
-  "start": 75.72,
-  "end": 76.28,
+  "start": 97.08,
+  "end": 97.6,
   "para": 19
  },
  {
   "word": "Follow",
-  "start": 76.28,
-  "end": 76.56,
+  "start": 97.6,
+  "end": 97.92,
   "para": 19
  },
  {
   "word": "for",
-  "start": 76.56,
-  "end": 76.72,
+  "start": 97.92,
+  "end": 98.08,
   "para": 19
  },
  {
   "word": "your",
-  "start": 76.72,
-  "end": 76.826,
+  "start": 98.08,
+  "end": 98.28,
   "para": 19
  },
  {
   "word": "month.",
-  "start": 76.826,
-  "end": 77.181,
+  "start": 98.28,
+  "end": 98.88,
   "para": 19
  }
 ]

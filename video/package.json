@@ -10,7 +10,9 @@
     "stills": "node scripts/qa-stills.mjs",
     "build:video": "npm run voice && npm run render",
     "sfx": "bash -c \"${TTS_PYTHON:-$HOME/.venv-tts/bin/python} scripts/sfx.py\"",
-    "render:visuals": "npm run sfx && remotion render src/index.ts December out/december_visuals_v2.mp4 --codec h264"
+    "render:visuals": "npm run sfx && remotion render src/index.ts December out/december_visuals_v2.mp4 --codec h264",
+    "import-vo": "bash -c \"MODELS_DIR=${MODELS_DIR:-$HOME/.models} ${TTS_PYTHON:-$HOME/.venv-tts/bin/python} scripts/import_vo.py ${VO:-voice/vo_elevenlabs_jessica_raw.mp3}\"",
+    "render:final": "npm run import-vo && npm run sfx && remotion render src/index.ts December out/december_v3_voice.mp4 --codec h264 --crf 21"
   },
   "dependencies": {
     "@fontsource/fredoka": "5.3.0",

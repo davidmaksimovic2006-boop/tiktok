@@ -86,20 +86,23 @@ export const SpeechBubble: React.FC<BubbleSpec & {f: number}> = ({text, x, y, ta
   );
 };
 
-export const Captions: React.FC<{caps: {text: string; start: number; end: number}[]; t: number; fps: number}> = ({caps, t, fps}) => {
+/** Captions measured on the reference (see CAPTION_SPEC.md): black-weight caps, cyan #3EEEF4 or yellow #FEE049,
+ *  navy outline ~11 px + hard 5 px drop shadow, centered at ~68.5% height (y ~1315), 2-3 words, cut on instantly. */
+export const Captions: React.FC<{caps: {text: string; start: number; end: number; hl?: boolean}[]; t: number; fps: number}> = ({caps, t, fps}) => {
   const c = caps.find((x) => t >= x.start - 0.02 && t < x.end);
   if (!c) return null;
   const local = (t - c.start) * fps;
-  const s = interpolate(local, [0, 2.5, 5], [0.82, 1.08, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const est = c.text.length * 76 * 0.68;
-  const fsz = est > 990 ? Math.floor(76 * 990 / est) : 76;
-  const base: React.CSSProperties = {fontFamily: FONT, fontWeight: 900, fontSize: fsz, lineHeight: 1, letterSpacing: 1, whiteSpace: 'nowrap', textAlign: 'center'};
+  const s = interpolate(local, [0, 2, 4], [0.9, 1.04, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const est = c.text.length * 104 * 0.7;
+  const fsz = est > 980 ? Math.floor((104 * 980) / est) : 104;
+  const navy = '#0D1F3A';
+  const base: React.CSSProperties = {fontFamily: FONT, fontWeight: 900, fontSize: fsz, lineHeight: 1, letterSpacing: 0.5, whiteSpace: 'nowrap', textAlign: 'center'};
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: 1288, height: 0, display: 'flex', justifyContent: 'center', zIndex: 60}}>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1315, height: 0, display: 'flex', justifyContent: 'center', zIndex: 60}}>
       <div style={{position: 'relative', transform: `translateY(-50%) scale(${s})`}}>
-        <div style={{...base, color: C.capStroke, WebkitTextStroke: `18px ${C.capStroke}`, position: 'absolute', inset: 0, transform: 'translateY(5px)'}}>{c.text}</div>
-        <div style={{...base, color: C.capStroke, WebkitTextStroke: `16px ${C.capStroke}`, position: 'absolute', inset: 0}}>{c.text}</div>
-        <div style={{...base, color: C.capFill, position: 'relative'}}>{c.text}</div>
+        <div style={{...base, color: navy, WebkitTextStroke: `22px ${navy}`, position: 'absolute', inset: 0, transform: 'translateY(6px)'}}>{c.text}</div>
+        <div style={{...base, color: navy, WebkitTextStroke: `22px ${navy}`, position: 'absolute', inset: 0}}>{c.text}</div>
+        <div style={{...base, color: c.hl ? '#FEE049' : '#3EEEF4', position: 'relative'}}>{c.text}</div>
       </div>
     </div>
   );

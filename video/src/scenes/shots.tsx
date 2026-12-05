@@ -541,14 +541,14 @@ const EndCard: React.FC<{f: number; d: number}> = ({f, d}) => {
   const pill = popScale(f, 9, 7);
   return (
     <Scene set="endcard_navy" f={f} d={d} noFloor hud={
-      <div style={{position: 'absolute', top: 1200, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${pill})`}}>
+      <div style={{position: 'absolute', top: 1000, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${pill})`}}>
         <div style={{background: C.label, color: '#fff', fontFamily: FONT, fontWeight: 900, fontSize: 52, padding: '22px 50px', borderRadius: 30, border: `6px solid ${C.outline}`, boxShadow: `0 8px 0 ${C.outline}`, textAlign: 'center', lineHeight: 1.15}}>
           Born in December? Follow
           <div style={{fontSize: 34, color: '#FFD43B'}}>DROP YOUR BIRTHDAY 👇</div>
         </div>
       </div>
     }>
-      <g transform={`translate(0 ${drop + Math.sin(f / 9) * 12}) rotate(${-4 + Math.sin(f / 13) * 2} 540 760)`}>
+      <g transform={`translate(0 ${drop - 90 + Math.sin(f / 9) * 12}) rotate(${-4 + Math.sin(f / 13) * 2} 540 760)`}>
         <rect x={210} y={360} width={660} height={700} rx={14} fill="#FDFBF6" stroke={OL} strokeWidth={8} />
         <clipPath id="polaroidClip"><rect x={250} y={400} width={580} height={500} /></clipPath>
         <g clipPath="url(#polaroidClip)">

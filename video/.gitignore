@@ -4,6 +4,7 @@ out/*.mp4
 !out/december_v2.mp4
 !out/december_visuals_v2.mp4
 !out/compare_v2.mp4
+!out/december_v3_voice.mp4
 out/tmp/
 public/*.wav
 .cache/

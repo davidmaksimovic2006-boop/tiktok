@@ -1,8 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig, getStaticFiles} from 'remotion';
 import timeline from './data/timeline.json';
+import captions from './data/captions.json';
 import {SHOTS} from './scenes/shots';
-import {SeriesLabel, AgeCalendar} from './components/Overlays';
+import {SeriesLabel, AgeCalendar, Captions} from './components/Overlays';
 
 export const FPS = 30;
 export const totalFrames = () => Math.round(timeline.meta.duration * FPS);
@@ -21,7 +22,7 @@ const Shot: React.FC<{id: number; dur: number}> = ({id, dur}) => {
   return <>{SHOTS[id](f, dur)}</>;
 };
 
-export const December: React.FC = () => {
+export const December: React.FC<{voice?: boolean; subs?: boolean}> = ({voice = true, subs = true}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const ranges = SHOT_LIST.map((s, i) => ({
@@ -39,7 +40,9 @@ export const December: React.FC = () => {
     const a = AGE[ranges[i].id], b = AGE[ranges[i - 1].id];
     if (a !== b) { prev = b ?? undefined; flipStart = ranges[i].from; break; }
   }
-  const hasSfx = getStaticFiles().some((f) => f.name === 'sfx.wav');
+  const files = getStaticFiles();
+  const hasSfx = files.some((f) => f.name === 'sfx.wav');
+  const hasVo = voice && files.some((f) => f.name === 'vo.mp3');
   return (
     <AbsoluteFill style={{background: '#000'}}>
       {ranges.map((r) => (
@@ -49,7 +52,9 @@ export const December: React.FC = () => {
       ))}
       <SeriesLabel text="BORN IN DECEMBER" />
       {age !== null && <AgeCalendar age={age} prev={prev} f={frame - flipStart} />}
-      {hasSfx && <Audio src={staticFile('sfx.wav')} />}
+      {subs && <Captions caps={captions} t={frame / fps} fps={fps} />}
+      {hasVo && <Audio src={staticFile('vo.mp3')} />}
+      {hasSfx && <Audio src={staticFile('sfx.wav')} volume={0.8} />}
     </AbsoluteFill>
   );
 };

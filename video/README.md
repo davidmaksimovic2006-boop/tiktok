@@ -34,3 +34,11 @@ npm run render:visuals   # scripts/sfx.py -> out/december_sfx.wav + cue list, th
 ```
 Shot timings still come from `src/data/timeline.json` (the draft-voice timings), so the cuts line up with a read at the same pace.
 See `../reference/COMPARE_SECOND_BY_SECOND.md` and `../CAPTION_SPEC.md`.
+
+## Final with your own voiceover (v3)
+`out/december_v3_voice.mp4` = visuals + ElevenLabs voice (gaps cut to 0.10 s) + SFX + reference-style captions. No music.
+```bash
+VO=voice/your_file.mp3 npm run render:final
+```
+`scripts/import_vo.py` cuts every pause longer than 0.10 s (`--gap`), finds every word's time, re-times all 54 shots,
+the captions and the SFX to it. Composition `DecemberVisuals` renders the same timing without voice/captions.
