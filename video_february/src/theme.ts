@@ -1,6 +1,6 @@
 // Colors sampled from handoff/STYLE_GUIDE.md + brand overrides from the brief.
 export const C = {
-  label: '#673BD7',
+  label: '#D6336C',
   hero: '#7133F0',
   heroDark: '#5A24CC',
   outline: '#1B1830',
