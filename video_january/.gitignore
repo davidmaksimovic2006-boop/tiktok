@@ -1,6 +1,8 @@
 node_modules
 out/*.mp4
 !out/january_v1_voice.mp4
+!out/january_v2_voice.mp4
+!out/compare_january_v2.mp4
 out/tmp/
 public/*.wav
 __pycache__/

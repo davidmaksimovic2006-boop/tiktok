@@ -455,11 +455,12 @@ export const SHOTS: Record<number, R> = {
   31: (f, d) => {
     const vals = [0.95, 0.62, 0.42, 0.25];
     return (
-      <Scene set="infographic" f={f} d={d} hud={<FindingBox finding="PLAYERS BORN JAN–MAR: 37–43% OF ACADEMY PICKS" citation="Relative age effect, English football academies (PLOS One, 2025)" f={f} />}>
-        <rect x={130} y={600} width={820} height={540} rx={24} fill="#fff" stroke={OL} strokeWidth={8} />
+      <Scene set="infographic" f={f} d={d} hud={<FindingBox finding="BORN IN THE 3 MONTHS AFTER THE CUTOFF: 37–43% OF ACADEMY PICKS" citation="Relative age effect in football academies (PLOS One, 2025)" f={f} />}>
+        <rect x={130} y={640} width={820} height={500} rx={24} fill="#fff" stroke={OL} strokeWidth={8} />
+        <T x={540} y={1180} fontSize={30} fill="#4A4560">With a Jan 1 cutoff, months 1–3 = January–March</T>
         {vals.map((v, i) => {
           const h = v * 330 * lerp(f, i * 3, i * 3 + 10, 0, 1);
-          return <g key={i}><rect x={200 + i * 190} y={1040 - h} width={130} height={h} rx={12} fill={i === 0 ? '#FFD43B' : '#74C0FC'} stroke={OL} strokeWidth={7} /><T x={265 + i * 190} y={1100} fontSize={34} fill={i === 0 ? '#E2352F' : OL}>{['JAN–MAR', 'APR–JUN', 'JUL–SEP', 'OCT–DEC'][i]}</T></g>;
+          return <g key={i}><rect x={200 + i * 190} y={1040 - h} width={130} height={h} rx={12} fill={i === 0 ? '#FFD43B' : '#74C0FC'} stroke={OL} strokeWidth={7} /><T x={265 + i * 190} y={1100} fontSize={34} fill={i === 0 ? '#E2352F' : OL}>{['MONTH 1–3', '4–6', '7–9', '10–12'][i]}</T></g>;
         })}
         <Pop f={f} delay={14} cx={265} cy={660}><g transform="translate(265 660)"><path d="M 0 -40 L 12 -12 L 42 -10 L 18 10 L 26 40 L 0 22 L -26 40 L -18 10 L -42 -10 L -12 -12 Z" fill="#FFD43B" stroke={OL} strokeWidth={5} /></g></Pop>
       </Scene>
@@ -522,3 +523,91 @@ export const SHOTS: Record<number, R> = {
 };
 
 export {popScale, Drop, Balloons};
+
+// ------------------------------------------------------------------ merged shots (longer takes, closer to the reference's pacing)
+// key = first shot id; the second shot's line plays inside the same take, starting at frame `split`.
+export const MERGES: Record<number, number> = {11: 12, 16: 17, 19: 20, 23: 24, 26: 27, 34: 35};
+type M = (f: number, d: number, split: number) => React.ReactNode;
+export const MERGED: Record<number, M> = {
+  11: (f, d, split) => (
+    <Scene set="classroom" f={f} d={d} camera="push" shakeAt={split + 4} front={<><rect x={250} y={1300} width={580} height={40} rx={8} fill="#C98F5E" stroke={OL} strokeWidth={7} /><FloorStuff f={f} /></>}
+      hud={null}>
+      <Character {...kidA('kid', {expr: f < split ? 'neutral' : 'worried', arms: 'hold'})} x={540} y={feet('kid', 2.1, 880)} s={2.1} frame={f} seed={7} />
+      <Pop f={f} delay={3} cx={820} cy={560}><Badge x={820} y={560} text="BORN IN MAY" color="#FFDEEB" s={0.85} /></Pop>
+      {f >= split && [0, 1].map((i) => <path key={i} d={`M ${400 + i * 300} ${700 + ((f * 5 + i * 40) % 120)} q -14 24 0 36 q 14 -12 0 -36`} fill="#74C0FC" stroke={OL} strokeWidth={4} />)}
+      <Pop f={f} delay={split} cx={300} cy={1000}><Paper x={300} y={980} s={0.75} rot={-6} title="MATH TEST" lines={['7 x 8 = ?']} /></Pop>
+      <Pop f={f} delay={split + 3} cx={860} cy={1000}><g transform={`translate(860 1000) rotate(${Math.sin(f / 2) * 5})`}><circle r={95} fill="#fff" stroke={OL} strokeWidth={9} /><path d="M 0 0 L 0 -60" stroke={OL} strokeWidth={9} strokeLinecap="round" /><path d={`M 0 0 L ${Math.sin(f / 4) * 70} ${-Math.cos(f / 4) * 70}`} stroke="#E2352F" strokeWidth={6} strokeLinecap="round" /></g></Pop>
+    </Scene>
+  ),
+  16: (f, d, split) => (
+    <Scene set="snowy_hill" f={f} d={d} noFloor shakeAt={split + 8} front={<><Stamp x={300} y={1080} f={f} delay={8} s={0.7} /><Stamp x={790} y={1080} f={f} delay={split + 8} s={0.7} /></>}>
+      <g transform="translate(300 1300) scale(0.7)">
+        <path d="M -320 0 L 0 -420 L 320 0 Z" fill="#40C057" stroke={OL} strokeWidth={9} />
+        <path d="M -70 0 L 0 -120 L 70 0 Z" fill="#1E8A47" stroke={OL} strokeWidth={7} />
+        <path d="M -330 10 Q -160 -150 0 -440 Q 160 -150 330 10 Z" fill="#fff" stroke={OL} strokeWidth={8} opacity={0.9} />
+        <rect x={-110} y={-640} width={220} height={90} rx={10} fill="#8A4B22" stroke={OL} strokeWidth={7} />
+        <T x={0} y={-578} fontSize={50} fill="#fff">CAMP</T>
+      </g>
+      <Pop f={f} delay={split} cx={790} cy={1100}>
+        <g transform="translate(790 1300) scale(0.7)">
+          <path d="M 0 0 L 0 -520" stroke={OL} strokeWidth={22} /><path d="M 0 0 L 0 -520" stroke="#fff" strokeWidth={10} />
+          <path d="M -330 -480 Q 0 -700 330 -480 Z" fill="#FF6B6B" stroke={OL} strokeWidth={8} />
+          <path d="M -330 -480 Q -110 -560 -110 -480 Q 0 -560 110 -480 Q 110 -560 330 -480" fill="#FFD43B" stroke={OL} strokeWidth={6} />
+          <path d="M -400 30 Q 0 -160 400 30 Z" fill="#fff" stroke={OL} strokeWidth={8} />
+          <rect x={-110} y={-760} width={220} height={90} rx={10} fill="#4DABF7" stroke={OL} strokeWidth={7} />
+          <T x={0} y={-698} fontSize={50} fill="#fff">BEACH</T>
+        </g>
+      </Pop>
+      <Snow f={f} n={22} />
+    </Scene>
+  ),
+  19: (f, d, split) => (
+    <Scene set="school_hallway" f={f} d={d} camera="pull">
+      {[[200, 0, -700], [880, 2, 700]].map(([x, k, from], i) => (
+        <Slide key={i} f={f} from={from} delay={split} dur={8}>
+          <Character {...friend(k, 'teen', {expr: 'sad', arms: 'hold', holdItem: <g><rect x={-90} y={-60} width={180} height={110} rx={10} fill="#fff" stroke={OL} strokeWidth={6} /><T x={0} y={14} fontSize={34} fill="#E2352F">LEARNER</T></g>})} x={x} y={feet('teen', 1.55, 920)} s={1.55} frame={f} seed={50 + i} />
+        </Slide>
+      ))}
+      <Character {...you(17, {expr: 'grin', arms: 'raiseR', holdItem: (
+        <g transform="rotate(-8)"><rect x={-120} y={-80} width={240} height={150} rx={16} fill="#E7F5FF" stroke={OL} strokeWidth={7} /><rect x={-100} y={-55} width={70} height={90} rx={8} fill={C.skinLight} stroke={OL} strokeWidth={4} /><T x={40} y={-30} fontSize={28} fill="#1C3D8C">LICENSE</T><line x1={-10} y1={10} x2={100} y2={10} stroke="#ADB5BD" strokeWidth={6} /><line x1={-10} y1={35} x2={80} y2={35} stroke="#ADB5BD" strokeWidth={6} /></g>
+      )})} x={540} y={feet('teen', 2.0, 860)} s={2.0} frame={f} />
+      <Sparkles x={760} y={560} frame={f} spread={140} n={5} />
+    </Scene>
+  ),
+  23: (f, d, split) => (
+    <Scene set="school_hallway" f={f} d={d} camera="push" shakeAt={split + 5} front={<Stamp x={540} y={1500} f={f} delay={split + 5} text="PARENT SIGNATURE" s={0.9} />}>
+      <Character {...kidC('teen', {expr: f < split ? 'neutral' : 'sad', arms: 'hold', holdItem: <g><rect x={-80} y={-100} width={160} height={200} rx={10} fill="#fff" stroke={OL} strokeWidth={6} /></g>})} x={540} y={feet('teen', 2.1, 860)} s={2.1} frame={f} seed={51} />
+      <Pop f={f} delay={2} cx={820} cy={520}><Badge x={820} y={520} text="BORN IN JULY" color="#FFE066" s={0.9} /></Pop>
+      <circle cx={180} cy={520} r={70} fill="#FFD43B" stroke={OL} strokeWidth={7} />
+    </Scene>
+  ),
+  26: (f, d, split) => (
+    <Scene set="dorm" f={f} d={d} camera="push" noFloor shakeAt={4} front={<><Stamp x={300} y={880} f={f} delay={4} s={0.8} /><Stamp x={780} y={880} f={f} delay={split + 4} s={0.8} /></>}>
+      <rect x={0} y={0} width={1080} height={1920} fill="#C98F5E" />
+      {Array.from({length: 8}).map((_, i) => <line key={i} x1={0} y1={i * 260} x2={1080} y2={i * 260} stroke="#A9763F" strokeWidth={6} />)}
+      <Paper x={300} y={880} s={1.05} rot={-5} title="FINAL EXAM" lines={['Q1 ____', 'Q2 ____']} />
+      {[0, 1, 2].map((i) => {
+        const fly = f > split + 6 ? (f - split - 6) : 0;
+        return <g key={i} transform={`translate(${fly * (i - 1) * 9} ${-fly * (6 + i * 3)}) rotate(${fly * (i - 1) * 3} 780 900)`}><Paper x={780 + (i - 1) * 30} y={880 + i * 20} s={0.95} rot={(i - 1) * 8} title="ESSAY" lines={['2,000 words']} /></g>;
+      })}
+    </Scene>
+  ),
+  34: (f, d, split) => (
+    <Scene set="office_gray" f={f} d={d}>
+      {[[200, 0], [880, 2]].map(([x, k], i) => (
+        <g key={i}>
+          <Character {...friend(k, 'adult', {expr: 'sad', top: '#868E96'})} x={x} y={feet('adult', 1.5, 980)} s={1.5} frame={f} seed={90 + i} />
+          <g transform={`translate(${x} ${560 + Math.sin(f / 6 + i) * 8})`}>
+            <path d="M -110 0 a 60 60 0 0 1 60 -60 a 70 70 0 0 1 120 10 a 50 50 0 0 1 40 50 Z" fill="#868E96" stroke={OL} strokeWidth={7} />
+            {[0, 1, 2].map((j) => <line key={j} x1={-60 + j * 50} y1={20 + ((f * 6 + j * 30) % 80)} x2={-66 + j * 50} y2={44 + ((f * 6 + j * 30) % 80)} stroke="#4DABF7" strokeWidth={8} strokeLinecap="round" />)}
+          </g>
+        </g>
+      ))}
+      <Character {...you(26, {expr: 'smile'})} x={540} y={feet('adult', 1.7, 960)} s={1.7} frame={f} />
+      <Drop f={f} delay={split} from={-700}><MonthGrid x={290} y={330} w={500} month={0} marks={false} gray={1} /></Drop>
+      {f > split && Array.from({length: 4}).map((_, i) => <path key={i} d={`M ${((f * 22 + i * 300) % 1400) - 200} ${880 + i * 50} q 60 -20 120 0 t 120 0`} stroke="#ADB5BD" strokeWidth={8} fill="none" strokeLinecap="round" />)}
+    </Scene>
+  ),
+};
+// first shot of each new age / section: soft fade like medreveal's age jumps
+export const FADE_INTO = new Set([7, 13, 19, 21, 25, 30, 34, 38]);

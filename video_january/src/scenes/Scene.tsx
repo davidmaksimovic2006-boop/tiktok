@@ -1,5 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, Easing} from 'remotion';
+import {noise2D} from '@remotion/noise';
 import {SetBack, SetFront, SetName} from '../art/Sets';
 import {Defs} from '../art/Props';
 import {popScale} from '../components/Overlays';
@@ -64,7 +65,7 @@ export const Drop: React.FC<{f: number; delay?: number; from?: number; children:
 
 /** Gentle float (for props that just sit there). */
 export const Float: React.FC<{f: number; amp?: number; seed?: number; rot?: number; cx?: number; cy?: number; children: React.ReactNode}> = ({f, amp = 8, seed = 0, rot = 3, cx = 0, cy = 0, children}) => (
-  <g transform={`translate(0 ${Math.sin((f + seed * 17) / 10) * amp}) rotate(${Math.sin((f + seed * 23) / 14) * rot} ${cx} ${cy})`}>{children}</g>
+  <g transform={`translate(0 ${noise2D('fy' + seed, f / 20, 0) * amp * 1.4}) rotate(${noise2D('fr' + seed, f / 28, 0) * rot * 1.4} ${cx} ${cy})`}>{children}</g>
 );
 
 const HEAD: Record<Age, number> = {baby: 185.4, kid: 250, teen: 301.3, adult: 336.6};

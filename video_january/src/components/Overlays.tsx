@@ -129,7 +129,7 @@ export const KaraokeCaptions: React.FC<{caps: {text: string; start: number; end:
   const enter = interpolate((t - c.start) * fps, [0, 3], [0.85, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const KEY = /^(\d|JANUARY|YES|NO|MAY|SUMMER|NOT|HEAD|WARM|MONTH|EXAMS|PAPERS|FAR)/;
   const total = parts.join(' ').length;
-  const fsz = total > 15 ? Math.max(66, Math.floor(96 * 15 / total)) : 96;
+  const fsz = total > 12 ? Math.max(60, Math.floor(96 * 12 / total)) : 96; // keeps lines inside ~860 px (clear of TikTok's right-side buttons)
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: 1270, display: 'flex', justifyContent: 'center', zIndex: 60}}>
       <div style={{transform: `translateY(-50%) scale(${enter})`, display: 'flex', gap: 50, whiteSpace: 'nowrap'}}>

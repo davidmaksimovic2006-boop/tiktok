@@ -1,5 +1,6 @@
 import React from 'react';
 import {C} from '../theme';
+import {noise2D} from '@remotion/noise';
 
 export type Age = 'baby' | 'kid' | 'teen' | 'adult';
 export type Hair = 'bowl' | 'short' | 'long' | 'bun' | 'ponytail' | 'curly' | 'pigtails' | 'baby' | 'bald' | 'spiky';
@@ -298,8 +299,10 @@ export const Character: React.FC<CharProps> = (p) => {
   const ph = (f + (p.seed ?? 0) * 37) % 76;
   if ((eye === 'open' || eye === 'side' || eye === 'wide') && ph >= 72 && ph < 75) eye = 'blink';
   const talkMouth: MouthKind = p.talk ? (Math.floor(f / 3) % 2 === 0 ? 'open' : mouth === 'grin' ? 'grin' : 'small') : mouth;
-  const bob = Math.sin((f + (p.seed ?? 0) * 13) / 7) * 4;
-  const sway = Math.sin((f + (p.seed ?? 0) * 29) / 19) * 2.2;
+  // organic idle motion (@remotion/noise): breathing bob + slow head sway, different per character
+  const sd = String(p.seed ?? 0);
+  const bob = noise2D('bob' + sd, f / 18, 0) * 7;
+  const sway = noise2D('sway' + sd, f / 40, 0) * 3.5;
   const top = -lh - th;
   const headY = top - R * 0.82;
   const bottom = p.bottom ?? '#3B5BDB';
@@ -311,7 +314,7 @@ export const Character: React.FC<CharProps> = (p) => {
   const st = {stroke: OL, strokeWidth: SW, strokeLinejoin: 'round' as const};
   const isBaby = p.age === 'baby';
   return (
-    <g transform={`translate(${p.x} ${p.y + (p.still ? 0 : bob * s)}) scale(${(p.flip ? -1 : 1) * s} ${s * (p.still ? 1 : 1 + Math.sin((f + (p.seed ?? 0) * 7) / 9) * 0.008)})`}>
+    <g transform={`translate(${p.x} ${p.y + (p.still ? 0 : bob * s)}) scale(${(p.flip ? -1 : 1) * s} ${s * (p.still ? 1 : 1 + noise2D('breath' + sd, f / 22, 0) * 0.012)})`}>
       {/* shadow */}
       <ellipse cx={0} cy={2} rx={tw * 0.62} ry={14} fill="#000" opacity={0.08} />
       {/* legs */}
