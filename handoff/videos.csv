@@ -146,3 +146,15 @@ biz,flying squid,other,697440,22096,124,1149,1297,92,2026-11-20,title
 biz,blush,trait,51428,4167,52,233,254,89,2026-11-20,title
 biz,christmas in-laws,other,134955,10662,51,624,504,156,2026-11-20,title
 biz,June,birthday,465009,24619,2085,2275,2107,163,2026-11-19,title
+med,Born in September isn't that bad (redo; caption "September?"),birthday,65106,4007,195,488,216,120,2026-12-05,tags
+med,Why it's terrible to be born in November,birthday,17681,767,119,126,81,89,2026-12-03,tags
+med,Why it's a nightmare to be born in October,birthday,10372,512,79,56,68,92,2026-12-03,tags
+med,Born in March isn't that miserable,birthday,262900,16829,2448,2663,1487,81,2026-12-02,tags
+med,Born in February isn't that miserable,birthday,308076,25587,1777,2886,2018,80,2026-12-01,tags
+med,Born in January isn't that miserable,birthday,489768,41492,4612,5513,3372,85,2026-12-01,tags
+med,Born on July 9 isn't that bad,birthday,504356,23684,3687,3368,1949,86,2026-11-29,tags
+med,Born on December 17 isn't that bad,birthday,2928430,181310,14945,29434,13127,88,2026-11-28,tags
+med,Why it's a nightmare to be born short,body,54808,2490,117,1175,249,89,2026-11-27,tags
+med,Why it's a nightmare to be born in April,birthday,1231150,113003,8622,16375,8202,91,2026-11-25,tags
+med,Why it's a nightmare to be a loud snorer,condition,32466,796,18,56,66,91,2026-11-25,tags
+med,Why it's a nightmare to be born in September,birthday,1436715,122435,7803,18899,10035,84,2026-11-24,tags
