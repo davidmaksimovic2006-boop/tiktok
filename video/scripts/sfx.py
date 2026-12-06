@@ -99,6 +99,35 @@ def flip():  # calendar page flip = paper swish + tick
     out = np.zeros(len(a)); out[: len(b)] += b; out += a * 0.8
     return norm(out, -20)
 
+
+# ------------------------------------------------------------------ real CC0 recordings (SFX Kit by Wyzowl, ../assets/sfx/wyzowl)
+LIB_DIR = ROOT.parent / 'assets' / 'sfx' / 'wyzowl'
+LIB_MAP = {  # our cue name -> (kit sound id, target loudness LUFS; voice sits at ~-15 LUFS, reference SFX sit 12-18 dB under it)
+    'pop': ('pop-small-in', -31), 'blip': ('tone-ding-high', -32), 'chime': ('notification-success-chime', -29),
+    'tick': ('data-tick', -34), 'notify': ('notification-message-in-clear', -29), 'whoosh': ('whoosh-fast-soft', -31),
+    'swish': ('swish-soft', -32), 'thud': ('impact-light-firm', -30), 'stamp': ('impact-medium-firm', -29),
+    'shimmer': ('shimmer-short-sparkle', -31), 'rustle': ('writing-pen-write', -32), 'buzz': ('phone-vibrate-table', -30),
+    'flip': ('props-page-turn', -32),
+}
+_META = None
+def lib_sound(kind):
+    """Returns (samples at SR, sync offset in s) from the CC0 kit, or None to fall back to the synthesized sound."""
+    global _META
+    if kind not in LIB_MAP or not (LIB_DIR / 'sounds.json').exists():
+        return None
+    if _META is None:
+        _META = {d['id']: d for d in json.loads((LIB_DIR / 'sounds.json').read_text())['sounds']}
+    sid, target = LIB_MAP[kind]
+    meta = _META.get(sid)
+    if not meta or not (LIB_DIR / meta['file'].replace('sounds/', '', 1)).exists():
+        return None
+    x, sr = sf.read(LIB_DIR / meta['file'].replace('sounds/', '', 1), dtype='float64', always_2d=True)
+    x = x.mean(axis=1)
+    if sr != SR:
+        x = np.interp(np.arange(0, len(x), sr / SR), np.arange(len(x)), x)
+    x *= db(target - meta['level']['lufs'])
+    return x, float(meta.get('sync', {}).get('at', 0.0))
+
 SOUNDS = dict(pop=pop, blip=blip, chime=chime, tick=tick, notify=notify, whoosh=whoosh, swish=swish, thud=thud,
               stamp=stamp, shimmer=shimmer, rustle=rustle, buzz=buzz, flip=flip)
 
@@ -134,8 +163,10 @@ def main():
     rows = []
     cache = {}
     def place(frame, kind, pan=0.0):
-        if kind not in cache: cache[kind] = SOUNDS[kind]()
-        x = cache[kind]; i = int(frame / FPS * SR)
+        if kind not in cache:
+            got = lib_sound(kind)
+            cache[kind] = got if got else (SOUNDS[kind](), 0.0)
+        x, sync = cache[kind]; i = max(0, int((frame / FPS - sync) * SR))
         m = min(len(x), n - i)
         if m <= 0: return
         l, r = np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)
