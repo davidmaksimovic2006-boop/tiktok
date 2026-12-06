@@ -1,0 +1,203 @@
+{
+  "meta": {
+    "title": "Why it sucks to be born in January",
+    "label": "BORN IN JANUARY"
+  },
+  "shots": [
+    {
+      "id": 1,
+      "line": "Why it sucks to be born in January.",
+      "gag": "HOOK = final scene: you (26) with 3 friends around a birthday cake in a snowy apartment, everything warm and colorful; box 'BORN IN JANUARY?' pops in."
+    },
+    {
+      "id": 2,
+      "line": "January 14th.",
+      "gag": "Tear-off calendar: page DECEMBER 31 rips away, JANUARY 14 drops in with snowflakes."
+    },
+    {
+      "id": 3,
+      "line": "Ice traces little ferns on the hospital window,",
+      "gag": "Close-up hospital window: frost ferns grow across the glass, snow behind."
+    },
+    {
+      "id": 4,
+      "line": "and the whole city is buried under fresh snow.",
+      "gag": "City street: snow piling on roofs and cars, snowplow slides through."
+    },
+    {
+      "id": 5,
+      "line": "Your mom wraps you in a blanket and laughs.",
+      "gag": "Hospital room: mom in bed laughing, wraps baby you in a purple blanket; hearts float."
+    },
+    {
+      "id": 6,
+      "line": "What a quiet way to start a brand-new year.",
+      "gag": "Baby you asleep in the bassinet, 'Zzz', 'HAPPY NEW YEAR' garland, snow outside."
+    },
+    {
+      "id": 7,
+      "line": "At 7, second grade.",
+      "gag": "Classroom, chalkboard 'JANUARY \u00b7 2ND GRADE', you (7) wave. Age calendar flips to 7."
+    },
+    {
+      "id": 8,
+      "line": "A three-day weekend lands right around your birthday.",
+      "gag": "Real January 2026 calendar: Jan 17-19 '3-DAY WEEKEND' band slides in, your birthday Jan 14 marked."
+    },
+    {
+      "id": 9,
+      "line": "Sledding all morning,",
+      "gag": "Snowy hill: you sled down left to right, snow spray."
+    },
+    {
+      "id": 10,
+      "line": "marshmallows in your cocoa by lunch,",
+      "gag": "Close-up mug: marshmallows drop in one by one, steam curls."
+    },
+    {
+      "id": 11,
+      "line": "while your May friend",
+      "gag": "Friend with a 'MAY' birthday badge at a school desk."
+    },
+    {
+      "id": 12,
+      "line": "is stuck at a desk taking a math test.",
+      "gag": "Math test close-up '7 x 8 = ?', clock ticking, friend sweating."
+    },
+    {
+      "id": 13,
+      "line": "At 12, the whole town has cabin fever.",
+      "gag": "You (12) flopped on the couch, tally marks 'DAY 47' on the wall, snow outside."
+    },
+    {
+      "id": 14,
+      "line": "You pass out invites to a roller rink party,",
+      "gag": "School hallway: you hand out 'ROLLER RINK PARTY' envelopes, they pop into hands."
+    },
+    {
+      "id": 15,
+      "line": "and every single kid says yes.",
+      "gag": "Row of kids, green check marks pop over every head."
+    },
+    {
+      "id": 16,
+      "line": "Nobody's away at camp.",
+      "gag": "Summer-camp tent buried in snow, 'CLOSED' sign, red X stamp."
+    },
+    {
+      "id": 17,
+      "line": "Nobody's on a beach trip.",
+      "gag": "Beach chair + umbrella frozen in snow, red X stamp."
+    },
+    {
+      "id": 18,
+      "line": "Everyone is just bored and ready to party.",
+      "gag": "Roller rink: disco ball, you + kids skate across, confetti."
+    },
+    {
+      "id": 19,
+      "line": "At 17, you hit the big moments",
+      "gag": "You (17) holding up a new driver's license, sparkles."
+    },
+    {
+      "id": 20,
+      "line": "before most of your class.",
+      "gag": "Classmates behind you, still holding 'LEARNER' signs, jealous."
+    },
+    {
+      "id": 21,
+      "line": "At 18, you're voting",
+      "gag": "Voting booth 'VOTE', you drop a ballot in the box."
+    },
+    {
+      "id": 22,
+      "line": "and signing your own permission slips",
+      "gag": "Close-up: your hand signs 'PERMISSION SLIP', green check."
+    },
+    {
+      "id": 23,
+      "line": "while your summer friends",
+      "gag": "Friend with a 'JULY' badge holding a slip."
+    },
+    {
+      "id": 24,
+      "line": "still need a parent's signature.",
+      "gag": "Slip stamped 'PARENT SIGNATURE REQUIRED', friend sighs."
+    },
+    {
+      "id": 25,
+      "line": "At 21, college winter break wraps right around your birthday.",
+      "gag": "Timeline bar 'WINTER BREAK DEC 18 - JAN 20' with your JAN 14 pin inside; you (21) in a college hoodie."
+    },
+    {
+      "id": 26,
+      "line": "No exams.",
+      "gag": "Exam paper, big red X stamp."
+    },
+    {
+      "id": 27,
+      "line": "No papers.",
+      "gag": "Stack of essays blows away, red X stamp."
+    },
+    {
+      "id": 28,
+      "line": "Just a snowy weekend in a cabin with your best friends.",
+      "gag": "Log cabin interior: fireplace flickering, you + 3 friends with mugs, snow outside."
+    },
+    {
+      "id": 29,
+      "line": "And it goes further.",
+      "gag": "Close-up you, star badge spins in."
+    },
+    {
+      "id": 30,
+      "line": "In youth soccer, where the age cutoff is January 1st,",
+      "gag": "Infographic: soccer field, timeline JAN..DEC with 'CUTOFF JAN 1' flag."
+    },
+    {
+      "id": 31,
+      "line": "kids born early in the year are picked for top teams far more often.",
+      "gag": "Bar chart: players by birth quarter, JAN-MAR tallest. Fact card + citation."
+    },
+    {
+      "id": 32,
+      "line": "Being a few months older",
+      "gag": "Two kids on a height chart, '+11 MONTHS' tag on the taller one."
+    },
+    {
+      "id": 33,
+      "line": "gives them a head start that can stick for years.",
+      "gag": "Race: January kid sprints ahead with a 'HEAD START' flag."
+    },
+    {
+      "id": 34,
+      "line": "At 26, everyone complains",
+      "gag": "Gray office: coworkers grumpy under a rain cloud, you (26) the only colorful one."
+    },
+    {
+      "id": 35,
+      "line": "that January is long, cold and gray.",
+      "gag": "January calendar fully gray, wind blows."
+    },
+    {
+      "id": 36,
+      "line": "Not you.",
+      "gag": "Close-up you winking, sparkles."
+    },
+    {
+      "id": 37,
+      "line": "Your birthday lands right in the middle of it",
+      "gag": "Gray calendar: Jan 14 lights up yellow, color spreads outward."
+    },
+    {
+      "id": 38,
+      "line": "and gives everyone a warm reason to get together.",
+      "gag": "Friends arrive at your door with gifts and a cake; hearts."
+    },
+    {
+      "id": 39,
+      "line": "And you? What month were you born in?",
+      "gag": "LOOP: same framing as frame 0 (party around the cake), everyone turns to the camera, '?' over your head, month chips pop around."
+    }
+  ]
+}
