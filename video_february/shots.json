@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "title": "Why it's a nightmare to be born in February",
+    "label": "BORN IN FEBRUARY"
+  },
+  "shots": [
+    {
+      "id": 1,
+      "line": "Why it's a nightmare to be born in February.",
+      "gag": "HOOK = final scene: you (30) in a hospital room holding your newborn daughter, nurse beaming, heart balloons; box 'BORN IN FEBRUARY?'."
+    },
+    {
+      "id": 2,
+      "line": "February 9th.",
+      "gag": "Tear-off calendar: FEBRUARY 9 drops in, little hearts float."
+    },
+    {
+      "id": 3,
+      "line": "The hospital gift shop is out of every balloon",
+      "gag": "Gift shop: empty balloon hooks, one 'SOLD OUT' sign."
+    },
+    {
+      "id": 4,
+      "line": "except the heart-shaped ones that say \"Be Mine.\"",
+      "gag": "Close-up: a bunch of red heart balloons 'BE MINE' bobbing."
+    },
+    {
+      "id": 5,
+      "line": "Your dad buys three anyway.",
+      "gag": "Dad walks out holding 3 heart balloons, proud grin."
+    },
+    {
+      "id": 6,
+      "line": "The nurse leans in. \"Aww, a Valentine baby!\"",
+      "gag": "Nurse leans over the bassinet, bubble."
+    },
+    {
+      "id": 7,
+      "line": "You're five days early. Nobody cares.",
+      "gag": "Baby you deadpan, calendar FEB 9 vs heart on 14 with '5 DAYS' arrow."
+    },
+    {
+      "id": 8,
+      "line": "At 6, your birthday lands in Valentine's week. You bring cupcakes to class.",
+      "gag": "Classroom decorated with hearts; you (6) carry a cupcake tray."
+    },
+    {
+      "id": 9,
+      "line": "They disappear under a mountain of candy hearts.",
+      "gag": "Candy hearts rain down and bury the cupcakes."
+    },
+    {
+      "id": 10,
+      "line": "Your October friend got a whole day. You got a shared table.",
+      "gag": "Split: October friend with crown and banner vs your little corner of a heart-covered table."
+    },
+    {
+      "id": 11,
+      "line": "At 9, you hand out party invites. Then a snow day closes the school for two days.",
+      "gag": "Snowed-in school 'CLOSED - SNOW DAY' sign, invites in your hand."
+    },
+    {
+      "id": 12,
+      "line": "Half the invites never leave your backpack.",
+      "gag": "Close-up backpack stuffed with envelopes; one falls out."
+    },
+    {
+      "id": 13,
+      "line": "At 13, the party is finally on. Three guests text the same thing: \"flu.\"",
+      "gag": "Phone: three texts 'flu' pop in; you (13) in party hat."
+    },
+    {
+      "id": 14,
+      "line": "February is peak flu season. Your cake gets more coughs than candles.",
+      "gag": "Cake with one candle, tissues, thermometer, one coughing friend."
+    },
+    {
+      "id": 15,
+      "line": "At 16, you want a birthday dinner. Every restaurant in town is booked for Valentine's.",
+      "gag": "Restaurant doors with 'FULLY BOOKED - VALENTINE'S' signs, couples inside."
+    },
+    {
+      "id": 16,
+      "line": "You end up in a fast-food booth. The cashier sees your birthday crown. \"Aww, a Valentine baby!\"",
+      "gag": "Fast-food booth, paper crown, cashier bubble."
+    },
+    {
+      "id": 17,
+      "line": "At 21, you're the only person who knows a month can be both the shortest and the longest.",
+      "gag": "February calendar with only 28 days, giant clock ticking slowly, you (21) bored."
+    },
+    {
+      "id": 18,
+      "line": "You look it up. February has the fewest births of any month.",
+      "gag": "Night bedroom phone glow -> chart: births per month, Feb shortest bar."
+    },
+    {
+      "id": 19,
+      "line": "Yet a Yale study of over a million U.S. births found babies are more likely to arrive on Valentine's Day, and less likely on Halloween.",
+      "gag": "Fact card: Valentine's +, Halloween - (heart up arrow vs pumpkin down arrow)."
+    },
+    {
+      "id": 20,
+      "line": "Even newborns pick February.",
+      "gag": "Babies in heart onesies in a row giving thumbs up."
+    },
+    {
+      "id": 21,
+      "line": "At 17, you borrow your dad's wallet. Behind his license there's a faded photo of a baby wrapped in a pink blanket.",
+      "gag": "Close-up wallet: license slides aside, faded photo of a baby in pink blanket."
+    },
+    {
+      "id": 22,
+      "line": "On the back, in his handwriting: \"My first Valentine.\"",
+      "gag": "Photo flips: handwriting 'My first Valentine' with a little heart; hearts float."
+    },
+    {
+      "id": 23,
+      "line": "At 30, your daughter is born on February 11th. The nurse leans in. \"Aww, a Valentine baby!\"",
+      "gag": "Hospital: you (30) hold your daughter, nurse leans in, bubble."
+    },
+    {
+      "id": 24,
+      "line": "You smile. \"Yeah. Best kind.\"",
+      "gag": "Close-up you smiling, bubble 'YEAH. BEST KIND.'"
+    },
+    {
+      "id": 25,
+      "line": "And you? What month were you born in?",
+      "gag": "LOOP: same framing as frame 0, '?' + 12 month chips."
+    }
+  ]
+}
