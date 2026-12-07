@@ -112,7 +112,7 @@ const Cupcake: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) =>
     <circle cx={0} cy={-98} r={9} fill="#E2352F" stroke={OL} strokeWidth={3} />
   </g>
 );
-const BabyBundle: React.FC<{x: number; y: number; s?: number; color?: string; f?: number}> = ({x, y, s = 1, f = 0}) => <Newborn x={x} y={y - 10 * s} s={s * 0.95} f={f} />;
+const BabyBundle: React.FC<{x: number; y: number; s?: number; color?: string; f?: number}> = ({x, y, s = 1, f = 0}) => <Newborn x={x} y={y - 40 * s} s={s * 0.8} f={f} />;
 const Bed: React.FC = () => (
   <g>
     <rect x={560} y={1040} width={480} height={190} rx={30} fill="#fff" stroke={OL} strokeWidth={8} />
@@ -259,45 +259,49 @@ const Controller: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1})
 
 /** Newborn like the reference: upright bean-shaped yellow swaddle, small face near the top, knit beanie with a red bow,
  *  little hands peeking out at the sides (raised when crying). */
-const Newborn: React.FC<{x: number; y: number; s?: number; f?: number; cry?: boolean; color?: string}> = ({x, y, s = 1, f = 0, cry, color = '#FBE48C'}) => {
+const Newborn: React.FC<{x: number; y: number; s?: number; f?: number; cry?: boolean; color?: string}> = ({x, y, s = 1, f = 0, cry, color = '#FBEBA4'}) => {
+  // Same build as the reference baby: big round head on top, ears, knit beanie dome with a ribbed brim and a red bow,
+  // simple yellow swaddle body BELOW the head, little round hands.
   const wail = Math.abs(Math.sin(f / 3));
-  const YD = '#E9C95A';
-  const hand = cry ? Math.sin(f / 2.5) * 5 : 0;
+  const brim = '#EFE29A';
+  const hand = cry ? Math.sin(f / 2.5) * 6 : 0;
   return (
     <g transform={`translate(${x} ${y + (cry ? Math.sin(f / 2.2) * 3 : 0)}) scale(${s})`}>
-      {/* swaddle */}
-      <path d="M -84 -40 Q -94 90 -46 118 Q 0 134 46 118 Q 94 90 84 -40 Q 76 -100 0 -104 Q -76 -100 -84 -40 Z" fill={color} stroke={OL} strokeWidth={5} />
-      <path d="M -74 40 Q -10 70 74 20" stroke={YD} strokeWidth={5} fill="none" />
-      <path d="M -60 92 Q 0 110 60 88" stroke={YD} strokeWidth={4} fill="none" opacity={0.7} />
+      {/* body (swaddle) below the head */}
+      <path d="M -70 40 L -74 150 Q -74 176 -48 176 L 48 176 Q 74 176 74 150 L 70 40 Z" fill={color} stroke={OL} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M -70 110 Q 0 132 70 100" stroke={brim} strokeWidth={5} fill="none" />
+      {/* arms */}
+      {cry
+        ? [-1, 1].map((k) => <g key={k} transform={`rotate(${k * hand} ${k * 66} 70)`}><path d={`M ${k * 64} 80 L ${k * 92} -20`} stroke={OL} strokeWidth={30} strokeLinecap="round" /><path d={`M ${k * 64} 80 L ${k * 92} -20`} stroke={color} strokeWidth={20} strokeLinecap="round" /><circle cx={k * 94} cy={-34} r={17} fill={C.skinLight} stroke={OL} strokeWidth={4} /></g>)
+        : [-1, 1].map((k) => <circle key={k} cx={k * 66} cy={74} r={17} fill={C.skinLight} stroke={OL} strokeWidth={4} />)}
+      {/* ears + head */}
+      <circle cx={-80} cy={0} r={16} fill={C.skinLight} stroke={OL} strokeWidth={4} />
+      <circle cx={80} cy={0} r={16} fill={C.skinLight} stroke={OL} strokeWidth={4} />
+      <circle cx={0} cy={-6} r={80} fill={C.skinLight} stroke={OL} strokeWidth={5} />
       {/* face */}
-      <ellipse cx={0} cy={-30} rx={50} ry={44} fill={C.skinLight} stroke={OL} strokeWidth={5} />
-      <ellipse cx={-28} cy={-16} rx={9} ry={6} fill={C.blush} /><ellipse cx={28} cy={-16} rx={9} ry={6} fill={C.blush} />
+      <ellipse cx={-42} cy={22} rx={14} ry={9} fill={C.blush} opacity={0.8} /><ellipse cx={42} cy={22} rx={14} ry={9} fill={C.blush} opacity={0.8} />
       {cry ? (
         <g>
-          <path d="M -27 -34 q 8 -8 16 0 M 11 -34 q 8 -8 16 0" stroke={OL} strokeWidth={4} fill="none" strokeLinecap="round" />
-          <rect x={-23} y={-31} width={8} height={26 + (f % 8) * 2} rx={4} fill="#74C0FC" stroke="#3B8BD4" strokeWidth={1.5} />
-          <rect x={15} y={-31} width={8} height={26 + ((f + 4) % 8) * 2} rx={4} fill="#74C0FC" stroke="#3B8BD4" strokeWidth={1.5} />
-          <ellipse cx={0} cy={-8} rx={6} ry={3 + wail * 5} fill="#9B2C2C" stroke={OL} strokeWidth={2.5} />
+          <path d="M -40 -4 q 10 -11 20 0 M 20 -4 q 10 -11 20 0" stroke={OL} strokeWidth={4} fill="none" strokeLinecap="round" />
+          <rect x={-36} y={0} width={9} height={30 + (f % 8) * 2} rx={4.5} fill="#74C0FC" stroke="#3B8BD4" strokeWidth={1.5} />
+          <rect x={27} y={0} width={9} height={30 + ((f + 4) % 8) * 2} rx={4.5} fill="#74C0FC" stroke="#3B8BD4" strokeWidth={1.5} />
+          <ellipse cx={0} cy={30} rx={10} ry={5 + wail * 6} fill="#9B2C2C" stroke={OL} strokeWidth={3} />
         </g>
       ) : (
         <g>
-          <circle cx={-18} cy={-32} r={6} fill="#2B1D18" /><circle cx={18} cy={-32} r={6} fill="#2B1D18" />
-          <circle cx={-16} cy={-34} r={2} fill="#fff" /><circle cx={20} cy={-34} r={2} fill="#fff" />
-          <path d="M -6 -10 q 6 5 12 0" stroke={OL} strokeWidth={3} fill="none" strokeLinecap="round" />
+          <circle cx={-26} cy={4} r={9} fill="#1A1210" /><circle cx={26} cy={4} r={9} fill="#1A1210" />
+          <circle cx={-23} cy={0} r={3} fill="#fff" /><circle cx={29} cy={0} r={3} fill="#fff" />
+          <path d="M -10 28 q 10 7 20 0" stroke={OL} strokeWidth={3.5} fill="none" strokeLinecap="round" />
         </g>
       )}
       {/* beanie */}
-      <path d="M -56 -52 Q -58 -112 0 -116 Q 58 -112 56 -52 Z" fill={color} stroke={OL} strokeWidth={5} />
-      <rect x={-60} y={-64} width={120} height={22} rx={11} fill={YD} stroke={OL} strokeWidth={4} />
-      {Array.from({length: 7}).map((_, i) => <line key={i} x1={-45 + i * 15} y1={-60} x2={-45 + i * 15} y2={-46} stroke="#C9A43A" strokeWidth={2.5} />)}
-      <g transform="translate(0 -112)">
-        <path d="M 0 0 L -20 -11 L -20 11 Z M 0 0 L 20 -11 L 20 11 Z" fill="#E2352F" stroke={OL} strokeWidth={3} strokeLinejoin="round" />
-        <circle r={5} fill="#C92A2A" stroke={OL} strokeWidth={2} />
+      <path d="M -84 -34 Q -84 -112 0 -114 Q 84 -112 84 -34 Z" fill={color} stroke={OL} strokeWidth={5} />
+      <rect x={-90} y={-46} width={180} height={30} rx={15} fill={brim} stroke={OL} strokeWidth={5} />
+      {Array.from({length: 10}).map((_, i) => <line key={i} x1={-72 + i * 16} y1={-42} x2={-72 + i * 16} y2={-20} stroke={OL} strokeWidth={2} opacity={0.45} />)}
+      <g transform="translate(-34 -98)">
+        <path d="M 0 0 L -24 -13 L -24 13 Z M 0 0 L 24 -13 L 24 13 Z" fill="#E8574D" stroke={OL} strokeWidth={3.5} strokeLinejoin="round" />
+        <circle r={7} fill="#C0392B" stroke={OL} strokeWidth={3} />
       </g>
-      {/* hands */}
-      {cry
-        ? [-1, 1].map((k) => <g key={k} transform={`rotate(${k * hand} ${k * 60} 10)`}><path d={`M ${k * 62} 30 L ${k * 66} -30`} stroke={OL} strokeWidth={26} strokeLinecap="round" /><path d={`M ${k * 62} 30 L ${k * 66} -30`} stroke={color} strokeWidth={16} strokeLinecap="round" /><circle cx={k * 66} cy={-42} r={13} fill={C.skinLight} stroke={OL} strokeWidth={4} /></g>)
-        : [-1, 1].map((k) => <circle key={k} cx={k * 66} cy={30} r={13} fill={C.skinLight} stroke={OL} strokeWidth={4} />)}
     </g>
   );
 };
@@ -311,7 +315,7 @@ const CryHook = (f: number, d: number, mode: 'hook' | 'loop') => {
       <rect x={140} y={560} width={800} height={1000} rx={70} fill="#BFD7EA" stroke={OL} strokeWidth={9} />
       <rect x={210} y={660} width={660} height={300} rx={50} fill="#fff" stroke={OL} strokeWidth={8} />
       <Character {...mom({expr: mode === 'loop' ? 'warm' : 'worried', arms: 'hug'})} x={540} y={feet('adult', 2.5, 700)} s={2.5} frame={f} seed={4} />
-      <Newborn x={540} y={1110} s={2.3} f={f} cry={mode === 'hook'} />
+      <Newborn x={540} y={1040} s={2.0} f={f} cry={mode === 'hook'} />
       <path d="M 60 1360 Q 540 1290 1020 1360 L 1060 1940 L 20 1940 Z" fill="#A5D8FF" stroke={OL} strokeWidth={9} />
       {[0, 1, 2, 3, 4].map((i) => <line key={i} x1={90 + i * 4} y1={1440 + i * 95} x2={990 - i * 4} y2={1440 + i * 95} stroke="#74C0FC" strokeWidth={10} />)}
       <g transform={`translate(850 980) rotate(${6 + Math.sin(f / 6) * 3})`}><rect x={-125} y={-55} width={250} height={110} rx={16} fill="#fff" stroke={OL} strokeWidth={8} /><T x={0} y={32} fontSize={84} fill={OL}>2001</T></g>
@@ -344,12 +348,12 @@ export const SHOTS: Record<number, R> = {
     <Scene set="hospital_room" f={f} d={d} front={<FloorStuff f={f} />}>
       <Bed />
       <Character {...mom({expr: 'warm', arms: 'hug'})} x={720} y={feet('adult', 1.6, 900)} s={1.6} frame={f} seed={4} />
-      <Newborn x={720} y={1060} s={1.1} f={f} />
+      <Newborn x={720} y={1040} s={0.95} f={f} />
       {[1, 2, 3, 4, 5].map((n, i) => <Pop key={n} f={f} delay={6 + i * 5} cx={330 + i * 90} cy={600}><T x={330 + i * 90} y={620} fontSize={80} fill="#FFD43B" stroke={OL} strokeWidth={7} paintOrder="stroke">{n}</T></Pop>)}
     </Scene>
   ),
   4: (f, d) => (
-    <Scene set="hospital_room" f={f} d={d} camera="push" hud={<SpeechBubble text="YOU PICKED A GOOD YEAR, KID." x={560} y={330} tailX={520} tailY={560} w={520} delay={Math.round(d * 0.3)} f={f} />} front={<><FloorStuff f={f} /><Newborn x={540} y={1140} s={1.5} f={f} /></>}>
+    <Scene set="hospital_room" f={f} d={d} camera="push" hud={<SpeechBubble text="YOU PICKED A GOOD YEAR, KID." x={560} y={330} tailX={520} tailY={560} w={520} delay={Math.round(d * 0.3)} f={f} />} front={<><FloorStuff f={f} /><Newborn x={540} y={1110} s={1.3} f={f} /></>}>
       <Character {...dad({expr: 'smile', arms: 'hold', talk: f > d * 0.3 && f < d * 0.8})} x={540} y={feet('adult', 2.4, 860)} s={2.4} frame={f} seed={31} />
     </Scene>
   ),
@@ -363,14 +367,14 @@ export const SHOTS: Record<number, R> = {
       <CRT x={540} y={560} s={1.1} f={f} />
       <Character {...mom({expr: 'worried', arms: 'hug'})} x={360} y={feet('adult', 1.45, 900)} s={1.45} frame={f} seed={4} />
       <Character {...dad({expr: 'worried'})} x={740} y={feet('adult', 1.45, 900)} s={1.45} frame={f} seed={31} />
-      <Newborn x={360} y={1050} s={0.95} f={f} />
+      <Newborn x={360} y={1030} s={0.82} f={f} />
     </Scene>
   ),
   7: (f, d) => (
     <Scene set="living_room_couch" f={f} d={d} front={<FloorStuff f={f} />}>
       <Character {...mom({expr: 'sad', arms: 'hug'})} x={360} y={feet('adult', 1.5, 940)} s={1.5} frame={f} seed={4} />
       <Character {...dad({expr: 'sad'})} x={740} y={feet('adult', 1.5, 940)} s={1.5} frame={f} seed={31} />
-      <Newborn x={360} y={1050} s={0.95} f={f} />
+      <Newborn x={360} y={1030} s={0.82} f={f} />
       <Pop f={f} delay={4} cx={540} cy={500}><Thought x={540} y={480} f={f} s={1.2}>
         <rect x={-140} y={-80} width={280} height={150} rx={20} fill="#8FD3FF" /><circle cx={100} cy={-50} r={22} fill="#FFD43B" />
         <path d="M -140 40 Q -60 -10 20 40 Q 90 0 140 40 L 140 70 L -140 70 Z" fill="#69DB7C" />
