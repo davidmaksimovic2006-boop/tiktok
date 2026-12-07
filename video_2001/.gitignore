@@ -3,6 +3,8 @@ out/*.mp4
 !out/born_2001_v1.mp4
 !out/born_2001_v2.mp4
 !out/born_2001_v3.mp4
+!out/born_2001_v4.mp4
+!out/compare_2001_v4.mp4
 out/tmp/
 public/*.wav
 __pycache__/

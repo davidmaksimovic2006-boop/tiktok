@@ -265,28 +265,45 @@ const Controller: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1})
 );
 
 
+const CryingBundle: React.FC<{x: number; y: number; s?: number; f: number}> = ({x, y, s = 1, f}) => {
+  const wail = Math.abs(Math.sin(f / 3));
+  return (
+    <g transform={`translate(${x} ${y + Math.sin(f / 2.2) * 4}) rotate(${Math.sin(f / 3) * 3}) scale(${s})`}>
+      <ellipse cx={0} cy={40} rx={120} ry={85} fill="#FFE8A3" stroke={OL} strokeWidth={6} />
+      <path d="M -105 30 Q 0 110 105 30" stroke="#F5D36E" strokeWidth={10} fill="none" />
+      <circle cx={0} cy={-30} r={68} fill={C.skinLight} stroke={OL} strokeWidth={6} />
+      <path d="M -70 -40 Q -66 -112 0 -114 Q 66 -112 70 -40 Q 36 -62 0 -62 Q -36 -62 -70 -40 Z" fill="#FFE8A3" stroke={OL} strokeWidth={6} />
+      <path d="M -66 -56 Q 0 -76 66 -56" stroke="#F5D36E" strokeWidth={8} fill="none" />
+      <path d="M -10 -112 l -14 -18 l 18 6 l 6 -18 l 6 18 l 18 -6 l -14 18 Z" fill="#E2352F" stroke={OL} strokeWidth={3} />
+      <path d="M -38 -34 q 12 -10 24 0 M 14 -34 q 12 -10 24 0" stroke={OL} strokeWidth={5} fill="none" strokeLinecap="round" />
+      <ellipse cx={0} cy={2} rx={16} ry={10 + wail * 10} fill="#7A2E2E" stroke={OL} strokeWidth={4} />
+      <ellipse cx={-42} cy={-10} rx={12} ry={7} fill={C.blush} /><ellipse cx={42} cy={-10} rx={12} ry={7} fill={C.blush} />
+      <path d={`M -30 -26 L -34 ${4 + (f % 10) * 3}`} stroke="#74C0FC" strokeWidth={9} strokeLinecap="round" />
+      <path d={`M 30 -26 L 34 ${4 + ((f + 5) % 10) * 3}`} stroke="#74C0FC" strokeWidth={9} strokeLinecap="round" />
+      <path d={`M -60 20 L ${-96 - wail * 8} ${-26 - wail * 10}`} stroke={OL} strokeWidth={26} strokeLinecap="round" /><path d={`M -60 20 L ${-96 - wail * 8} ${-26 - wail * 10}`} stroke="#FFE8A3" strokeWidth={16} strokeLinecap="round" />
+      <path d={`M 60 20 L ${96 + wail * 8} ${-26 - wail * 10}`} stroke={OL} strokeWidth={26} strokeLinecap="round" /><path d={`M 60 20 L ${96 + wail * 8} ${-26 - wail * 10}`} stroke="#FFE8A3" strokeWidth={16} strokeLinecap="round" />
+    </g>
+  );
+};
+
+/** Hook like the reference: mom sitting up in the hospital bed, crying newborn in her arms, "2001" tag on the bed. */
 const CryHook = (f: number, d: number, mode: 'hook' | 'loop') => {
   const years = ['1997', '1998', '1999', '2000', '2001', '2002', '2003', '2004', '2005', '2006', '2007', '2008'];
   return (
-    <Scene set="hospital_room" f={f} d={d} hud={mode === 'hook' ? <QuestionBox text={QTEXT} f={f} animate /> : null} front={<><FloorStuff f={f} />
-      <g transform={`translate(540 ${1120 + Math.sin(f / 2.5) * 6}) rotate(${Math.sin(f / 3) * 4}) scale(1.45)`}>
-        <ellipse cx={0} cy={60} rx={190} ry={120} fill="#FFE066" stroke={OL} strokeWidth={8} />
-        <circle cx={0} cy={-60} r={110} fill={C.skinLight} stroke={OL} strokeWidth={8} />
-        <path d="M -110 -80 Q 0 -200 110 -80 Q 60 -110 0 -110 Q -60 -110 -110 -80 Z" fill="#FFE066" stroke={OL} strokeWidth={7} />
-        <path d="M -60 -60 q 18 -14 36 0 M 24 -60 q 18 -14 36 0" stroke={OL} strokeWidth={8} fill="none" strokeLinecap="round" />
-        <ellipse cx={0} cy={0} rx={30} ry={24 + Math.abs(Math.sin(f / 3)) * 10} fill="#7A2E2E" stroke={OL} strokeWidth={5} />
-        <path d={`M -48 -45 L -52 ${40 + (f % 12) * 4}`} stroke="#74C0FC" strokeWidth={14} strokeLinecap="round" /><path d={`M 48 -45 L 52 ${40 + ((f + 6) % 12) * 4}`} stroke="#74C0FC" strokeWidth={14} strokeLinecap="round" />
-        <path d="M -150 20 L -200 -40 M 150 20 L 200 -40" stroke={OL} strokeWidth={30} strokeLinecap="round" /><path d="M -150 20 L -200 -40 M 150 20 L 200 -40" stroke="#FFE066" strokeWidth={18} strokeLinecap="round" />
-      </g>
-      </>}>
-      <Bed />
-      <Character {...mom({expr: 'worried', arms: 'hug'})} x={540} y={feet('adult', 1.5, 700)} s={1.5} frame={f} seed={4} />
+    <Scene set="hospital_room" f={f} d={d} noFloor stage={false} camera="push" hud={mode === 'hook' ? <QuestionBox text={QTEXT} f={f} animate /> : null}>
+      <rect x={0} y={1180} width={1080} height={740} fill="#D8DEE6" />
+      <rect x={140} y={560} width={800} height={1000} rx={70} fill="#BFD7EA" stroke={OL} strokeWidth={9} />
+      <rect x={210} y={660} width={660} height={300} rx={50} fill="#fff" stroke={OL} strokeWidth={8} />
+      <Character {...mom({expr: mode === 'loop' ? 'warm' : 'worried', arms: 'hug'})} x={540} y={feet('adult', 2.5, 760)} s={2.5} frame={f} seed={4} />
+      <CryingBundle x={540} y={1170} s={2.0} f={f} />
+      <path d="M 60 1360 Q 540 1290 1020 1360 L 1060 1940 L 20 1940 Z" fill="#A5D8FF" stroke={OL} strokeWidth={9} />
+      {[0, 1, 2, 3, 4].map((i) => <line key={i} x1={90 + i * 4} y1={1440 + i * 95} x2={990 - i * 4} y2={1440 + i * 95} stroke="#74C0FC" strokeWidth={10} />)}
+      <g transform={`translate(850 980) rotate(${6 + Math.sin(f / 6) * 3})`}><rect x={-125} y={-55} width={250} height={110} rx={16} fill="#fff" stroke={OL} strokeWidth={8} /><T x={0} y={32} fontSize={84} fill={OL}>2001</T></g>
       {mode === 'loop' && years.map((m, k) => {
-        const a = (k / 12) * Math.PI * 2 - Math.PI / 2;
-        const x = 540 + Math.cos(a) * 430, y = 760 + Math.sin(a) * 330;
-        return <Pop key={m} f={f} delay={4 + k * 2} cx={x} cy={y}><Badge x={x} y={y} text={m} s={0.72} color={m === '2001' ? '#4DABF7' : '#fff'} /></Pop>;
+        const ang = (k / 12) * Math.PI * 2 - Math.PI / 2;
+        const x = 540 + Math.cos(ang) * 420, y = 700 + Math.sin(ang) * 300;
+        return <Pop key={m} f={f} delay={4 + k * 2} cx={x} cy={y}><Badge x={x} y={y} text={m} s={0.62} color={m === '2001' ? '#4DABF7' : '#fff'} /></Pop>;
       })}
-      <Pop f={f} delay={3} cx={850} cy={760}><g transform={`translate(850 760) rotate(${8 + Math.sin(f / 5) * 4})`}><rect x={-140} y={-60} width={280} height={120} rx={18} fill="#fff" stroke={OL} strokeWidth={8} /><T x={0} y={34} fontSize={92} fill={OL}>2001</T></g></Pop>
     </Scene>
   );
 };
