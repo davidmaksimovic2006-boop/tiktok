@@ -33,6 +33,11 @@ export const Scene: React.FC<{
         </AbsoluteFill>
         <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
           <Defs />
+          {Array.from({length: 10}).map((_, i) => {
+            const tw = 0.4 + 0.6 * Math.abs(Math.sin((f + i * 17) / 9));
+            const x = (i * 263 + 90) % 1040 + 20, y = (i * 157 + 380) % 900 + 300;
+            return <path key={'tw' + i} d="M 0 -14 L 4 -4 L 14 0 L 4 4 L 0 14 L -4 4 L -14 0 L -4 -4 Z" fill={['#FFD43B', '#FF8FB8', '#74C0FC', '#B2F2BB'][i % 4]} opacity={0.75} transform={`translate(${x} ${y + Math.sin((f + i * 11) / 14) * 12}) scale(${tw}) rotate(${(f + i * 20) % 360})`} />;
+          })}
           {children}
           {!noFloor && <SetFront name={set} rug={rug} />}
           {front}

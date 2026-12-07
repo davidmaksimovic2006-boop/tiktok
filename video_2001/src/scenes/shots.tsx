@@ -232,8 +232,72 @@ const BabyHook = (f: number, d: number, mode: 'hook' | 'loop') => {
   );
 };
 
+// ---- reference-style props for 2001
+const Card: React.FC<{f: number; children: React.ReactNode}> = ({f, children}) => (
+  <g transform={`translate(540 860) rotate(${-3 + Math.sin(f / 20)}) scale(${popScale(f, 0, 7) || 1})`}>
+    <rect x={-420} y={-430} width={840} height={860} rx={36} fill="#FFFBF5" stroke={OL} strokeWidth={8} />
+    <g transform="translate(-540 -860)">{children}</g>
+  </g>
+);
+const Thought: React.FC<{x: number; y: number; f: number; s?: number; children: React.ReactNode}> = ({x, y, f, s = 1, children}) => (
+  <g transform={`translate(${x} ${y + Math.sin(f / 10) * 6}) scale(${s})`}>
+    <circle cx={-60} cy={150} r={14} fill="#fff" stroke={OL} strokeWidth={4} /><circle cx={-30} cy={115} r={22} fill="#fff" stroke={OL} strokeWidth={4} />
+    <ellipse cx={0} cy={0} rx={170} ry={110} fill="#fff" stroke={OL} strokeWidth={6} />
+    {children}
+  </g>
+);
+const FlagTV: React.FC<{f: number}> = ({f}) => (
+  <g transform="translate(540 1000)">
+    <rect x={-360} y={-300} width={720} height={520} rx={30} fill="#212529" stroke={OL} strokeWidth={10} />
+    <rect x={-325} y={-265} width={650} height={400} rx={14} fill="#1C2B4A" />
+    <g transform={`translate(-150 -200) skewY(${Math.sin(f / 6) * 3})`}>
+      {Array.from({length: 7}).map((_, i) => <rect key={i} x={0} y={i * 30} width={330} height={15} fill="#E2352F" />)}
+      <rect x={0} y={0} width={330} height={210} fill="none" stroke={OL} strokeWidth={4} />
+      <rect x={0} y={0} width={140} height={105} fill="#1C3D8C" />
+      {Array.from({length: 12}).map((_, i) => <circle key={i} cx={18 + (i % 4) * 34} cy={18 + Math.floor(i / 4) * 34} r={6} fill="#fff" />)}
+    </g>
+    <line x1={-160} y1={-210} x2={-160} y2={110} stroke="#ADB5BD" strokeWidth={8} />
+    <rect x={-325} y={80} width={650} height={60} fill="#E2352F" />
+    <T x={0} y={124} fontSize={38} fill="#fff">BREAKING NEWS · SEPT 11</T>
+    <rect x={-120} y={220} width={240} height={60} fill="#8A4B22" stroke={OL} strokeWidth={6} />
+  </g>
+);
+const Controller: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M -110 -40 Q -60 -70 0 -60 Q 60 -70 110 -40 Q 150 40 110 60 Q 80 70 50 30 L -50 30 Q -80 70 -110 60 Q -150 40 -110 -40 Z" fill="#343A40" stroke={OL} strokeWidth={7} />
+    <circle cx={60} cy={-20} r={12} fill="#E2352F" /><circle cx={85} cy={0} r={12} fill="#2F9E44" /><rect x={-90} y={-25} width={50} height={14} rx={4} fill="#ADB5BD" /><rect x={-72} y={-43} width={14} height={50} rx={4} fill="#ADB5BD" />
+  </g>
+);
+
+
+const CryHook = (f: number, d: number, mode: 'hook' | 'loop') => {
+  const years = ['1997', '1998', '1999', '2000', '2001', '2002', '2003', '2004', '2005', '2006', '2007', '2008'];
+  return (
+    <Scene set="hospital_room" f={f} d={d} hud={mode === 'hook' ? <QuestionBox text={QTEXT} f={f} animate /> : null} front={<><FloorStuff f={f} />
+      <g transform={`translate(540 ${1120 + Math.sin(f / 2.5) * 6}) rotate(${Math.sin(f / 3) * 4}) scale(1.45)`}>
+        <ellipse cx={0} cy={60} rx={190} ry={120} fill="#FFE066" stroke={OL} strokeWidth={8} />
+        <circle cx={0} cy={-60} r={110} fill={C.skinLight} stroke={OL} strokeWidth={8} />
+        <path d="M -110 -80 Q 0 -200 110 -80 Q 60 -110 0 -110 Q -60 -110 -110 -80 Z" fill="#FFE066" stroke={OL} strokeWidth={7} />
+        <path d="M -60 -60 q 18 -14 36 0 M 24 -60 q 18 -14 36 0" stroke={OL} strokeWidth={8} fill="none" strokeLinecap="round" />
+        <ellipse cx={0} cy={0} rx={30} ry={24 + Math.abs(Math.sin(f / 3)) * 10} fill="#7A2E2E" stroke={OL} strokeWidth={5} />
+        <path d={`M -48 -45 L -52 ${40 + (f % 12) * 4}`} stroke="#74C0FC" strokeWidth={14} strokeLinecap="round" /><path d={`M 48 -45 L 52 ${40 + ((f + 6) % 12) * 4}`} stroke="#74C0FC" strokeWidth={14} strokeLinecap="round" />
+        <path d="M -150 20 L -200 -40 M 150 20 L 200 -40" stroke={OL} strokeWidth={30} strokeLinecap="round" /><path d="M -150 20 L -200 -40 M 150 20 L 200 -40" stroke="#FFE066" strokeWidth={18} strokeLinecap="round" />
+      </g>
+      </>}>
+      <Bed />
+      <Character {...mom({expr: 'worried', arms: 'hug'})} x={540} y={feet('adult', 1.5, 700)} s={1.5} frame={f} seed={4} />
+      {mode === 'loop' && years.map((m, k) => {
+        const a = (k / 12) * Math.PI * 2 - Math.PI / 2;
+        const x = 540 + Math.cos(a) * 430, y = 760 + Math.sin(a) * 330;
+        return <Pop key={m} f={f} delay={4 + k * 2} cx={x} cy={y}><Badge x={x} y={y} text={m} s={0.72} color={m === '2001' ? '#4DABF7' : '#fff'} /></Pop>;
+      })}
+      <Pop f={f} delay={3} cx={850} cy={760}><g transform={`translate(850 760) rotate(${8 + Math.sin(f / 5) * 4})`}><rect x={-140} y={-60} width={280} height={120} rx={18} fill="#fff" stroke={OL} strokeWidth={8} /><T x={0} y={34} fontSize={92} fill={OL}>2001</T></g></Pop>
+    </Scene>
+  );
+};
+
 export const SHOTS: Record<number, R> = {
-  1: (f, d) => BabyHook(f, d, 'hook'),
+  1: (f, d) => CryHook(f, d, 'hook'),
   2: (f, d) => (
     <Scene set="hospital_room" f={f} d={d} camera="push" front={<FloorStuff f={f} />}>
       <Drop f={f} from={-900}>
@@ -262,20 +326,8 @@ export const SHOTS: Record<number, R> = {
     </Scene>
   ),
   5: (f, d) => (
-    <Scene set="living_room_couch" f={f} d={d} camera="push" noFloor>
-      <rect x={0} y={0} width={1080} height={1920} fill="#2B3A55" />
-      <g transform="translate(540 760)">
-        <rect x={-260} y={-260} width={520} height={560} rx={24} fill="#fff" stroke={OL} strokeWidth={9} />
-        <path d="M -260 -230 Q -260 -260 -230 -260 L 230 -260 Q 260 -260 260 -230 L 260 -130 L -260 -130 Z" fill="#495057" stroke={OL} strokeWidth={9} />
-        <T x={0} y={-170} fontSize={56} fill="#fff">SEPTEMBER</T>
-        <T x={0} y={120} fontSize={240} fill="#212529">11</T>
-        <T x={0} y={250} fontSize={60} fill="#868E96">2001</T>
-      </g>
-      <g transform="translate(540 1330)">
-        <rect x={-14} y={-130} width={28} height={130} rx={6} fill="#FFF9DB" stroke={OL} strokeWidth={5} />
-        <path d={`M 0 -130 q ${10 + Math.sin(f / 3) * 6} -30 0 -70 q ${-10 - Math.sin(f / 3) * 6} 30 0 70`} fill="#FFD43B" stroke={OL} strokeWidth={4} />
-        <circle cx={0} cy={-160} r={70} fill="#FFD43B" opacity={0.18 + Math.sin(f / 4) * 0.05} />
-      </g>
+    <Scene set="living_room_couch" f={f} d={d} camera="push" front={<FloorStuff f={f} />}>
+      <FlagTV f={f} />
     </Scene>
   ),
   6: (f, d) => (
@@ -287,17 +339,15 @@ export const SHOTS: Record<number, R> = {
     </Scene>
   ),
   7: (f, d) => (
-    <Scene set="living_room_couch" blur f={f} d={d} camera="push" noFloor>
-      <rect x={0} y={0} width={1080} height={1920} fill="#C98F5E" />
-      <g transform="translate(540 860) rotate(-4)">
-        <rect x={-320} y={-360} width={640} height={700} fill="#F3E5C8" stroke={OL} strokeWidth={8} />
-        <g filter="url(#sepia)">
-          <rect x={-280} y={-320} width={560} height={540} fill="#BDE0F7" />
-          <Character {...mom({expr: 'grin', arms: 'wave', top: '#F06595'})} x={-120} y={160} s={0.95} frame={0} still />
-          <Character {...dad({expr: 'grin', arms: 'wave', beard: undefined})} x={130} y={160} s={0.95} frame={0} still />
-        </g>
-        <T x={0} y={300} fontSize={56} fill="#495057" fontFamily="Fredoka">1990s</T>
-      </g>
+    <Scene set="living_room_couch" f={f} d={d} front={<FloorStuff f={f} />}>
+      <Character {...mom({expr: 'sad', arms: 'hug'})} x={360} y={feet('adult', 1.5, 940)} s={1.5} frame={f} seed={4} />
+      <Character {...dad({expr: 'sad'})} x={740} y={feet('adult', 1.5, 940)} s={1.5} frame={f} seed={31} />
+      <BabyBundle x={400} y={1180} s={0.8} f={f} color="#FFE066" />
+      <Pop f={f} delay={4} cx={540} cy={500}><Thought x={540} y={480} f={f} s={1.2}>
+        <rect x={-140} y={-80} width={280} height={150} rx={20} fill="#8FD3FF" /><circle cx={100} cy={-50} r={22} fill="#FFD43B" />
+        <path d="M -140 40 Q -60 -10 20 40 Q 90 0 140 40 L 140 70 L -140 70 Z" fill="#69DB7C" />
+        {[-70, 0, 70].map((x) => <g key={x}><circle cx={x - 14} cy={30} r={12} fill="none" stroke={OL} strokeWidth={4} /><circle cx={x + 14} cy={30} r={12} fill="none" stroke={OL} strokeWidth={4} /><circle cx={x} cy={4} r={8} fill={C.skinLight} stroke={OL} strokeWidth={3} /></g>)}
+      </Thought></Pop>
     </Scene>
   ),
   8: (f, d) => (
@@ -338,11 +388,12 @@ export const SHOTS: Record<number, R> = {
     );
   },
   12: (f, d) => (
-    <Scene set="classroom" f={f} d={d} front={<FloorStuff f={f} />}>
-      <rect x={150} y={360} width={780} height={420} rx={14} fill="#1F5F46" />
-      <T x={540} y={560} fontSize={110} fill="#fff">7 x 8 = ?</T>
-      <Pop f={f} delay={Math.round(d * 0.4)} cx={820} cy={760}><DownChart x={820} y={760} s={0.6} p={lerp(f, d * 0.4, d * 0.8, 0, 1)} /></Pop>
-      <Character {...you(7, {expr: 'focused'})} x={430} y={feet('kid', 1.9, 900)} s={1.9} frame={f} />
+    <Scene set="infographic" f={f} d={d} front={<FloorStuff f={f} />}>
+      <Card f={f}>
+        <g transform="translate(540 560) rotate(-4)"><rect x={-170} y={-55} width={340} height={110} rx={10} fill="#FFF9DB" stroke={OL} strokeWidth={6} /><T x={0} y={26} fontSize={74} fill={OL}>2008</T></g>
+        <path d={`M 200 820 L 330 760 L 450 840 L 560 ${780 + 60 * lerp(f, 6, d * 0.7, 0, 1)} L 700 ${900 + 120 * lerp(f, 6, d * 0.7, 0, 1)} L 860 ${960 + 160 * lerp(f, 6, d * 0.7, 0, 1)}`} stroke="#E2352F" strokeWidth={18} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <g transform="translate(540 1160)"><rect x={-180} y={-60} width={360} height={110} rx={14} fill="#1F5F46" stroke={OL} strokeWidth={6} /><T x={0} y={18} fontSize={60} fill="#fff">7 × 8 = 5</T></g>
+      </Card>
     </Scene>
   ),
   13: (f, d) => (
@@ -351,25 +402,18 @@ export const SHOTS: Record<number, R> = {
       <Character {...dad({expr: 'deadpan'})} x={540} y={feet('adult', 1.7, 940)} s={1.7} frame={f} seed={31} still />
     </Scene>
   ),
-  14: (f, d) => {
-    const fade = lerp(f, d * 0.3, d * 0.85, 1, 0.05);
-    return (
-      <Scene set="classroom" f={f} d={d} camera="push" noFloor>
-        <rect x={0} y={0} width={1080} height={1920} fill="#C98F5E" />
-        <Paper x={540} y={880} s={1.6} title="WISH LIST" lines={[]} />
-        <g opacity={fade}>
-          <rect x={380} y={640} width={320} height={160} rx={24} fill="#343A40" stroke={OL} strokeWidth={7} />
-          <circle cx={460} cy={720} r={30} fill="#868E96" stroke={OL} strokeWidth={5} /><circle cx={620} cy={720} r={16} fill="#E2352F" /><circle cx={650} cy={700} r={16} fill="#2F80ED" />
-          <T x={540} y={880} fontSize={54} fill={OL}>GAME CONSOLE</T>
-        </g>
-      </Scene>
-    );
-  },
+  14: (f, d) => (
+    <Scene set="living_room_couch" f={f} d={d} front={<FloorStuff f={f} />}>
+      <Character {...dad({expr: 'sad', arms: 'raiseR'})} x={300} y={feet('adult', 1.6, 900)} s={1.6} frame={f} seed={31} />
+      <Character {...you(7, {expr: f > d * 0.5 ? 'sad' : 'hopeful', arms: 'hold', holdItem: <g><rect x={-80} y={-90} width={160} height={180} rx={8} fill="#fff" stroke={OL} strokeWidth={6} /><T x={0} y={-45} fontSize={30} fill="#E2352F">TOYS</T></g>})} x={790} y={feet('kid', 1.8, 920)} s={1.8} frame={f} />
+      <g opacity={lerp(f, d * 0.4, d * 0.9, 1, 0.15)}><Thought x={800} y={470} f={f} s={0.85}><Controller x={0} y={0} s={1.1} /></Thought></g>
+    </Scene>
+  ),
   15: (f, d) => (
     <Scene set="school_hallway" f={f} d={d}>
-      <Pop f={f} delay={2} cx={230} cy={520}><Badge x={230} y={520} text="TOO YOUNG" color="#FFD43B" s={0.8} /></Pop>
-      <Pop f={f} delay={6} cx={850} cy={520}><Badge x={850} y={520} text="TOO OLD" color="#FF8FB8" s={0.8} /></Pop>
-      <Character {...you(13, {expr: 'awkward'})} x={540} y={feet('teen', 2.0, 860)} s={2.0} frame={f} />
+      <Pop f={f} delay={2} cx={230} cy={600}><g transform="translate(230 600) rotate(-4)"><rect x={-170} y={-170} width={340} height={300} rx={20} fill="#FF922B" stroke={OL} strokeWidth={8} /><T x={0} y={-110} fontSize={36} fill="#fff">MILLENNIALS</T><rect x={-110} y={-70} width={220} height={140} rx={14} fill="#343A40" stroke={OL} strokeWidth={5} /><circle cx={-50} cy={0} r={30} fill="#fff" /><circle cx={50} cy={0} r={30} fill="#fff" /></g></Pop>
+      <Pop f={f} delay={6} cx={850} cy={600}><g transform="translate(850 600) rotate(4)"><rect x={-170} y={-170} width={340} height={300} rx={20} fill="#2F80ED" stroke={OL} strokeWidth={8} /><T x={0} y={-110} fontSize={40} fill="#fff">GEN Z</T><rect x={-50} y={-80} width={100} height={180} rx={16} fill="#212529" stroke={OL} strokeWidth={5} /><rect x={-38} y={-66} width={76} height={150} rx={8} fill="#8FD3FF" /></g></Pop>
+      <Character {...you(13, {expr: 'awkward', arms: 'raiseL'})} x={540} y={feet('teen', 2.0, 900)} s={2.0} frame={f} />
     </Scene>
   ),
   16: (f, d) => (
@@ -380,10 +424,12 @@ export const SHOTS: Record<number, R> = {
     </Scene>
   ),
   17: (f, d) => (
-    <Scene set="living_room_couch" f={f} d={d} hud={<SpeechBubble text="YOU MISSED THE REAL 2000s." x={360} y={330} tailX={320} tailY={560} w={480} delay={Math.round(d * 0.4)} f={f} />} front={<FloorStuff f={f} />}>
-      <Character {...kidB('teen', {expr: 'sly', arms: 'thumbs', talk: f > d * 0.4})} x={300} y={feet('teen', 1.8, 880)} s={1.8} frame={f} seed={45} />
-      <Pop f={f} delay={2} cx={300} cy={1210}><Badge x={300} y={1210} text="BORN 1999" color="#FFD43B" s={0.7} /></Pop>
-      <Character {...you(13, {expr: 'deadpan'})} x={790} y={feet('teen', 1.8, 880)} s={1.8} frame={f} />
+    <Scene set="living_room_couch" f={f} d={d} hud={<SpeechBubble text="YOU MISSED THE REAL 2000s." x={720} y={330} tailX={760} tailY={560} w={480} delay={Math.round(d * 0.4)} f={f} />} front={<FloorStuff f={f} />}>
+      <Character {...you(13, {expr: 'deadpan', arms: 'hold', holdItem: <g><rect x={-28} y={-60} width={56} height={110} rx={10} fill="#ADB5BD" stroke={OL} strokeWidth={5} /><rect x={-20} y={-50} width={40} height={40} fill="#8FD3FF" /></g>})} x={300} y={feet('teen', 1.8, 900)} s={1.8} frame={f} />
+      <g transform={`rotate(${f % 30 < 15 ? -6 : 0} 780 1200)`}>
+        <Character {...kidC('teen', {expr: 'grin', arms: f % 30 < 15 ? 'raiseL' : 'raiseR', hat: 'beanie', talk: f > d * 0.4})} x={780} y={feet('teen', 1.8, 900)} s={1.8} frame={f} seed={45} />
+      </g>
+      <Pop f={f} delay={2} cx={780} cy={1210}><Badge x={780} y={1210} text="'90s KID" color="#FFD43B" s={0.7} /></Pop>
     </Scene>
   ),
   18: (f, d) => (
@@ -393,9 +439,14 @@ export const SHOTS: Record<number, R> = {
     </Scene>
   ),
   19: (f, d) => (
-    <Scene set="dorm" f={f} d={d} shakeAt={Math.round(d * 0.45)} front={<Stamp x={540} y={1450} f={f} delay={Math.round(d * 0.45)} text="CAMPUS CLOSED" s={0.95} />}>
-      <MonthGrid x={240} y={420} w={600} month={2} year={2020} marks={false} circle={13} />
-      <Character {...you(18, {expr: 'surprised'})} x={540} y={feet('teen', 1.1, 1140)} s={1.1} frame={f} />
+    <Scene set="infographic" f={f} d={d} front={<FloorStuff f={f} />}>
+      <Card f={f}>
+        <circle cx={540} cy={830} r={230} fill="#4DABF7" stroke={OL} strokeWidth={9} />
+        <path d="M 420 760 q 60 -80 140 -20 q 40 60 -20 90 q -80 20 -120 -70 Z M 600 900 q 60 -20 90 30 q -40 60 -90 -30 Z" fill="#40C057" />
+        <T x={540} y={1000} fontSize={60} fill="#E2352F">2020</T>
+        <Drop f={f} delay={Math.round(d * 0.3)}><g transform="translate(540 600)"><path d="M -60 0 L -60 -60 Q -60 -120 0 -120 Q 60 -120 60 -60 L 60 0" stroke="#868E96" strokeWidth={22} fill="none" /><rect x={-95} y={-10} width={190} height={150} rx={18} fill="#FFC21A" stroke={OL} strokeWidth={8} /><circle cx={0} cy={55} r={18} fill={OL} /></g></Drop>
+        {[0, 1, 2, 3].map((i) => <Pop key={i} f={f} delay={Math.round(d * 0.45) + i * 3} cx={260 + i * 187} cy={1180}><g transform={`translate(${260 + i * 187} 1180)`}><path d="M -50 0 L 0 -45 L 50 0 Z" fill="#E2352F" stroke={OL} strokeWidth={5} /><rect x={-40} y={0} width={80} height={60} fill="#FFF9DB" stroke={OL} strokeWidth={5} /></g></Pop>)}
+      </Card>
     </Scene>
   ),
   20: (f, d) => (
@@ -405,60 +456,64 @@ export const SHOTS: Record<number, R> = {
       <Laptop x={540} y={1150} s={1.15} f={f} />
     </Scene>
   ),
-  21: (f, d) => (
-    <Scene set="office_gray" f={f} d={d} front={<FloorStuff f={f} />}>
-      <Character {...you(22, {expr: 'worried', hat: undefined})} x={540} y={feet('adult', 1.7, 900)} s={1.7} frame={f} />
-      <g transform="translate(540 590)"><path d="M -120 0 L 0 -50 L 120 0 L 0 50 Z" fill="#212529" stroke={OL} strokeWidth={6} /><line x1={100} y1={8} x2={110} y2={80} stroke="#FFD43B" strokeWidth={8} /></g>
-      <Pop f={f} delay={Math.round(d * 0.2)} cx={210} cy={460}><g transform="translate(210 460) rotate(-6)"><rect x={-150} y={-80} width={300} height={160} rx={14} fill="#fff" stroke={OL} strokeWidth={7} /><T x={0} y={-15} fontSize={36} fill={OL}>RENT</T><T x={0} y={45} fontSize={52} fill="#E2352F">$$$$</T></g></Pop>
-      <Pop f={f} delay={Math.round(d * 0.5)} cx={860} cy={460}><g transform="translate(860 460) rotate(5)"><rect x={-180} y={-90} width={360} height={180} rx={14} fill="#FFF9DB" stroke={OL} strokeWidth={7} /><T x={0} y={-25} fontSize={34} fill={OL}>ENTRY LEVEL</T><T x={0} y={35} fontSize={36} fill="#E2352F">3 YRS EXPERIENCE</T></g></Pop>
-    </Scene>
-  ),
+  21: (f, d) => {
+    const toss = lerp(f, 4, d * 0.4, 0, 1);
+    return (
+      <Scene set="dorm" f={f} d={d} front={<FloorStuff f={f} />}>
+        <rect x={0} y={480} width={1080} height={110} fill="#1C3D8C" stroke={OL} strokeWidth={8} />
+        <T x={540} y={560} fontSize={70} fill="#fff">CLASS OF 2023</T>
+        <Character {...you(22, {expr: toss < 1 ? 'excited' : 'worried', arms: toss < 1 ? 'raiseR' : 'down'})} x={540} y={feet('adult', 1.75, 880)} s={1.75} frame={f} />
+        <g transform={`translate(${540 + toss * 120} ${640 - Math.sin(toss * Math.PI) * 330}) rotate(${toss * 540})`}><path d="M -110 0 L 0 -45 L 110 0 L 0 45 Z" fill="#212529" stroke={OL} strokeWidth={6} /></g>
+        <Pop f={f} delay={Math.round(d * 0.45)} cx={200} cy={760}><g transform="translate(200 760) rotate(-6)"><rect x={-150} y={-80} width={300} height={160} rx={14} fill="#fff" stroke={OL} strokeWidth={7} /><T x={0} y={-15} fontSize={36} fill={OL}>RENT</T><T x={0} y={45} fontSize={52} fill="#E2352F">$$$$</T></g></Pop>
+        <Pop f={f} delay={Math.round(d * 0.7)} cx={870} cy={760}><g transform="translate(870 760) rotate(5)"><rect x={-180} y={-90} width={360} height={180} rx={14} fill="#FFF9DB" stroke={OL} strokeWidth={7} /><T x={0} y={-25} fontSize={34} fill={OL}>ENTRY LEVEL</T><T x={0} y={35} fontSize={36} fill="#E2352F">3 YRS EXPERIENCE</T></g></Pop>
+      </Scene>
+    );
+  },
   22: (f, d) => (
     <Scene set="living_room_couch" f={f} d={d} hud={<SpeechBubble text="YOU PICKED A GOOD YEAR, KID." x={360} y={330} tailX={320} tailY={560} w={500} delay={1} f={f} />} front={<FloorStuff f={f} />}>
       <Character {...dad({expr: 'grin', arms: 'thumbs', talk: f < 30, hair: 'short', hairColor: C.hairGray, beard: C.hairGray})} x={300} y={feet('adult', 1.7, 880)} s={1.7} frame={f} seed={31} />
       <Character {...you(22, {expr: 'deadpan'})} x={790} y={feet('adult', 1.7, 880)} s={1.7} frame={f} />
     </Scene>
   ),
-  23: (f, d) => (
-    <Scene set="infographic" f={f} d={d} hud={<FindingBox finding="SOME EARLY HARDSHIP = BETTER STRESS COPING LATER" citation="Seery et al., Journal of Personality and Social Psychology (2010)" f={f} />} front={<FloorStuff f={f} />}>
-      <g transform="translate(540 950)">
-        <path d="M 0 -200 L 170 -130 L 150 80 Q 0 200 0 200 Q 0 200 -150 80 L -170 -130 Z" fill="#4DABF7" stroke={OL} strokeWidth={10} />
-        <path d="M -60 0 L -15 50 L 80 -60" stroke="#fff" strokeWidth={28} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      </g>
-      {Array.from({length: 6}).map((_, i) => {
-        const a = (i / 6) * Math.PI * 2 + f / 20, r = 330 - Math.min(1, f / 30) * 60;
-        return <path key={i} d="M 0 -26 l 12 22 l -24 0 Z" fill="#E2352F" stroke={OL} strokeWidth={4} transform={`translate(${540 + Math.cos(a) * r} ${950 + Math.sin(a) * r * 0.8}) rotate(${a * 57})`} />;
-      })}
-    </Scene>
-  ),
-  24: (f, d) => (
-    <Scene set="apartment" f={f} d={d} shakeAt={8} front={<FloorStuff f={f} />}>
-      <Character {...you(25, {expr: 'smile', arms: 'hold', holdItem: <g><rect x={-40} y={-50} width={80} height={90} rx={12} fill="#fff" stroke={OL} strokeWidth={6} /><path d="M 40 -30 q 30 0 30 25 q 0 25 -30 25" stroke={OL} strokeWidth={6} fill="none" /></g>})} x={540} y={feet('adult', 2.1, 860)} s={2.1} frame={f} still />
-      {[[180, 560, 'ALARM!'], [880, 620, 'DEADLINE'], [200, 1000, 'BILLS'], [880, 1040, 'TRAFFIC']].map(([x, y, t], i) => (
-        <g key={i} transform={`translate(${(x as number) + Math.sin(f * 1.3 + i) * 8} ${y})`}><Badge x={0} y={0} text={t as string} color="#FF8FB8" s={0.62} /></g>
-      ))}
-    </Scene>
-  ),
-  25: (f, d) => {
-    const n = Math.round(interpolate(f, [0, Math.min(d - 6, 40)], [0, 4000000], {...clamp, easing: Easing.out(Easing.cubic)}));
+  23: (f, d) => {
+    const hit = (f % 18) < 4;
     return (
-      <Scene set="infographic" f={f} d={d} front={<FloorStuff f={f} />}>
-        <rect x={190} y={380} width={700} height={150} rx={24} fill="#FFD43B" stroke={OL} strokeWidth={8} />
-        <T x={540} y={490} fontSize={96} fill={OL}>{n.toLocaleString('en-US')}</T>
-        {Array.from({length: 15}).map((_, i) => {
-          const x = 180 + (i % 5) * 180 + (Math.floor(i / 5) % 2) * 40, y = 700 + Math.floor(i / 5) * 160;
-          return <Pop key={i} f={f} delay={i * 2} cx={x} cy={y}><Character {...friend(i % 3, (['adult', 'teen', 'adult'] as Age[])[i % 3], {top: C.hero, expr: 'grin'})} x={x} y={y + 130} s={0.45} frame={f} seed={80 + i} /></Pop>;
-        })}
-        <Pop f={f} delay={Math.round(d * 0.55)} cx={540} cy={1200}><g transform="translate(540 1200) rotate(-4)"><rect x={-260} y={-60} width={520} height={120} rx={16} fill="#E2352F" stroke={OL} strokeWidth={8} /><T x={0} y={24} fontSize={64} fill="#fff">HARD MODE ✓</T></g></Pop>
+      <Scene set="infographic" f={f} d={d} hud={<FindingBox finding="SOME EARLY HARDSHIP = BETTER STRESS COPING LATER" citation="Seery et al., Journal of Personality and Social Psychology (2010)" f={f} />} front={<FloorStuff f={f} />}>
+        <g transform="translate(540 1080)">
+          <path d="M -240 0 L 240 0 L 170 70 L 120 70 L 160 170 L -160 170 L -120 70 L -170 70 Z M -240 0 Q -300 -10 -320 -60 L 240 -60 L 240 0 Z" fill="#495057" stroke={OL} strokeWidth={8} />
+          <g transform={`translate(160 -140) rotate(${hit ? 10 : -35} 60 40)`}><rect x={-20} y={-30} width={140} height={70} rx={10} fill="#868E96" stroke={OL} strokeWidth={7} /><rect x={40} y={40} width={26} height={200} rx={8} fill="#8A4B22" stroke={OL} strokeWidth={6} /></g>
+          <Pop f={f} delay={Math.round(d * 0.5)} cx={-40} cy={-150}><g transform="translate(-40 -150)"><path d="M 0 -80 L 70 -55 L 62 30 Q 0 85 0 85 Q 0 85 -62 30 L -70 -55 Z" fill="#FFC21A" stroke={OL} strokeWidth={7} /><T x={0} y={18} fontSize={44} fill={OL}>2001</T></g></Pop>
+          {hit && [0, 1, 2, 3, 4].map((i) => <line key={i} x1={40} y1={-70} x2={40 + Math.cos(i * 0.8 - 2.2) * 90} y2={-70 + Math.sin(i * 0.8 - 2.2) * 90} stroke="#FFD43B" strokeWidth={8} strokeLinecap="round" />)}
+        </g>
       </Scene>
     );
   },
-  26: (f, d) => BabyHook(f, d, 'loop'),
+  24: (f, d) => (
+    <Scene set="office_gray" f={f} d={d} front={<FloorStuff f={f} />}>
+      <Character {...friend(0, 'adult', {expr: 'surprised', arms: 'raiseR', top: '#E2352F'})} x={780} y={feet('adult', 1.6, 900)} s={1.6} frame={f} seed={90} />
+      <Character {...you(25, {expr: 'smile', arms: 'hold', holdItem: <g><rect x={-40} y={-50} width={80} height={90} rx={12} fill="#fff" stroke={OL} strokeWidth={6} /><path d="M 40 -30 q 30 0 30 25 q 0 25 -30 25" stroke={OL} strokeWidth={6} fill="none" /></g>})} x={320} y={feet('adult', 1.6, 900)} s={1.6} frame={f} still />
+      {Array.from({length: 12}).map((_, i) => <rect key={i} x={-30} y={-38} width={60} height={76} fill="#fff" stroke={OL} strokeWidth={4} transform={`translate(${(i * 97 + f * (4 + i % 3)) % 1080} ${380 + ((i * 131 + f * 3) % 600)}) rotate(${f * 6 + i * 40})`} />)}
+    </Scene>
+  ),
+  25: (f, d) => {
+    const n = Math.round(interpolate(f, [0, Math.min(d * 0.45, 40)], [0, 4000000], {...clamp, easing: Easing.out(Easing.cubic)}));
+    const cleared = f > d * 0.55;
+    return (
+      <Scene set="living_room_couch" f={f} d={d} front={<>{cleared && <Confetti x={540} y={700} frame={f - Math.round(d * 0.55)} n={34} />}<FloorStuff f={f} /></>}>
+        <rect x={190} y={330} width={700} height={130} rx={24} fill="#FFD43B" stroke={OL} strokeWidth={8} />
+        <T x={540} y={428} fontSize={86} fill={OL}>{n.toLocaleString('en-US')}</T>
+        <g transform="translate(300 900)"><rect x={-230} y={-170} width={460} height={300} rx={20} fill="#212529" stroke={OL} strokeWidth={9} /><rect x={-205} y={-145} width={410} height={250} rx={10} fill="#1C2B5A" />
+          <T x={0} y={-60} fontSize={54} fill="#FF6BD6">HARD MODE</T>{cleared && <T x={0} y={20} fontSize={54} fill="#FFD43B">CLEARED ★</T>}</g>
+        <Character {...you(25, {expr: cleared ? 'grin' : 'focused', arms: 'hold', holdItem: <Controller x={0} y={20} s={0.7} />})} x={790} y={feet('adult', 1.7, 900)} s={1.7} frame={f} />
+      </Scene>
+    );
+  },
+  26: (f, d) => CryHook(f, d, 'loop'),
 };
 
 export const MERGES: Record<number, number> = {};
 type M = (f: number, d: number, split: number) => React.ReactNode;
 export const MERGED: Record<number, M> = {};
 export const FADE_INTO = new Set([5, 8, 12, 15, 18, 21, 23, 24]);
-export {popScale, Balloons, StarBadge, Confetti, HighChair, Gift, Sparkles, daughter, Heart, HeartBalloon, CandyHeart, Cupcake, nurse};
+export {Card, Thought, FlagTV, Controller, popScale, Balloons, StarBadge, Confetti, HighChair, Gift, Sparkles, daughter, Heart, HeartBalloon, CandyHeart, Cupcake, nurse};
 

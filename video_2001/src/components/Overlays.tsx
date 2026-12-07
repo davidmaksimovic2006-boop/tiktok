@@ -155,21 +155,18 @@ export const KaraokeCaptions: React.FC<{caps: {text: string; start: number; end:
 /** born.likethis-style captions in our green: 2-3 words, ALL CAPS, black-weight rounded font, thick dark outline
  *  + hard drop shadow, centered just above the floor line, quick pop-in on each new chunk. */
 export const GreenCaptions: React.FC<{caps: {text: string; start: number; end: number}[]; t: number; fps: number}> = ({caps, t, fps}) => {
+  // born.likethis (hazel eyes) style, measured: Montserrat-Black-like caps, cap height ~5.5% of frame, thin navy outline + soft drop shadow,
+  // centered at ~69% height, 2-3 words, pops in. Ours in green.
   const c = caps.find((x) => t >= x.start - 0.02 && t < x.end);
   if (!c) return null;
   const local = (t - c.start) * fps;
-  const s = interpolate(local, [0, 2, 4], [0.82, 1.08, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const est = c.text.length * 100 * 0.68;
-  const fsz = est > 880 ? Math.floor((100 * 880) / est) : 100;
-  const dark = '#0B2A14';
-  const base: React.CSSProperties = {fontFamily: FONT, fontWeight: 900, fontSize: fsz, lineHeight: 1, letterSpacing: 0.5, whiteSpace: 'nowrap', textAlign: 'center'};
+  const s = interpolate(local, [0, 2, 4], [0.85, 1.06, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const est = c.text.length * 86 * 0.7;
+  const fsz = est > 900 ? Math.floor((86 * 900) / est) : 86;
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: 1300, height: 0, display: 'flex', justifyContent: 'center', zIndex: 60}}>
-      <div style={{position: 'relative', transform: `translateY(-50%) scale(${s})`}}>
-        <div style={{...base, color: dark, WebkitTextStroke: `22px ${dark}`, position: 'absolute', inset: 0, transform: 'translateY(7px)'}}>{c.text}</div>
-        <div style={{...base, color: dark, WebkitTextStroke: `22px ${dark}`, position: 'absolute', inset: 0}}>{c.text}</div>
-        <div style={{...base, color: '#5BEA6E', position: 'relative'}}>{c.text}</div>
-      </div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1325, height: 0, display: 'flex', justifyContent: 'center', zIndex: 60}}>
+      <div style={{transform: `translateY(-50%) scale(${s})`, fontFamily: '"Montserrat", "Nunito", sans-serif', fontWeight: 900, fontSize: fsz, lineHeight: 1, letterSpacing: 1, whiteSpace: 'nowrap',
+        color: '#4FE36A', WebkitTextStroke: '5px #0E2A3A', paintOrder: 'stroke fill', textShadow: '0 5px 0 rgba(14,42,58,0.85), 0 8px 14px rgba(0,0,0,0.25)'}}>{c.text}</div>
     </div>
   );
 };

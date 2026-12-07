@@ -1,6 +1,7 @@
 node_modules
 out/*.mp4
 !out/born_2001_v1.mp4
+!out/born_2001_v2.mp4
 out/tmp/
 public/*.wav
 __pycache__/

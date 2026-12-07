@@ -63,7 +63,8 @@ export const Floor: React.FC<{kind: FloorKind; y?: number; rug?: boolean}> = ({k
           <ellipse cx={540} cy={y + 330} rx={220} ry={52} fill="none" stroke="#FFD43B" strokeWidth={8} />
         </g>
       )}
-      <rect x={-10} y={y - 8} width={W + 20} height={16} fill={OL} />
+      <rect x={-10} y={y - 14} width={W + 20} height={22} fill="#FFFFFF" opacity={0.55} />
+      <rect x={-10} y={y + 8} width={W + 20} height={10} fill="#000" opacity={0.06} />
     </g>
   );
 };
