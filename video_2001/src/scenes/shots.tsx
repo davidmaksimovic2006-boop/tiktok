@@ -266,9 +266,9 @@ const Newborn: React.FC<{x: number; y: number; s?: number; f?: number; cry?: boo
   return (
     <g transform={`translate(${x} ${y + (cry ? Math.sin(f / 2.2) * 3 : 0)}) scale(${s})`}>
       {/* swaddle */}
-      <path d="M -78 -40 Q -86 120 -40 150 Q 0 168 40 150 Q 86 120 78 -40 Q 70 -100 0 -104 Q -70 -100 -78 -40 Z" fill={color} stroke={OL} strokeWidth={5} />
+      <path d="M -84 -40 Q -94 90 -46 118 Q 0 134 46 118 Q 94 90 84 -40 Q 76 -100 0 -104 Q -76 -100 -84 -40 Z" fill={color} stroke={OL} strokeWidth={5} />
       <path d="M -74 40 Q -10 70 74 20" stroke={YD} strokeWidth={5} fill="none" />
-      <path d="M -60 110 Q 0 130 60 105" stroke={YD} strokeWidth={4} fill="none" opacity={0.7} />
+      <path d="M -60 92 Q 0 110 60 88" stroke={YD} strokeWidth={4} fill="none" opacity={0.7} />
       {/* face */}
       <ellipse cx={0} cy={-30} rx={50} ry={44} fill={C.skinLight} stroke={OL} strokeWidth={5} />
       <ellipse cx={-28} cy={-16} rx={9} ry={6} fill={C.blush} /><ellipse cx={28} cy={-16} rx={9} ry={6} fill={C.blush} />
@@ -344,12 +344,12 @@ export const SHOTS: Record<number, R> = {
     <Scene set="hospital_room" f={f} d={d} front={<FloorStuff f={f} />}>
       <Bed />
       <Character {...mom({expr: 'warm', arms: 'hug'})} x={720} y={feet('adult', 1.6, 900)} s={1.6} frame={f} seed={4} />
-      <BabyBundle x={720} y={1150} s={0.95} f={f} color="#74C0FC" />
+      <Newborn x={720} y={1060} s={1.1} f={f} />
       {[1, 2, 3, 4, 5].map((n, i) => <Pop key={n} f={f} delay={6 + i * 5} cx={330 + i * 90} cy={600}><T x={330 + i * 90} y={620} fontSize={80} fill="#FFD43B" stroke={OL} strokeWidth={7} paintOrder="stroke">{n}</T></Pop>)}
     </Scene>
   ),
   4: (f, d) => (
-    <Scene set="hospital_room" f={f} d={d} camera="push" hud={<SpeechBubble text="YOU PICKED A GOOD YEAR, KID." x={560} y={330} tailX={520} tailY={560} w={520} delay={Math.round(d * 0.3)} f={f} />} front={<><FloorStuff f={f} /><BabyBundle x={540} y={1250} s={1.4} f={f} color="#74C0FC" /></>}>
+    <Scene set="hospital_room" f={f} d={d} camera="push" hud={<SpeechBubble text="YOU PICKED A GOOD YEAR, KID." x={560} y={330} tailX={520} tailY={560} w={520} delay={Math.round(d * 0.3)} f={f} />} front={<><FloorStuff f={f} /><Newborn x={540} y={1140} s={1.5} f={f} /></>}>
       <Character {...dad({expr: 'smile', arms: 'hold', talk: f > d * 0.3 && f < d * 0.8})} x={540} y={feet('adult', 2.4, 860)} s={2.4} frame={f} seed={31} />
     </Scene>
   ),
@@ -363,14 +363,14 @@ export const SHOTS: Record<number, R> = {
       <CRT x={540} y={560} s={1.1} f={f} />
       <Character {...mom({expr: 'worried', arms: 'hug'})} x={360} y={feet('adult', 1.45, 900)} s={1.45} frame={f} seed={4} />
       <Character {...dad({expr: 'worried'})} x={740} y={feet('adult', 1.45, 900)} s={1.45} frame={f} seed={31} />
-      <BabyBundle x={400} y={1160} s={0.8} f={f} color="#74C0FC" />
+      <Newborn x={360} y={1050} s={0.95} f={f} />
     </Scene>
   ),
   7: (f, d) => (
     <Scene set="living_room_couch" f={f} d={d} front={<FloorStuff f={f} />}>
       <Character {...mom({expr: 'sad', arms: 'hug'})} x={360} y={feet('adult', 1.5, 940)} s={1.5} frame={f} seed={4} />
       <Character {...dad({expr: 'sad'})} x={740} y={feet('adult', 1.5, 940)} s={1.5} frame={f} seed={31} />
-      <BabyBundle x={400} y={1180} s={0.8} f={f} color="#FFE066" />
+      <Newborn x={360} y={1050} s={0.95} f={f} />
       <Pop f={f} delay={4} cx={540} cy={500}><Thought x={540} y={480} f={f} s={1.2}>
         <rect x={-140} y={-80} width={280} height={150} rx={20} fill="#8FD3FF" /><circle cx={100} cy={-50} r={22} fill="#FFD43B" />
         <path d="M -140 40 Q -60 -10 20 40 Q 90 0 140 40 L 140 70 L -140 70 Z" fill="#69DB7C" />
