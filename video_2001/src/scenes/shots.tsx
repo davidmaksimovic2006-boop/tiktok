@@ -67,12 +67,7 @@ const Couch: React.FC = () => (
     <rect x={940} y={1000} width={130} height={290} rx={45} fill="#12B886" stroke={OL} strokeWidth={8} />
   </g>
 );
-const FloorStuff: React.FC<{f: number}> = ({f}) => (
-  <g>
-    <Float f={f} cx={170} cy={1640}><Gift x={170} y={1700} w={150} h={120} paper="party" rot={-6} /></Float>
-    <g transform="translate(900 1720) rotate(8)"><rect x={-90} y={-30} width={180} height={60} rx={30} fill="#4DABF7" stroke={OL} strokeWidth={6} /><circle cx={-50} cy={-40} r={26} fill="#fff" stroke={OL} strokeWidth={5} /></g>
-  </g>
-);
+const FloorStuff: React.FC<{f: number}> = () => null;
 const Rug: React.FC = () => (
   <g>
     <ellipse cx={540} cy={1620} rx={440} ry={150} fill="#4DABF7" stroke={OL} strokeWidth={8} />
@@ -247,7 +242,7 @@ const Thought: React.FC<{x: number; y: number; f: number; s?: number; children: 
   </g>
 );
 const FlagTV: React.FC<{f: number}> = ({f}) => (
-  <g transform="translate(540 1000)">
+  <g transform="translate(540 700) scale(0.85)">
     <rect x={-360} y={-300} width={720} height={520} rx={30} fill="#212529" stroke={OL} strokeWidth={10} />
     <rect x={-325} y={-265} width={650} height={400} rx={14} fill="#1C2B4A" />
     <g transform={`translate(-150 -200) skewY(${Math.sin(f / 6) * 3})`}>
@@ -351,24 +346,24 @@ export const SHOTS: Record<number, R> = {
     </Scene>
   ),
   8: (f, d) => (
-    <Scene set="school_hallway" f={f} d={d} noFloor front={<><rect x={0} y={1290} width={1080} height={630} fill="#DEE2E6" /><rect x={0} y={1282} width={1080} height={16} fill={OL} /><FloorStuff f={f} /></>}>
-      <rect x={0} y={0} width={1080} height={1290} fill="#E9F5FF" />
+    <Scene set="school_hallway" f={f} d={d} noFloor stage front={<><FloorStuff f={f} /></>}>
+      <rect x={-200} y={-200} width={1480} height={1390} fill="#E9F5FF" /><rect x={-200} y={1180} width={1480} height={800} fill="#2B4C8C" /><ellipse cx={540} cy={1560} rx={520} ry={130} fill="#3A63B0" opacity={0.8} />
       <PlaneWindow f={f} />
       <Character {...you(5, {expr: 'excited', arms: 'raiseR'})} x={540} y={feet('kid', 1.9, 900)} s={1.9} frame={f} />
       <g transform="translate(820 1260)"><rect x={-90} y={-180} width={180} height={180} rx={20} fill="#E2352F" stroke={OL} strokeWidth={7} /><rect x={-40} y={-220} width={80} height={44} rx={10} fill="none" stroke={OL} strokeWidth={8} /></g>
     </Scene>
   ),
   9: (f, d) => (
-    <Scene set="school_hallway" f={f} d={d} noFloor front={<><rect x={0} y={1290} width={1080} height={630} fill="#DEE2E6" /><rect x={0} y={1282} width={1080} height={16} fill={OL} /><FloorStuff f={f} /></>}>
-      <rect x={0} y={0} width={1080} height={1290} fill="#E9F5FF" />
+    <Scene set="school_hallway" f={f} d={d} noFloor stage front={<><FloorStuff f={f} /></>}>
+      <rect x={-200} y={-200} width={1480} height={1390} fill="#E9F5FF" /><rect x={-200} y={1180} width={1480} height={800} fill="#2B4C8C" /><ellipse cx={540} cy={1560} rx={520} ry={130} fill="#3A63B0" opacity={0.8} />
       <PlaneWindow f={f} />
       <Character {...kidC('teen', {expr: 'grin', arms: 'wave', top: '#2F80ED'})} x={340} y={feet('teen', 1.7, 900)} s={1.7} frame={f} seed={44} />
       <Character {...you(5, {expr: 'surprised'})} x={790} y={feet('kid', 1.7, 940)} s={1.7} frame={f} />
     </Scene>
   ),
   10: (f, d) => (
-    <Scene set="school_hallway" f={f} d={d} noFloor front={<><rect x={0} y={1290} width={1080} height={630} fill="#DEE2E6" /><rect x={0} y={1282} width={1080} height={16} fill={OL} /><Tray x={540} y={1560} /><FloorStuff f={f} /></>}>
-      <rect x={0} y={0} width={1080} height={1290} fill="#E9F5FF" />
+    <Scene set="school_hallway" f={f} d={d} noFloor stage front={<><Tray x={540} y={1560} /><FloorStuff f={f} /></>}>
+      <rect x={-200} y={-200} width={1480} height={1390} fill="#E9F5FF" /><rect x={-200} y={1180} width={1480} height={800} fill="#2B4C8C" /><ellipse cx={540} cy={1560} rx={520} ry={130} fill="#3A63B0" opacity={0.8} />
       <rect x={0} y={330} width={1080} height={110} fill="#1C3D8C" stroke={OL} strokeWidth={8} />
       <T x={540} y={410} fontSize={64} fill="#fff">SECURITY</T>
       {[0, 1, 2, 3].map((i) => <Character key={i} {...friend(i % 3, 'adult', {expr: 'bored'})} x={140 + i * 150} y={feet('adult', 0.95, 860 + i * 10)} s={0.95} frame={f} seed={60 + i} />)}
@@ -379,8 +374,8 @@ export const SHOTS: Record<number, R> = {
   11: (f, d) => {
     const fall = interpolate(f, [8, 20], [0, 1], clamp);
     return (
-      <Scene set="school_hallway" f={f} d={d} noFloor front={<><rect x={0} y={1290} width={1080} height={630} fill="#DEE2E6" /><rect x={0} y={1282} width={1080} height={16} fill={OL} /><g transform="translate(760 1560)"><rect x={-110} y={-160} width={220} height={240} rx={20} fill="#868E96" stroke={OL} strokeWidth={8} /><rect x={-130} y={-180} width={260} height={40} rx={10} fill="#495057" stroke={OL} strokeWidth={7} /></g><FloorStuff f={f} /></>}>
-        <rect x={0} y={0} width={1080} height={1290} fill="#E9F5FF" />
+      <Scene set="school_hallway" f={f} d={d} noFloor stage front={<><g transform="translate(760 1560)"><rect x={-110} y={-160} width={220} height={240} rx={20} fill="#868E96" stroke={OL} strokeWidth={8} /><rect x={-130} y={-180} width={260} height={40} rx={10} fill="#495057" stroke={OL} strokeWidth={7} /></g><FloorStuff f={f} /></>}>
+        <rect x={-200} y={-200} width={1480} height={1390} fill="#E9F5FF" /><rect x={-200} y={1180} width={1480} height={800} fill="#2B4C8C" /><ellipse cx={540} cy={1560} rx={520} ry={130} fill="#3A63B0" opacity={0.8} />
         <Character {...friend(2, 'adult', {expr: 'deadpan', top: '#1C3D8C', arms: 'offerR'})} x={460} y={feet('adult', 1.85, 860)} s={1.85} frame={f} seed={70} />
         <JuiceBox x={680 + fall * 80} y={940 + fall * 520} rot={fall * 140} s={1.2} />
         <Character {...you(5, {expr: f > 16 ? 'sad' : 'surprised'})} x={190} y={feet('kid', 1.4, 1020)} s={1.4} frame={f} />

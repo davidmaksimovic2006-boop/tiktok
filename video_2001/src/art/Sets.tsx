@@ -4,7 +4,7 @@ import {C, W, H} from '../theme';
 const OL = C.outline;
 const st = {stroke: OL, strokeWidth: 7, strokeLinejoin: 'round' as const};
 /** Horizon: characters stand behind this line; the floor (front layer) is drawn over their legs. */
-export const FLOOR_Y = 1290;
+export const FLOOR_Y = 1180;
 
 // ------------------------------------------------------------------ building blocks
 export const Stripes: React.FC<{base: string; stripe: string; to?: number; w?: number}> = ({base, stripe, to = FLOOR_Y, w = 54}) => (
@@ -635,29 +635,17 @@ const Sticky: React.FC<{x: number; y: number; c: string; r?: number}> = ({x, y, 
 );
 
 /** Set-level floor details so the bottom third is never empty (reference: rugs, toys, books, socks, snow). */
+const RUG: Partial<Record<SetName, string>> = {living_room_tree: '#E8A0A0', living_room_couch: '#E8A0A0', living_room_doorway: '#E8A0A0', apartment: '#9CC7E8', grandma_living_room: '#E8A0A0', dorm: '#9CC7E8', hospital_room: '#A8D8C8', kitchen_table: '#F2C38B', classroom: '#9CC7E8', office_gray: '#C5CAD3'};
+/** Reference style: one soft oval rug under where the characters stand, nothing else on the floor. */
 const FloorDecor: React.FC<{name: SetName}> = ({name}) => {
-  switch (name) {
-    case 'living_room_tree': case 'living_room_couch': case 'living_room_doorway': case 'grandma_living_room': case 'plain_wall':
-      return <g><Sock x={110} y={1880} r={-20} /><Book x={980} y={1860} c="#2F80ED" r={12} /><Book x={960} y={1815} c="#FFC21A" r={4} /></g>;
-    case 'party_room':
-      return <g>{[[120, 1840, '#FF4D8D'], [960, 1860, '#FFC21A'], [520, 1880, '#3CC85A']].map(([x, y, c], i) => <circle key={i} cx={x as number} cy={y as number} r={32} fill={c as string} stroke={OL} strokeWidth={6} />)}</g>;
-    case 'classroom':
-      return <g><Book x={140} y={1860} c="#E2352F" r={-8} /><Book x={950} y={1850} c="#2F80ED" r={10} /><Book x={930} y={1805} c="#3CC85A" r={2} /></g>;
-    case 'kitchen_table':
-      return <g><rect x={60} y={1790} width={160} height={90} rx={10} fill="#3CC85A" stroke={OL} strokeWidth={6} /><circle cx={950} cy={1840} r={44} fill="#FF4D4D" stroke={OL} strokeWidth={6} /><path d="M 950 1796 q 6 -20 20 -24" stroke={OL} strokeWidth={6} fill="none" /></g>;
-    case 'school_hallway':
-      return <g><Book x={540} y={1860} c="#9B5CFF" r={-6} /><Sticky x={130} y={1860} c="#FFD43B" r={10} /><path d="M 840 1880 q 40 -80 120 -60" stroke="#FF4D8D" strokeWidth={14} fill="none" strokeLinecap="round" /></g>;
-    case 'infographic':
-      return <g><Sticky x={110} y={1840} c="#FFD43B" r={-10} /><Sticky x={970} y={1860} c="#74C0FC" r={8} /><Sticky x={860} y={1880} c="#FF8FB8" r={-4} /></g>;
-    case 'hospital_exterior':
-      return <g><SnowPile x={140} y={1920} w={300} /><SnowPile x={960} y={1920} w={260} /><SnowPile x={560} y={1920} w={180} /></g>;
-    case 'backyard_summer':
-      return <g><circle cx={980} cy={1850} r={46} fill="#FFD43B" stroke={OL} strokeWidth={6} /><path d="M 100 1880 l 60 -80 l 60 80 Z" fill="#FF8A1F" stroke={OL} strokeWidth={6} /></g>;
-    case 'phone_screen':
-      return <g><Sticky x={150} y={1840} c="#FFD43B" r={-8} /><Sticky x={930} y={1850} c="#B197FC" r={8} /></g>;
-    default:
-      return null;
-  }
+  const c = RUG[name];
+  if (!c) return null;
+  return (
+    <g>
+      <ellipse cx={540} cy={1730} rx={500} ry={150} fill={c} opacity={0.9} />
+      <ellipse cx={540} cy={1730} rx={450} ry={122} fill="none" stroke="#fff" strokeWidth={6} strokeDasharray="22 16" opacity={0.7} />
+    </g>
+  );
 };
 
 /** Front layer: the floor, drawn over the characters' legs. */

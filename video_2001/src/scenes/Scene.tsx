@@ -15,8 +15,8 @@ export type Camera = 'static' | 'push' | 'pan' | 'pull';
 export const Scene: React.FC<{
   set: SetName; f: number; d: number; camera?: Camera; blur?: boolean; rug?: boolean; tree?: boolean;
   children?: React.ReactNode; front?: React.ReactNode; hud?: React.ReactNode; panPx?: number; shakeAt?: number; noFloor?: boolean;
-  calendar?: 'december' | 'july' | null; counter?: boolean;
-}> = ({set, f, d, camera = 'static', blur, rug, tree, children, front, hud, panPx = 80, shakeAt, noFloor}) => {
+  calendar?: 'december' | 'july' | null; counter?: boolean; stage?: boolean;
+}> = ({set, f, d, camera = 'static', blur, rug, tree, children, front, hud, panPx = 80, shakeAt, noFloor, stage}) => {
   const p = interpolate(f, [0, Math.max(1, d - 1)], [0, 1], {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.quad)});
   const zoom = camera === 'push' ? 1 + 0.07 * p : camera === 'pull' ? 1.07 - 0.07 * p : 1 + 0.035 * p;
   const tx = camera === 'pan' ? -panPx * p : 0;
@@ -38,9 +38,12 @@ export const Scene: React.FC<{
             const x = (i * 263 + 90) % 1040 + 20, y = (i * 157 + 380) % 900 + 300;
             return <path key={'tw' + i} d="M 0 -14 L 4 -4 L 14 0 L 4 4 L 0 14 L -4 4 L -14 0 L -4 -4 Z" fill={['#FFD43B', '#FF8FB8', '#74C0FC', '#B2F2BB'][i % 4]} opacity={0.75} transform={`translate(${x} ${y + Math.sin((f + i * 11) / 14) * 12}) scale(${tw}) rotate(${(f + i * 20) % 360})`} />;
           })}
-          {children}
-          {!noFloor && <SetFront name={set} rug={rug} />}
-          {front}
+          {!noFloor && <SetFront name={set} rug={false} />}
+          {/* reference framing: characters big and standing on the floor (feet on the rug, ~90% down) */}
+          <g transform={(stage ?? (!noFloor && set !== 'infographic')) ? 'translate(540 400) scale(1.28) translate(-540 -400)' : undefined}>
+            {children}
+            {front}
+          </g>
         </svg>
       </AbsoluteFill>
       {hud}
