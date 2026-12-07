@@ -266,22 +266,41 @@ const Controller: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1})
 
 
 const CryingBundle: React.FC<{x: number; y: number; s?: number; f: number}> = ({x, y, s = 1, f}) => {
+  // reference shape: bean-shaped yellow swaddle, both arms raised up beside the head, knit beanie with a rim and a bow,
+  // closed crying eyes with long tear streams, small open mouth
   const wail = Math.abs(Math.sin(f / 3));
+  const arm = Math.sin(f / 2.5) * 6;
+  const Y = '#FBE48C', YD = '#E9C95A';
   return (
-    <g transform={`translate(${x} ${y + Math.sin(f / 2.2) * 4}) rotate(${Math.sin(f / 3) * 3}) scale(${s})`}>
-      <ellipse cx={0} cy={40} rx={120} ry={85} fill="#FFE8A3" stroke={OL} strokeWidth={6} />
-      <path d="M -105 30 Q 0 110 105 30" stroke="#F5D36E" strokeWidth={10} fill="none" />
-      <circle cx={0} cy={-30} r={68} fill={C.skinLight} stroke={OL} strokeWidth={6} />
-      <path d="M -70 -40 Q -66 -112 0 -114 Q 66 -112 70 -40 Q 36 -62 0 -62 Q -36 -62 -70 -40 Z" fill="#FFE8A3" stroke={OL} strokeWidth={6} />
-      <path d="M -66 -56 Q 0 -76 66 -56" stroke="#F5D36E" strokeWidth={8} fill="none" />
-      <path d="M -10 -112 l -14 -18 l 18 6 l 6 -18 l 6 18 l 18 -6 l -14 18 Z" fill="#E2352F" stroke={OL} strokeWidth={3} />
-      <path d="M -38 -34 q 12 -10 24 0 M 14 -34 q 12 -10 24 0" stroke={OL} strokeWidth={5} fill="none" strokeLinecap="round" />
-      <ellipse cx={0} cy={2} rx={16} ry={10 + wail * 10} fill="#7A2E2E" stroke={OL} strokeWidth={4} />
-      <ellipse cx={-42} cy={-10} rx={12} ry={7} fill={C.blush} /><ellipse cx={42} cy={-10} rx={12} ry={7} fill={C.blush} />
-      <path d={`M -30 -26 L -34 ${4 + (f % 10) * 3}`} stroke="#74C0FC" strokeWidth={9} strokeLinecap="round" />
-      <path d={`M 30 -26 L 34 ${4 + ((f + 5) % 10) * 3}`} stroke="#74C0FC" strokeWidth={9} strokeLinecap="round" />
-      <path d={`M -60 20 L ${-96 - wail * 8} ${-26 - wail * 10}`} stroke={OL} strokeWidth={26} strokeLinecap="round" /><path d={`M -60 20 L ${-96 - wail * 8} ${-26 - wail * 10}`} stroke="#FFE8A3" strokeWidth={16} strokeLinecap="round" />
-      <path d={`M 60 20 L ${96 + wail * 8} ${-26 - wail * 10}`} stroke={OL} strokeWidth={26} strokeLinecap="round" /><path d={`M 60 20 L ${96 + wail * 8} ${-26 - wail * 10}`} stroke="#FFE8A3" strokeWidth={16} strokeLinecap="round" />
+    <g transform={`translate(${x} ${y + Math.sin(f / 2.2) * 3}) scale(${s})`}>
+      {/* swaddle body */}
+      <path d="M -95 10 Q -110 150 -40 180 Q 0 195 40 180 Q 110 150 95 10 Z" fill={Y} stroke={OL} strokeWidth={6} />
+      <path d="M -80 120 Q 0 150 80 120" stroke={YD} strokeWidth={6} fill="none" />
+      {/* arms up */}
+      {[-1, 1].map((k) => (
+        <g key={k} transform={`rotate(${k * arm} ${k * 70} 30)`}>
+          <path d={`M ${k * 70} 40 Q ${k * 105} -10 ${k * 92} -70`} stroke={OL} strokeWidth={40} fill="none" strokeLinecap="round" />
+          <path d={`M ${k * 70} 40 Q ${k * 105} -10 ${k * 92} -70`} stroke={Y} strokeWidth={28} fill="none" strokeLinecap="round" />
+          <circle cx={k * 92} cy={-84} r={20} fill={C.skinLight} stroke={OL} strokeWidth={5} />
+        </g>
+      ))}
+      {/* face */}
+      <ellipse cx={0} cy={-40} rx={68} ry={60} fill={C.skinLight} stroke={OL} strokeWidth={6} />
+      <ellipse cx={-38} cy={-22} rx={13} ry={8} fill={C.blush} /><ellipse cx={38} cy={-22} rx={13} ry={8} fill={C.blush} />
+      <path d="M -36 -42 q 11 -11 22 0 M 14 -42 q 11 -11 22 0" stroke={OL} strokeWidth={5} fill="none" strokeLinecap="round" />
+      <rect x={-31} y={-38} width={10} height={36 + (f % 8) * 2} rx={5} fill="#74C0FC" stroke="#3B8BD4" strokeWidth={2} />
+      <rect x={21} y={-38} width={10} height={36 + ((f + 4) % 8) * 2} rx={5} fill="#74C0FC" stroke="#3B8BD4" strokeWidth={2} />
+      <ellipse cx={0} cy={-6} rx={7} ry={4 + wail * 6} fill="#9B2C2C" stroke={OL} strokeWidth={3} />
+      {/* knit beanie */}
+      <path d="M -72 -62 Q -74 -128 0 -132 Q 74 -128 72 -62 Z" fill={Y} stroke={OL} strokeWidth={6} />
+      {Array.from({length: 7}).map((_, i) => <line key={i} x1={-48 + i * 16} y1={-118} x2={-50 + i * 16} y2={-82} stroke={YD} strokeWidth={4} />)}
+      <rect x={-78} y={-78} width={156} height={28} rx={14} fill={YD} stroke={OL} strokeWidth={5} />
+      {Array.from({length: 9}).map((_, i) => <line key={i} x1={-66 + i * 16} y1={-74} x2={-66 + i * 16} y2={-54} stroke="#D4AF37" strokeWidth={3} />)}
+      {/* bow */}
+      <g transform="translate(0 -134)">
+        <path d="M 0 0 L -26 -14 L -26 14 Z M 0 0 L 26 -14 L 26 14 Z" fill="#E2352F" stroke={OL} strokeWidth={4} strokeLinejoin="round" />
+        <circle r={7} fill="#C92A2A" stroke={OL} strokeWidth={3} />
+      </g>
     </g>
   );
 };
@@ -294,8 +313,8 @@ const CryHook = (f: number, d: number, mode: 'hook' | 'loop') => {
       <rect x={0} y={1180} width={1080} height={740} fill="#D8DEE6" />
       <rect x={140} y={560} width={800} height={1000} rx={70} fill="#BFD7EA" stroke={OL} strokeWidth={9} />
       <rect x={210} y={660} width={660} height={300} rx={50} fill="#fff" stroke={OL} strokeWidth={8} />
-      <Character {...mom({expr: mode === 'loop' ? 'warm' : 'worried', arms: 'hug'})} x={540} y={feet('adult', 2.5, 760)} s={2.5} frame={f} seed={4} />
-      <CryingBundle x={540} y={1170} s={2.0} f={f} />
+      <Character {...mom({expr: mode === 'loop' ? 'warm' : 'worried', arms: 'hug'})} x={540} y={feet('adult', 2.5, 700)} s={2.5} frame={f} seed={4} />
+      <CryingBundle x={540} y={1150} s={2.15} f={f} />
       <path d="M 60 1360 Q 540 1290 1020 1360 L 1060 1940 L 20 1940 Z" fill="#A5D8FF" stroke={OL} strokeWidth={9} />
       {[0, 1, 2, 3, 4].map((i) => <line key={i} x1={90 + i * 4} y1={1440 + i * 95} x2={990 - i * 4} y2={1440 + i * 95} stroke="#74C0FC" strokeWidth={10} />)}
       <g transform={`translate(850 980) rotate(${6 + Math.sin(f / 6) * 3})`}><rect x={-125} y={-55} width={250} height={110} rx={16} fill="#fff" stroke={OL} strokeWidth={8} /><T x={0} y={32} fontSize={84} fill={OL}>2001</T></g>
