@@ -112,16 +112,7 @@ const Cupcake: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) =>
     <circle cx={0} cy={-98} r={9} fill="#E2352F" stroke={OL} strokeWidth={3} />
   </g>
 );
-const BabyBundle: React.FC<{x: number; y: number; s?: number; color?: string; f?: number}> = ({x, y, s = 1, color = '#FF8FB8', f = 0}) => (
-  <g transform={`translate(${x} ${y + Math.sin(f / 6) * 3}) scale(${s})`}>
-    <ellipse cx={0} cy={20} rx={120} ry={75} fill={color} stroke={OL} strokeWidth={7} />
-    <path d="M -100 10 Q 0 80 100 10" stroke="#fff" strokeWidth={8} fill="none" opacity={0.7} />
-    <circle cx={0} cy={-40} r={58} fill={C.skinLight} stroke={OL} strokeWidth={6} />
-    <path d="M -26 -44 q 9 -9 18 0 M 8 -44 q 9 -9 18 0" stroke={OL} strokeWidth={5} fill="none" strokeLinecap="round" />
-    <ellipse cx={-32} cy={-24} rx={11} ry={7} fill={C.blush} /><ellipse cx={32} cy={-24} rx={11} ry={7} fill={C.blush} />
-    <path d="M -10 -14 q 10 8 20 0" stroke={OL} strokeWidth={4} fill="none" strokeLinecap="round" />
-  </g>
-);
+const BabyBundle: React.FC<{x: number; y: number; s?: number; color?: string; f?: number}> = ({x, y, s = 1, f = 0}) => <Newborn x={x} y={y - 10 * s} s={s * 0.95} f={f} />;
 const Bed: React.FC = () => (
   <g>
     <rect x={560} y={1040} width={480} height={190} rx={30} fill="#fff" stroke={OL} strokeWidth={8} />
@@ -265,42 +256,48 @@ const Controller: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1})
 );
 
 
-const CryingBundle: React.FC<{x: number; y: number; s?: number; f: number}> = ({x, y, s = 1, f}) => {
-  // reference shape: bean-shaped yellow swaddle, both arms raised up beside the head, knit beanie with a rim and a bow,
-  // closed crying eyes with long tear streams, small open mouth
+
+/** Newborn like the reference: upright bean-shaped yellow swaddle, small face near the top, knit beanie with a red bow,
+ *  little hands peeking out at the sides (raised when crying). */
+const Newborn: React.FC<{x: number; y: number; s?: number; f?: number; cry?: boolean; color?: string}> = ({x, y, s = 1, f = 0, cry, color = '#FBE48C'}) => {
   const wail = Math.abs(Math.sin(f / 3));
-  const arm = Math.sin(f / 2.5) * 6;
-  const Y = '#FBE48C', YD = '#E9C95A';
+  const YD = '#E9C95A';
+  const hand = cry ? Math.sin(f / 2.5) * 5 : 0;
   return (
-    <g transform={`translate(${x} ${y + Math.sin(f / 2.2) * 3}) scale(${s})`}>
-      {/* swaddle body */}
-      <path d="M -95 10 Q -110 150 -40 180 Q 0 195 40 180 Q 110 150 95 10 Z" fill={Y} stroke={OL} strokeWidth={6} />
-      <path d="M -80 120 Q 0 150 80 120" stroke={YD} strokeWidth={6} fill="none" />
-      {/* arms up */}
-      {[-1, 1].map((k) => (
-        <g key={k} transform={`rotate(${k * arm} ${k * 70} 30)`}>
-          <path d={`M ${k * 70} 40 Q ${k * 105} -10 ${k * 92} -70`} stroke={OL} strokeWidth={40} fill="none" strokeLinecap="round" />
-          <path d={`M ${k * 70} 40 Q ${k * 105} -10 ${k * 92} -70`} stroke={Y} strokeWidth={28} fill="none" strokeLinecap="round" />
-          <circle cx={k * 92} cy={-84} r={20} fill={C.skinLight} stroke={OL} strokeWidth={5} />
-        </g>
-      ))}
+    <g transform={`translate(${x} ${y + (cry ? Math.sin(f / 2.2) * 3 : 0)}) scale(${s})`}>
+      {/* swaddle */}
+      <path d="M -78 -40 Q -86 120 -40 150 Q 0 168 40 150 Q 86 120 78 -40 Q 70 -100 0 -104 Q -70 -100 -78 -40 Z" fill={color} stroke={OL} strokeWidth={5} />
+      <path d="M -74 40 Q -10 70 74 20" stroke={YD} strokeWidth={5} fill="none" />
+      <path d="M -60 110 Q 0 130 60 105" stroke={YD} strokeWidth={4} fill="none" opacity={0.7} />
       {/* face */}
-      <ellipse cx={0} cy={-40} rx={68} ry={60} fill={C.skinLight} stroke={OL} strokeWidth={6} />
-      <ellipse cx={-38} cy={-22} rx={13} ry={8} fill={C.blush} /><ellipse cx={38} cy={-22} rx={13} ry={8} fill={C.blush} />
-      <path d="M -36 -42 q 11 -11 22 0 M 14 -42 q 11 -11 22 0" stroke={OL} strokeWidth={5} fill="none" strokeLinecap="round" />
-      <rect x={-31} y={-38} width={10} height={36 + (f % 8) * 2} rx={5} fill="#74C0FC" stroke="#3B8BD4" strokeWidth={2} />
-      <rect x={21} y={-38} width={10} height={36 + ((f + 4) % 8) * 2} rx={5} fill="#74C0FC" stroke="#3B8BD4" strokeWidth={2} />
-      <ellipse cx={0} cy={-6} rx={7} ry={4 + wail * 6} fill="#9B2C2C" stroke={OL} strokeWidth={3} />
-      {/* knit beanie */}
-      <path d="M -72 -62 Q -74 -128 0 -132 Q 74 -128 72 -62 Z" fill={Y} stroke={OL} strokeWidth={6} />
-      {Array.from({length: 7}).map((_, i) => <line key={i} x1={-48 + i * 16} y1={-118} x2={-50 + i * 16} y2={-82} stroke={YD} strokeWidth={4} />)}
-      <rect x={-78} y={-78} width={156} height={28} rx={14} fill={YD} stroke={OL} strokeWidth={5} />
-      {Array.from({length: 9}).map((_, i) => <line key={i} x1={-66 + i * 16} y1={-74} x2={-66 + i * 16} y2={-54} stroke="#D4AF37" strokeWidth={3} />)}
-      {/* bow */}
-      <g transform="translate(0 -134)">
-        <path d="M 0 0 L -26 -14 L -26 14 Z M 0 0 L 26 -14 L 26 14 Z" fill="#E2352F" stroke={OL} strokeWidth={4} strokeLinejoin="round" />
-        <circle r={7} fill="#C92A2A" stroke={OL} strokeWidth={3} />
+      <ellipse cx={0} cy={-30} rx={50} ry={44} fill={C.skinLight} stroke={OL} strokeWidth={5} />
+      <ellipse cx={-28} cy={-16} rx={9} ry={6} fill={C.blush} /><ellipse cx={28} cy={-16} rx={9} ry={6} fill={C.blush} />
+      {cry ? (
+        <g>
+          <path d="M -27 -34 q 8 -8 16 0 M 11 -34 q 8 -8 16 0" stroke={OL} strokeWidth={4} fill="none" strokeLinecap="round" />
+          <rect x={-23} y={-31} width={8} height={26 + (f % 8) * 2} rx={4} fill="#74C0FC" stroke="#3B8BD4" strokeWidth={1.5} />
+          <rect x={15} y={-31} width={8} height={26 + ((f + 4) % 8) * 2} rx={4} fill="#74C0FC" stroke="#3B8BD4" strokeWidth={1.5} />
+          <ellipse cx={0} cy={-8} rx={6} ry={3 + wail * 5} fill="#9B2C2C" stroke={OL} strokeWidth={2.5} />
+        </g>
+      ) : (
+        <g>
+          <circle cx={-18} cy={-32} r={6} fill="#2B1D18" /><circle cx={18} cy={-32} r={6} fill="#2B1D18" />
+          <circle cx={-16} cy={-34} r={2} fill="#fff" /><circle cx={20} cy={-34} r={2} fill="#fff" />
+          <path d="M -6 -10 q 6 5 12 0" stroke={OL} strokeWidth={3} fill="none" strokeLinecap="round" />
+        </g>
+      )}
+      {/* beanie */}
+      <path d="M -56 -52 Q -58 -112 0 -116 Q 58 -112 56 -52 Z" fill={color} stroke={OL} strokeWidth={5} />
+      <rect x={-60} y={-64} width={120} height={22} rx={11} fill={YD} stroke={OL} strokeWidth={4} />
+      {Array.from({length: 7}).map((_, i) => <line key={i} x1={-45 + i * 15} y1={-60} x2={-45 + i * 15} y2={-46} stroke="#C9A43A" strokeWidth={2.5} />)}
+      <g transform="translate(0 -112)">
+        <path d="M 0 0 L -20 -11 L -20 11 Z M 0 0 L 20 -11 L 20 11 Z" fill="#E2352F" stroke={OL} strokeWidth={3} strokeLinejoin="round" />
+        <circle r={5} fill="#C92A2A" stroke={OL} strokeWidth={2} />
       </g>
+      {/* hands */}
+      {cry
+        ? [-1, 1].map((k) => <g key={k} transform={`rotate(${k * hand} ${k * 60} 10)`}><path d={`M ${k * 62} 30 L ${k * 66} -30`} stroke={OL} strokeWidth={26} strokeLinecap="round" /><path d={`M ${k * 62} 30 L ${k * 66} -30`} stroke={color} strokeWidth={16} strokeLinecap="round" /><circle cx={k * 66} cy={-42} r={13} fill={C.skinLight} stroke={OL} strokeWidth={4} /></g>)
+        : [-1, 1].map((k) => <circle key={k} cx={k * 66} cy={30} r={13} fill={C.skinLight} stroke={OL} strokeWidth={4} />)}
     </g>
   );
 };
@@ -314,7 +311,7 @@ const CryHook = (f: number, d: number, mode: 'hook' | 'loop') => {
       <rect x={140} y={560} width={800} height={1000} rx={70} fill="#BFD7EA" stroke={OL} strokeWidth={9} />
       <rect x={210} y={660} width={660} height={300} rx={50} fill="#fff" stroke={OL} strokeWidth={8} />
       <Character {...mom({expr: mode === 'loop' ? 'warm' : 'worried', arms: 'hug'})} x={540} y={feet('adult', 2.5, 700)} s={2.5} frame={f} seed={4} />
-      <CryingBundle x={540} y={1150} s={2.15} f={f} />
+      <Newborn x={540} y={1110} s={2.3} f={f} cry={mode === 'hook'} />
       <path d="M 60 1360 Q 540 1290 1020 1360 L 1060 1940 L 20 1940 Z" fill="#A5D8FF" stroke={OL} strokeWidth={9} />
       {[0, 1, 2, 3, 4].map((i) => <line key={i} x1={90 + i * 4} y1={1440 + i * 95} x2={990 - i * 4} y2={1440 + i * 95} stroke="#74C0FC" strokeWidth={10} />)}
       <g transform={`translate(850 980) rotate(${6 + Math.sin(f / 6) * 3})`}><rect x={-125} y={-55} width={250} height={110} rx={16} fill="#fff" stroke={OL} strokeWidth={8} /><T x={0} y={32} fontSize={84} fill={OL}>2001</T></g>
