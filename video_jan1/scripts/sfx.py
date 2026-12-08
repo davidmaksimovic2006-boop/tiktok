@@ -171,6 +171,40 @@ def crackle():
         out[a:a + m] += bandnoise(m, 3000, 9000) * np.exp(-np.arange(m) / (0.003 * SR)) * rng.uniform(0.3, 1)
     return norm(out, -24)
 
+
+# ------------------------------------------------------------------ real CC0 recordings, natural sounds (../assets/sfx/freesfx, see SOURCE.md there)
+FREE_DIR = ROOT.parent / 'assets' / 'sfx' / 'freesfx'
+# cue -> (file, target LUFS, max seconds or None). Voice sits at -15 LUFS; effects 9-18 dB under it like the reference.
+FREE = {
+    'cry': ('baby-crying', -22, 3.0), 'fireworks': ('fireworks-distant', -30, 3.0), 'bell': ('small-hand-bell', -27, 1.6),
+    'hornA': ('party-horn-blower', -24, None), 'hornB': ('party-horn-short', -25, None), 'chimes': ('wind-chime-sparkle', -27, None),
+    'sparkle': ('magic-chime-sparkle', -29, 1.4), 'ticking': ('clock-ticking-tension', -28, 1.6), 'sigh': ('tired-sigh', -22, 2.2),
+    'nosesigh': ('nose-sigh', -25, 2.0), 'mpop': ('mouth-pop', -27, None), 'tap': ('light-hit-tap', -29, None), 'thud': ('soft-thud-impact', -26, None),
+    'page': ('page-turn', -28, 1.0), 'coins': ('coin-drop-clink', -28, None), 'boingR': ('cartoon-boing-bounce', -27, 1.2),
+    'failbuzz': ('fail-buzzer-toy', -27, None), 'ping1': ('notification-ping-1', -26, None), 'ping2': ('notification-ping-2', -26, None),
+    'ping5': ('notification-ping-5', -27, None), 'walla': ('crowd-chatter-walla', -36, 2.6), 'swoosh': ('soft-sheet-whoosh', -28, None),
+    'swipe': ('quick-swipe-transition', -29, None), 'beep': ('cash-register-scan-beep', -28, None), 'snore': ('cartoon-snore', -28, 2.0),
+    'yawn': ('big-yawn', -27, 2.0), 'idea': ('idea-ding', -27, 1.2), 'clink': ('glass-clink-cheers', -27, None), 'stapler': ('office-stapler', -28, None),
+    'cafe': ('restaurant-chatter', -36, 3.0), 'applause': ('small-room-applause', -34, 2.5), 'giggle': ('baby-giggle', -28, 2.0),
+}
+_FCACHE = {}
+def free_sound(kind):
+    if kind not in FREE: return None
+    name, target, maxd = FREE[kind]
+    f = FREE_DIR / f'{name}.wav'
+    if not f.exists(): return None
+    x, sr = sf.read(f, dtype='float64', always_2d=True); x = x.mean(axis=1)
+    if sr != SR: x = np.interp(np.arange(0, len(x), sr / SR), np.arange(len(x)), x)
+    if maxd and len(x) > maxd * SR:
+        x = x[: int(maxd * SR)]; k = int(0.25 * SR); x[-k:] *= np.linspace(1, 0, k)
+    if name not in _FCACHE:
+        # loudness of the loudest 400 ms (momentary max) - robust for very short one-shots, where integrated LUFS is meaningless
+        w = int(0.4 * SR); xx = np.pad(x, (0, max(0, w - len(x))))
+        e = np.convolve(xx ** 2, np.ones(w) / w, mode='valid')
+        _FCACHE[name] = 10 * np.log10(e.max() + 1e-12) - 0.691 + 3.0
+    x *= db(target - _FCACHE[name])
+    return x, 0.0
+
 # ------------------------------------------------------------------ real CC0 recordings (SFX Kit by Wyzowl, ../assets/sfx/wyzowl)
 LIB_DIR = ROOT.parent / 'assets' / 'sfx' / 'wyzowl'
 LIB_MAP = {  # our cue name -> (kit sound id, target loudness LUFS; voice sits at ~-15 LUFS, reference SFX sit 12-18 dB under it)
@@ -206,33 +240,33 @@ SOUNDS = dict(pop=pop, blip=blip, chime=chime, tick=tick, notify=notify, whoosh=
 # Cues in frames from the start of each shot (they mirror the visual delays in src/scenes/shots.tsx).
 def R(d, k): return round(d * k)
 # Cues in frames from the start of each shot as a function of the shot length d (mirrors the delays in src/scenes/shots.tsx).
-CUES = {  # Jan 1st — same sound vocabulary as the reference, placed on the matching moments
-    1: lambda d: [(0, 'babycry'), (0, 'crackle'), (10, 'swish'), (17, 'triad')],
-    2: lambda d: [(0, 'horn'), (R(d, .35), 'arp')],
-    3: lambda d: [(0, 'horn'), (6, 'shimmer')],
-    4: lambda d: [(i * 6, 'tick') for i in range(int(d * .42) // 6)] + [(R(d, .42) + 6, 'wahwah')],
-    5: lambda d: [(2, 'pop')],
-    6: lambda d: [(0, 'flip'), (R(d, .45), 'stamp')],
-    7: lambda d: [(0, 'triad'), (8, 'arp')],
-    8: lambda d: [(6, 'pop'), (16, 'pop'), (26, 'pop'), (R(d, .45), 'wahwah'), (R(d, .62), 'boing')],
-    9: lambda d: [(i * 4, 'tick') for i in range(7)] + [(R(d, .5), 'wahwah')],
-    10: lambda d: [(0, 'triad'), (6, 'pop')],
-    11: lambda d: [(0, 'tick'), (6, 'wahwah')],
-    12: lambda d: [(0, 'msg2'), (R(d, .25), 'msg2'), (R(d, .45), 'msg2'), (R(d, .75), 'msg2')],
-    13: lambda d: [(0, 'swish'), (R(d, .55), 'boing')],
-    14: lambda d: [(0, 'triad'), (10, 'pop')],
-    15: lambda d: [(8, 'pop'), (R(d, .5), 'boing')],
-    16: lambda d: [(4, 'pop'), (9, 'pop'), (14, 'pop'), (R(d, .5), 'wahwah')],
-    17: lambda d: [(0, 'swish'), (10, 'buzz')],
-    18: lambda d: [(0, 'triad'), (18, 'boing')],
-    19: lambda d: [(0, 'swish'), (8, 'wahwah')],
-    20: lambda d: [(0, 'msg2'), (R(d, .15), 'msg2'), (R(d, .3), 'msg2'), (R(d, .7), 'msg2')],
-    21: lambda d: [(0, 'whoosh')] + [(4 + i * 4, 'tick') for i in range(7)] + [(R(d, .4), 'pop')],
-    22: lambda d: [(i * 4, 'tick') for i in range(4)] + [(R(d, .35), 'stamp'), (R(d, .6), 'arp'), (R(d, .6) + 4, 'stamp')],
-    23: lambda d: [(0, 'triad'), (8, 'arp')],
-    24: lambda d: [(3, 'stamp'), (R(d, .3), 'whoosh'), (R(d, .3) + 6, 'shimmer')],
-    25: lambda d: [(0, 'arp'), (6, 'shimmer')],
-    26: lambda d: [(0, 'swish'), (R(d, .4), 'pop')],
+CUES = {  # Jan 1st — natural recorded sounds on the same moments as the reference
+    1: lambda d: [(0, 'cry'), (0, 'fireworks'), (10, 'swoosh'), (17, 'bell')],
+    2: lambda d: [(0, 'hornA'), (R(d, .3), 'chimes')],
+    3: lambda d: [(0, 'hornB'), (10, 'hornA'), (4, 'applause')],
+    4: lambda d: [(0, 'ticking'), (R(d, .42) + 4, 'sigh')],
+    5: lambda d: [(2, 'mpop')],
+    6: lambda d: [(0, 'page'), (R(d, .45), 'stapler'), (R(d, .45) + 3, 'coins')],
+    7: lambda d: [(0, 'bell'), (8, 'mpop'), (12, 'sparkle')],
+    8: lambda d: [(6, 'tap'), (16, 'tap'), (26, 'tap'), (R(d, .62), 'boingR')],
+    9: lambda d: [(i * 4, 'tap') for i in range(7)] + [(R(d, .5), 'nosesigh')],
+    10: lambda d: [(0, 'bell'), (6, 'mpop')],
+    11: lambda d: [(0, 'ticking'), (10, 'failbuzz')],
+    12: lambda d: [(0, 'ping5'), (R(d, .25), 'ping1'), (R(d, .45), 'ping1'), (R(d, .75), 'ping1')],
+    13: lambda d: [(0, 'swipe'), (R(d, .3), 'nosesigh')],
+    14: lambda d: [(0, 'bell'), (0, 'walla'), (10, 'swoosh')],
+    15: lambda d: [(0, 'walla'), (8, 'mpop'), (R(d, .5), 'swipe')],
+    16: lambda d: [(0, 'walla'), (4, 'mpop'), (9, 'mpop'), (14, 'mpop')],
+    17: lambda d: [(0, 'swipe'), (10, 'failbuzz')],
+    18: lambda d: [(0, 'bell'), (10, 'beep'), (18, 'boingR')],
+    19: lambda d: [(0, 'snore'), (R(d, .4), 'yawn')],
+    20: lambda d: [(0, 'ping2'), (R(d, .15), 'ping2'), (R(d, .3), 'ping2'), (R(d, .7), 'ping1')],
+    21: lambda d: [(0, 'page')] + [(4 + i * 4, 'tap') for i in range(5)] + [(R(d, .4), 'mpop')],
+    22: lambda d: [(i * 4, 'tap') for i in range(4)] + [(R(d, .35), 'stapler'), (R(d, .6), 'sparkle'), (R(d, .6) + 4, 'thud')],
+    23: lambda d: [(0, 'bell'), (8, 'idea')],
+    24: lambda d: [(0, 'fireworks'), (3, 'thud'), (R(d, .3), 'swoosh'), (R(d, .3) + 4, 'cafe'), (R(d, .3) + 14, 'clink')],
+    25: lambda d: [(0, 'cafe'), (2, 'chimes'), (10, 'clink')],
+    26: lambda d: [(0, 'swipe'), (R(d, .4), 'mpop')],
 }
 AGE_FLIP_SHOTS = []
 
@@ -248,7 +282,7 @@ def main():
     cache = {}
     def place(frame, kind, pan=0.0):
         if kind not in cache:
-            got = lib_sound(kind)
+            got = free_sound(kind) or lib_sound(kind)
             cache[kind] = got if got else (SOUNDS[kind](), 0.0)
         x, sync = cache[kind]; i = max(0, int((frame / FPS - sync) * SR))
         m = min(len(x), n - i)
