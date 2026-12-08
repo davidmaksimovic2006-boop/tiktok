@@ -30,7 +30,7 @@ export const WhiteCaptions: React.FC<{chunks: Chunk[]; t: number; fps: number}> 
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: 1460, height: 0, display: 'flex', justifyContent: 'center', zIndex: 60}}>
       <div style={{transform: `translateY(-50%) scale(${s})`, fontFamily: '"Nunito", sans-serif', fontWeight: 900, fontSize: fsz, lineHeight: 1, whiteSpace: 'nowrap',
-        color: '#3FB6FF', WebkitTextStroke: '9px #0B1F3A', paintOrder: 'stroke fill', textShadow: '0 4px 6px rgba(0,0,0,0.35)'}}>{c.text}</div>
+        color: '#FFFFFF', WebkitTextStroke: '9px #111111', paintOrder: 'stroke fill', textShadow: '0 4px 6px rgba(0,0,0,0.35)'}}>{c.text}</div>
     </div>
   );
 };
