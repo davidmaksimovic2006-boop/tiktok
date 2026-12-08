@@ -395,7 +395,7 @@ export const SHOTS: Record<number, R> = {
   ),
   // nurses party in the hallway with horns + hats
   3: (f, d) => (
-    <Scene set="school_hallway" f={f} d={d} camera="pan" panPx={-60} front={<Confetti x={540} y={300} frame={f} n={30} />}>
+    <Scene set="school_hallway" f={f} d={d} camera="push" front={<Confetti x={540} y={300} frame={f} n={30} />}>
       <rect x={-200} y={-200} width={1480} height={1390} fill="#DDF4F2" />
       {[100, 640].map((x) => <g key={x}><rect x={x} y={560} width={300} height={620} rx={10} fill="#C5F6FA" stroke={OL} strokeWidth={8} /><circle cx={x + 260} cy={880} r={14} fill="#FAB005" stroke={OL} strokeWidth={4} /></g>)}
       <rect x={340} y={360} width={400} height={110} rx={16} fill="#fff" stroke={OL} strokeWidth={7} /><T x={540} y={435} fontSize={56} fill="#2B8A3E">MATERNITY</T>
