@@ -8,3 +8,5 @@ out/*.mp4
 out/tmp/
 public/*.wav
 __pycache__/
+!out/preview_captions_A.mp4
+!out/preview_captions_B.mp4
