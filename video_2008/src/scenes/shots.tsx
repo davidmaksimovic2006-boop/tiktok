@@ -385,7 +385,7 @@ export const SHOTS: Record<number, R> = {
         const t = ((f + i * 7) % 28) / 28;
         return <Bill key={i} x={980 - t * 380} y={480 + i * 40 - Math.sin(t * Math.PI) * 120} rot={f * 9 + i * 50} />;
       })}
-      <Pop f={f} delay={cut(d, 0.55)} cx={760} cy={330}><g transform="translate(760 330) rotate(5)"><rect x={-240} y={-62} width={480} height={124} rx={24} fill="#9775FA" stroke={OL} strokeWidth={8} /><T x={0} y={24} fontSize={62} fill="#fff">-$50 V-BUCKS</T></g></Pop>
+      <Pop f={f} delay={cut(d, 0.55)} cx={560} cy={330}><g transform="translate(560 330) rotate(4)"><rect x={-240} y={-62} width={480} height={124} rx={24} fill="#9775FA" stroke={OL} strokeWidth={8} /><T x={0} y={24} fontSize={62} fill="#fff">-$50 V-BUCKS</T></g></Pop>
     </Scene>
   ),
   // mom still brings it up (now: older you rolls eyes)
