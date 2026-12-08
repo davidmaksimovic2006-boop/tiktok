@@ -3,6 +3,8 @@ import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig, getSta
 import {TransitionSeries, linearTiming} from '@remotion/transitions';
 import {fade} from '@remotion/transitions/fade';
 import timeline from './data/timeline.json';
+import words from './data/words.json';
+import {WhiteCaptions, chunkWords} from './components/WhiteCaptions';
 import {SHOTS, MERGED, MERGES, FADE_INTO} from './scenes/shots';
 
 export const FPS = 30;
@@ -16,7 +18,8 @@ const Shot: React.FC<{id: number; dur: number; split?: number}> = ({id, dur, spl
   return <>{split !== undefined ? MERGED[id](f, dur, split) : SHOTS[id](f, dur)}</>;
 };
 
-export const Jan1: React.FC<{voice?: boolean}> = ({voice = true}) => {
+const CHUNKS = chunkWords(words);
+export const Jan1: React.FC<{voice?: boolean; subs?: boolean}> = ({voice = true, subs = false}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const raw = SHOT_LIST.map((s, i) => ({
@@ -52,6 +55,7 @@ export const Jan1: React.FC<{voice?: boolean}> = ({voice = true}) => {
           return items;
         })}
       </TransitionSeries>
+      {subs && <WhiteCaptions chunks={CHUNKS} t={frame / fps} fps={fps} />}
       {hasVo && <Audio src={staticFile('vo.mp3')} />}
       {hasSfx && <Audio src={staticFile('sfx.wav')} volume={0.8} />}
     </AbsoluteFill>

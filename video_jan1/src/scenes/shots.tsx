@@ -368,7 +368,7 @@ export const SHOTS: Record<number, R> = {
       <rect x={60} y={1620} width={960} height={50} rx={18} fill="#fff" stroke={OL} strokeWidth={8} />
       {[160, 920].map((x) => <rect key={x} x={x - 14} y={1660} width={28} height={300} fill="#ADB5BD" stroke={OL} strokeWidth={6} />)}
       <Slide f={f} from={900} delay={8}>
-        <g transform={`translate(540 1440) rotate(${-4 + Math.sin(f / 7) * 2})`}>
+        <g transform={`translate(600 1290) rotate(${-4 + Math.sin(f / 7) * 2})`}>
           <rect x={-250} y={-80} width={500} height={160} rx={20} fill="#FFF9DB" stroke={OL} strokeWidth={9} />
           <T x={0} y={36} fontSize={110} fill={OL}>JAN 1</T>
           <path d="M 190 -60 L 199 -40 L 221 -38 L 205 -23 L 210 -1 L 190 -12 L 170 -1 L 175 -23 L 159 -38 L 181 -40 Z" fill="#FFC21A" stroke={OL} strokeWidth={4} />
