@@ -1,3 +1,6 @@
 shared/node_modules
 video_jan1/node_modules
 /out/
+video_2008/node_modules
+video_2008/out/
+__pycache__/

@@ -1,0 +1,299 @@
+{
+ "meta": {
+  "engine": "imported",
+  "source": "vo_jessica_x110.mp3",
+  "gapCut": 0.1,
+  "duration": 92.165,
+  "words": 302
+ },
+ "shots": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "firstWord": 0.0,
+   "lastWord": 2.67,
+   "end": 2.76,
+   "dur": 2.76
+  },
+  {
+   "id": 2,
+   "start": 2.76,
+   "firstWord": 2.84,
+   "lastWord": 5.24,
+   "end": 5.16,
+   "dur": 2.4
+  },
+  {
+   "id": 3,
+   "start": 5.16,
+   "firstWord": 5.24,
+   "lastWord": 7.08,
+   "end": 7.0,
+   "dur": 1.84
+  },
+  {
+   "id": 4,
+   "start": 7.0,
+   "firstWord": 7.08,
+   "lastWord": 10.7,
+   "end": 10.84,
+   "dur": 3.84
+  },
+  {
+   "id": 5,
+   "start": 10.84,
+   "firstWord": 10.92,
+   "lastWord": 13.64,
+   "end": 13.56,
+   "dur": 2.72
+  },
+  {
+   "id": 6,
+   "start": 13.56,
+   "firstWord": 13.64,
+   "lastWord": 16.16,
+   "end": 16.08,
+   "dur": 2.52
+  },
+  {
+   "id": 7,
+   "start": 16.08,
+   "firstWord": 16.16,
+   "lastWord": 19.6,
+   "end": 19.52,
+   "dur": 3.44
+  },
+  {
+   "id": 8,
+   "start": 19.52,
+   "firstWord": 19.6,
+   "lastWord": 21.4,
+   "end": 21.32,
+   "dur": 1.8
+  },
+  {
+   "id": 9,
+   "start": 21.32,
+   "firstWord": 21.4,
+   "lastWord": 24.08,
+   "end": 24.0,
+   "dur": 2.68
+  },
+  {
+   "id": 10,
+   "start": 24.0,
+   "firstWord": 24.08,
+   "lastWord": 25.6,
+   "end": 25.52,
+   "dur": 1.52
+  },
+  {
+   "id": 11,
+   "start": 25.52,
+   "firstWord": 25.6,
+   "lastWord": 29.36,
+   "end": 29.28,
+   "dur": 3.76
+  },
+  {
+   "id": 12,
+   "start": 29.28,
+   "firstWord": 29.36,
+   "lastWord": 32.56,
+   "end": 32.48,
+   "dur": 3.2
+  },
+  {
+   "id": 13,
+   "start": 32.48,
+   "firstWord": 32.56,
+   "lastWord": 34.2,
+   "end": 34.12,
+   "dur": 1.64
+  },
+  {
+   "id": 14,
+   "start": 34.12,
+   "firstWord": 34.2,
+   "lastWord": 37.56,
+   "end": 37.48,
+   "dur": 3.36
+  },
+  {
+   "id": 15,
+   "start": 37.48,
+   "firstWord": 37.56,
+   "lastWord": 39.56,
+   "end": 39.48,
+   "dur": 2.0
+  },
+  {
+   "id": 16,
+   "start": 39.48,
+   "firstWord": 39.56,
+   "lastWord": 41.28,
+   "end": 41.2,
+   "dur": 1.72
+  },
+  {
+   "id": 17,
+   "start": 41.2,
+   "firstWord": 41.28,
+   "lastWord": 44.6,
+   "end": 44.52,
+   "dur": 3.32
+  },
+  {
+   "id": 18,
+   "start": 44.52,
+   "firstWord": 44.6,
+   "lastWord": 46.96,
+   "end": 46.88,
+   "dur": 2.36
+  },
+  {
+   "id": 19,
+   "start": 46.88,
+   "firstWord": 46.96,
+   "lastWord": 49.56,
+   "end": 49.48,
+   "dur": 2.6
+  },
+  {
+   "id": 20,
+   "start": 49.48,
+   "firstWord": 49.56,
+   "lastWord": 52.32,
+   "end": 52.24,
+   "dur": 2.76
+  },
+  {
+   "id": 21,
+   "start": 52.24,
+   "firstWord": 52.32,
+   "lastWord": 54.64,
+   "end": 54.56,
+   "dur": 2.32
+  },
+  {
+   "id": 22,
+   "start": 54.56,
+   "firstWord": 54.64,
+   "lastWord": 57.52,
+   "end": 57.44,
+   "dur": 2.88
+  },
+  {
+   "id": 23,
+   "start": 57.44,
+   "firstWord": 57.52,
+   "lastWord": 58.56,
+   "end": 58.48,
+   "dur": 1.04
+  },
+  {
+   "id": 24,
+   "start": 58.48,
+   "firstWord": 58.56,
+   "lastWord": 63.72,
+   "end": 63.64,
+   "dur": 5.16
+  },
+  {
+   "id": 25,
+   "start": 63.64,
+   "firstWord": 63.72,
+   "lastWord": 65.4,
+   "end": 65.32,
+   "dur": 1.68
+  },
+  {
+   "id": 26,
+   "start": 65.32,
+   "firstWord": 65.4,
+   "lastWord": 67.24,
+   "end": 67.16,
+   "dur": 1.84
+  },
+  {
+   "id": 27,
+   "start": 67.16,
+   "firstWord": 67.24,
+   "lastWord": 69.6,
+   "end": 69.52,
+   "dur": 2.36
+  },
+  {
+   "id": 28,
+   "start": 69.52,
+   "firstWord": 69.6,
+   "lastWord": 72.24,
+   "end": 72.16,
+   "dur": 2.64
+  },
+  {
+   "id": 29,
+   "start": 72.16,
+   "firstWord": 72.24,
+   "lastWord": 73.96,
+   "end": 73.88,
+   "dur": 1.72
+  },
+  {
+   "id": 30,
+   "start": 73.88,
+   "firstWord": 73.96,
+   "lastWord": 77.64,
+   "end": 77.56,
+   "dur": 3.68
+  },
+  {
+   "id": 31,
+   "start": 77.56,
+   "firstWord": 77.64,
+   "lastWord": 81.04,
+   "end": 80.96,
+   "dur": 3.4
+  },
+  {
+   "id": 32,
+   "start": 80.96,
+   "firstWord": 81.04,
+   "lastWord": 82.76,
+   "end": 82.68,
+   "dur": 1.72
+  },
+  {
+   "id": 33,
+   "start": 82.68,
+   "firstWord": 82.76,
+   "lastWord": 85.06,
+   "end": 85.2,
+   "dur": 2.52
+  },
+  {
+   "id": 34,
+   "start": 85.2,
+   "firstWord": 85.28,
+   "lastWord": 88.08,
+   "end": 88.0,
+   "dur": 2.8
+  },
+  {
+   "id": 35,
+   "start": 88.0,
+   "firstWord": 88.08,
+   "lastWord": 89.96,
+   "end": 89.88,
+   "dur": 1.88
+  },
+  {
+   "id": 36,
+   "start": 89.88,
+   "firstWord": 89.96,
+   "lastWord": 92.44,
+   "end": 92.165,
+   "dur": 2.285
+  }
+ ]
+}
