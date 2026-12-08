@@ -100,6 +100,77 @@ def flip():  # calendar page flip = paper swish + tick
     return norm(out, -20)
 
 
+
+# ------------------------------------------------------------------ reference-matched sounds (measured on reference/ref_medvision_jan1.mp4 spectrogram)
+def _saw(f0, t):
+    ph = np.cumsum(f0) / SR if np.ndim(f0) else f0 * t
+    return 2 * (ph % 1) - 1
+def babycry():
+    """Cartoon newborn wail: wobbling tone ~650 Hz (+2nd harmonic) with a rising whistle glide 500->1900 Hz, 3 cycles (ref 0-2.4 s)."""
+    cyc = 0.86; n = int(cyc * 3 * SR); out = np.zeros(n)
+    for c in range(3):
+        a = int(c * cyc * SR); m = int(cyc * SR); t = np.arange(m) / SR
+        f0 = 640 + 40 * np.sin(2 * np.pi * 0.9 * t) + 18 * np.sin(2 * np.pi * 7 * t)
+        ph = 2 * np.pi * np.cumsum(f0) / SR
+        e = np.minimum(1, t / 0.05) * np.minimum(1, (cyc - t) / 0.12)
+        tone = (np.sin(ph) + 0.45 * np.sin(2 * ph)) * e
+        g0 = 0.18; gl = int(0.5 * SR); tg = np.arange(gl) / SR
+        fg = 500 * (1900 / 500) ** (tg / 0.5)
+        glide = np.sin(2 * np.pi * np.cumsum(fg) / SR) * np.minimum(1, tg / 0.03) * np.minimum(1, (0.5 - tg) / 0.08) * 0.5
+        seg = tone; seg[int(g0 * SR):int(g0 * SR) + gl] += glide[:max(0, min(gl, m - int(g0 * SR)))]
+        out[a:a + m] += seg
+    return norm(out, -13)
+def horn():
+    """Party blowout horn: buzzy reed ~170 Hz, slight pitch rise (ref 2.55-3.4 s, harmonic comb every ~170 Hz)."""
+    n = int(0.8 * SR); t = np.arange(n) / SR
+    f0 = 165 + 12 * t + 3 * np.sin(2 * np.pi * 6 * t)
+    x = _saw(f0, t) * np.minimum(1, t / 0.03) * np.minimum(1, (0.8 - t) / 0.1)
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(n, 1 / SR); X *= np.exp(-((np.log(f + 1) - np.log(1400)) ** 2) / 1.6); x = np.fft.irfft(X, n)
+    return norm(x, -17)
+def triad():
+    """Bell triad 2300/2780/3260 Hz, all at once, ~0.55 s (ref: on every new age chapter: 16.3, 30.6, 45.5, 59.3 s)."""
+    n = int(0.6 * SR); t = np.arange(n) / SR
+    x = sum(np.sin(2 * np.pi * f * t) for f in (2300, 2780, 3260)) * np.minimum(1, t / 0.005) * np.exp(-t * 3.2)
+    return norm(x, -16)
+def arp():
+    """Rising 6-step sparkle arpeggio 2600->4600 Hz (ref: happy / excited moments, 5.6 and 18.9 s)."""
+    steps = 2600 * (4600 / 2600) ** (np.arange(6) / 5); d = 0.065
+    n = int((d * 6 + 0.25) * SR); out = np.zeros(n)
+    for i, f in enumerate(steps):
+        a = int(i * d * SR); m = int(0.25 * SR); t = np.arange(m) / SR
+        out[a:a + m] += np.sin(2 * np.pi * f * t) * np.exp(-t * 14) * np.minimum(1, t / 0.003)
+    return norm(out, -17)
+def wahwah():
+    """Sad trombone (4 falling notes, wobble on the last) for letdowns (ref 11.6 dad groans, 19.5 shops closed, 26.3 bagel)."""
+    notes = [(233, 0.22), (220, 0.22), (208, 0.22), (196, 0.6)]
+    out = []
+    for i, (f, dur) in enumerate(notes):
+        m = int(dur * SR); t = np.arange(m) / SR
+        f0 = f * (1 + (0.025 * np.sin(2 * np.pi * 6 * t) if i == 3 else 0))
+        x = _saw(f0 * np.ones(m), t) * np.minimum(1, t / 0.02) * np.minimum(1, (dur - t) / 0.05)
+        out.append(x)
+    x = np.concatenate(out); n = len(x)
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(n, 1 / SR); X *= np.exp(-((np.log(f + 1) - np.log(900)) ** 2) / 1.2); x = np.fft.irfft(X, n)
+    return norm(x, -17)
+def boing():
+    """Spring boing: tone ~650 Hz with fast zig-zag pitch wobble (ref 24.2 and 60.7 s)."""
+    n = int(0.45 * SR); t = np.arange(n) / SR
+    f0 = 650 + 260 * np.sin(2 * np.pi * 22 * t) * np.exp(-t * 3)
+    x = np.sin(2 * np.pi * np.cumsum(f0) / SR) * np.exp(-t * 5) * np.minimum(1, t / 0.004)
+    return norm(x, -17)
+def msg2():
+    """Two-tone text blip 1900 -> 2300 Hz (ref: every incoming text, 32-39 s)."""
+    def b(f, d):
+        t = np.arange(int(d * SR)) / SR; return np.sin(2 * np.pi * f * t) * np.minimum(1, t / 0.003) * np.minimum(1, (d - t) / 0.02)
+    return norm(np.concatenate([b(1900, 0.08), np.zeros(int(0.03 * SR)), b(2300, 0.12)]), -18)
+def crackle():
+    """Firework crackle bursts (ref hook 0.45-0.7 s broadband sparkle)."""
+    n = int(1.2 * SR); out = np.zeros(n)
+    for k in range(40):
+        a = int(rng.uniform(0, 1.1) * SR); m = int(0.012 * SR)
+        out[a:a + m] += bandnoise(m, 3000, 9000) * np.exp(-np.arange(m) / (0.003 * SR)) * rng.uniform(0.3, 1)
+    return norm(out, -24)
+
 # ------------------------------------------------------------------ real CC0 recordings (SFX Kit by Wyzowl, ../assets/sfx/wyzowl)
 LIB_DIR = ROOT.parent / 'assets' / 'sfx' / 'wyzowl'
 LIB_MAP = {  # our cue name -> (kit sound id, target loudness LUFS; voice sits at ~-15 LUFS, reference SFX sit 12-18 dB under it)
@@ -129,37 +200,38 @@ def lib_sound(kind):
     return x, float(meta.get('sync', {}).get('at', 0.0))
 
 SOUNDS = dict(pop=pop, blip=blip, chime=chime, tick=tick, notify=notify, whoosh=whoosh, swish=swish, thud=thud,
-              stamp=stamp, shimmer=shimmer, rustle=rustle, buzz=buzz, flip=flip)
+              stamp=stamp, shimmer=shimmer, rustle=rustle, buzz=buzz, flip=flip,
+              babycry=babycry, horn=horn, triad=triad, arp=arp, wahwah=wahwah, boing=boing, msg2=msg2, crackle=crackle)
 
 # Cues in frames from the start of each shot (they mirror the visual delays in src/scenes/shots.tsx).
 def R(d, k): return round(d * k)
 # Cues in frames from the start of each shot as a function of the shot length d (mirrors the delays in src/scenes/shots.tsx).
-CUES = {  # Jan 1st
-    1: lambda d: [(0, 'whoosh'), (2, 'shimmer'), (10, 'swish'), (17, 'thud')],
-    2: lambda d: [(0, 'chime'), (R(d, .55), 'swish')],
-    3: lambda d: [(0, 'pop'), (5, 'shimmer')],
-    4: lambda d: [(i * 6, 'tick') for i in range(int(d * .42) // 6)] + [(R(d, .42), 'whoosh')],
-    5: lambda d: [(2, 'pop'), (8, 'thud')],
+CUES = {  # Jan 1st — same sound vocabulary as the reference, placed on the matching moments
+    1: lambda d: [(0, 'babycry'), (0, 'crackle'), (10, 'swish'), (17, 'triad')],
+    2: lambda d: [(0, 'horn'), (R(d, .35), 'arp')],
+    3: lambda d: [(0, 'horn'), (6, 'shimmer')],
+    4: lambda d: [(i * 6, 'tick') for i in range(int(d * .42) // 6)] + [(R(d, .42) + 6, 'wahwah')],
+    5: lambda d: [(2, 'pop')],
     6: lambda d: [(0, 'flip'), (R(d, .45), 'stamp')],
-    7: lambda d: [(0, 'whoosh'), (8, 'pop'), (R(d, .5), 'swish')],
-    8: lambda d: [(6, 'pop'), (16, 'pop'), (26, 'pop'), (R(d, .62), 'thud')],
-    9: lambda d: [(i * 4, 'tick') for i in range(7)] + [(R(d, .5), 'swish')],
-    10: lambda d: [(0, 'swish'), (6, 'pop')],
-    11: lambda d: [(0, 'tick'), (8, 'whoosh')],
-    12: lambda d: [(0, 'notify'), (R(d, .25), 'notify'), (R(d, .45), 'notify'), (R(d, .75), 'notify')],
-    13: lambda d: [(0, 'swish'), (R(d, .55), 'thud')],
-    14: lambda d: [(0, 'whoosh'), (10, 'pop')],
-    15: lambda d: [(0, 'swish'), (8, 'pop'), (R(d, .5), 'whoosh')],
-    16: lambda d: [(4, 'pop'), (9, 'pop'), (14, 'pop')],
+    7: lambda d: [(0, 'triad'), (8, 'arp')],
+    8: lambda d: [(6, 'pop'), (16, 'pop'), (26, 'pop'), (R(d, .45), 'wahwah'), (R(d, .62), 'boing')],
+    9: lambda d: [(i * 4, 'tick') for i in range(7)] + [(R(d, .5), 'wahwah')],
+    10: lambda d: [(0, 'triad'), (6, 'pop')],
+    11: lambda d: [(0, 'tick'), (6, 'wahwah')],
+    12: lambda d: [(0, 'msg2'), (R(d, .25), 'msg2'), (R(d, .45), 'msg2'), (R(d, .75), 'msg2')],
+    13: lambda d: [(0, 'swish'), (R(d, .55), 'boing')],
+    14: lambda d: [(0, 'triad'), (10, 'pop')],
+    15: lambda d: [(8, 'pop'), (R(d, .5), 'boing')],
+    16: lambda d: [(4, 'pop'), (9, 'pop'), (14, 'pop'), (R(d, .5), 'wahwah')],
     17: lambda d: [(0, 'swish'), (10, 'buzz')],
-    18: lambda d: [(0, 'pop'), (18, 'stamp')],
-    19: lambda d: [(0, 'swish')],
-    20: lambda d: [(0, 'notify'), (R(d, .15), 'notify'), (R(d, .3), 'notify'), (R(d, .7), 'notify')],
+    18: lambda d: [(0, 'triad'), (18, 'boing')],
+    19: lambda d: [(0, 'swish'), (8, 'wahwah')],
+    20: lambda d: [(0, 'msg2'), (R(d, .15), 'msg2'), (R(d, .3), 'msg2'), (R(d, .7), 'msg2')],
     21: lambda d: [(0, 'whoosh')] + [(4 + i * 4, 'tick') for i in range(7)] + [(R(d, .4), 'pop')],
-    22: lambda d: [(i * 4, 'tick') for i in range(4)] + [(R(d, .35), 'stamp'), (R(d, .6), 'chime'), (R(d, .6) + 4, 'stamp')],
-    23: lambda d: [(8, 'chime')],
+    22: lambda d: [(i * 4, 'tick') for i in range(4)] + [(R(d, .35), 'stamp'), (R(d, .6), 'arp'), (R(d, .6) + 4, 'stamp')],
+    23: lambda d: [(0, 'triad'), (8, 'arp')],
     24: lambda d: [(3, 'stamp'), (R(d, .3), 'whoosh'), (R(d, .3) + 6, 'shimmer')],
-    25: lambda d: [(0, 'chime'), (6, 'shimmer')],
+    25: lambda d: [(0, 'arp'), (6, 'shimmer')],
     26: lambda d: [(0, 'swish'), (R(d, .4), 'pop')],
 }
 AGE_FLIP_SHOTS = []
