@@ -304,7 +304,8 @@ export const SHOTS: Record<number, R> = {
     <Scene set="plain_wall" f={f} d={d} noFloor stage={false} camera="push">
       <Stripes a="#FFF1D2" b="#FBE6BC" />
       <rect x={0} y={1250} width={1080} height={700} fill="#C98B52" stroke={OL} strokeWidth={8} />
-      <KeepBox x={540} y={1150} s={1.7} open={lerp(f, 0, 8, 0.3, 1)} f={f} />
+      <Character {...ME(5, {expr: 'excited', arms: 'raiseR'})} x={540} y={feet('kid', 1.7, 760)} s={1.7} frame={f} />
+      <KeepBox x={540} y={1250} s={1.7} open={lerp(f, 0, 8, 0.3, 1)} f={f} />
       <Slide f={f} from={900} delay={3} dur={7}>
         <g transform={`translate(560 420) rotate(${-4 + Math.sin(f / 7) * 2})`}>
           <rect x={-290} y={-85} width={580} height={170} rx={22} fill="#FFF9DB" stroke={OL} strokeWidth={9} />
@@ -320,8 +321,9 @@ export const SHOTS: Record<number, R> = {
       <rect x={0} y={1080} width={1080} height={900} fill="#C98B52" stroke={OL} strokeWidth={8} />
       <Cubbies f={f} dark={lerp(f, d * 0.2, d * 0.6, 0, 0.6)} />
       <rect x={-100} y={-100} width={1280} height={2200} fill="#0B0F2A" opacity={lerp(f, d * 0.2, d * 0.6, 0, 0.7)} />
-      <ellipse cx={805} cy={980} rx={170} ry={190} fill="#FFF3BF" opacity={lerp(f, d * 0.3, d * 0.6, 0, 0.25)} />
+      <ellipse cx={537} cy={865} rx={170} ry={190} fill="#FFF3BF" opacity={lerp(f, d * 0.3, d * 0.6, 0, 0.25)} />
       <Pill x={540} y={1500} f={f} delay={cut(d, 0.55)} text="SCHOOL CLOSED" w={500} c="#FF8787" />
+      {f > d * 0.35 && <g stroke="#E2352F" strokeWidth={30} strokeLinecap="round"><line x1={430} y1={735} x2={430 + lerp(f, d * 0.35, d * 0.47, 0, 215)} y2={735 + lerp(f, d * 0.35, d * 0.47, 0, 260)} />{f > d * 0.47 && <line x1={645} y1={735} x2={645 - lerp(f, d * 0.47, d * 0.59, 0, 215)} y2={735 + lerp(f, d * 0.47, d * 0.59, 0, 260)} />}</g>}
     </Scene>
   ),
   // first grade is a screen
